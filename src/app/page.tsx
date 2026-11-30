@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { Github, Linkedin, Mail, FileText } from "lucide-react";
+import { Github, Linkedin, Mail } from "lucide-react";
 
 export default function Home() {
   return (
@@ -11,24 +11,14 @@ export default function Home() {
             Kurt Bauer
           </h1>
           <p className="text-xl text-zinc-600 dark:text-zinc-400 mb-4">
-            Software Engineer
+            Customer Engineer, Applied Machine Learning
           </p>
           <p className="text-zinc-600 dark:text-zinc-400 leading-relaxed">
-            Building integrations, developer tools, and customer-facing 
-            solutions with React and Node.js. Based in Brooklyn, NYC.
+            I build and evaluate the data layer behind customer churn models,
+            and I build integrations for enterprise customers. Based in
+            Brooklyn, New York.
           </p>
         </header>
-
-        {/* Status */}
-        <section className="mb-16">
-          <div className="flex items-center gap-2 text-sm text-zinc-600 dark:text-zinc-400">
-            <span className="relative flex h-2 w-2">
-              <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-green-400 opacity-75"></span>
-              <span className="relative inline-flex rounded-full h-2 w-2 bg-green-500"></span>
-            </span>
-            Open to opportunities in NYC
-          </div>
-        </section>
 
         {/* Links */}
         <section className="mb-16">
@@ -60,15 +50,6 @@ export default function Home() {
             >
               <Mail size={18} />
               <span>Email</span>
-            </a>
-            <a
-              href="/resume.pdf"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="flex items-center gap-2 text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-100 transition-colors"
-            >
-              <FileText size={18} />
-              <span>Resume</span>
             </a>
           </div>
         </section>

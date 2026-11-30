@@ -1,4 +1,4 @@
-import { Github, Linkedin, Mail, FileText } from "lucide-react";
+import { Github, Linkedin, Mail } from "lucide-react";
 
 export default function About() {
   return (
@@ -8,21 +8,13 @@ export default function About() {
 
         {/* Bio */}
         <section className="mb-12">
-          <p className="text-zinc-600 dark:text-zinc-400 leading-relaxed mb-4">
-            I'm a software engineer with 6+ years of experience building
-            integrations, developer tools, and customer-facing solutions. 
-            Currently at Pendo.io on the Professional Services team, 
-            exploring new opportunities.
-          </p>
-          <p className="text-zinc-600 dark:text-zinc-400 leading-relaxed mb-4">
-            My work spans visitor identity systems, platform migrations, 
-            chat integrations, and API development. I specialize in 
-            translating complex customer requirements into working code.
-          </p>
           <p className="text-zinc-600 dark:text-zinc-400 leading-relaxed">
-            I'm looking for my next role in NYC—ideally on a product 
-            engineering team or in a solutions engineering capacity 
-            where I can combine technical depth with customer impact.
+            I'm a customer engineer with five years at Pendo. I work on Pendo
+            Predict, a machine learning product that scores accounts for churn
+            and expansion risk. I write the SQL and Python behind those models
+            and check them against actual outcomes. Before that I spent four
+            and a half years in professional services, building integrations
+            for enterprise customers.
           </p>
         </section>
 
@@ -34,7 +26,7 @@ export default function About() {
           <div className="space-y-3 text-zinc-600 dark:text-zinc-400">
             <div>
               <span className="font-medium text-zinc-900 dark:text-zinc-100">Languages: </span>
-              JavaScript, TypeScript, HTML, CSS
+              JavaScript, TypeScript, Python, SQL, HTML, CSS
             </div>
             <div>
               <span className="font-medium text-zinc-900 dark:text-zinc-100">Frameworks: </span>
@@ -81,15 +73,6 @@ export default function About() {
             >
               <Mail size={18} />
               <span>Email</span>
-            </a>
-            <a
-              href="/resume.pdf"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="flex items-center gap-2 text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-100 transition-colors"
-            >
-              <FileText size={18} />
-              <span>Resume</span>
             </a>
           </div>
         </section>

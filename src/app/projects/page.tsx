@@ -9,7 +9,7 @@ export default function Projects() {
     {
       title: "Platform Migration Toolkit",
       description:
-        "React-based tool for automating data transformation between analytics platforms. Reduced migration time from weeks to days for enterprise customers.",
+        "React-based tool for automating data transformation between analytics platforms.",
       tags: ["React", "API Integration", "Data Transformation"],
     },
     {
@@ -25,8 +25,8 @@ export default function Projects() {
       <div className="max-w-2xl mx-auto px-6 py-24">
         <h1 className="text-3xl font-bold tracking-tight mb-4">Projects</h1>
         <p className="text-zinc-600 dark:text-zinc-400 mb-12">
-          A selection of integration and tooling work from my time in 
-          professional services. Case studies coming soon.
+          A selection of integration and tooling work from my time in
+          professional services.
         </p>
 
         <div className="space-y-8">
