@@ -33,7 +33,7 @@ export const resume = {
             "Was the only U.S. professional services engineer for Pendo Data Sync after the prior owner left. Wrote Python and JavaScript to run bulk data exports through Pendo's REST APIs, built a four-phase enablement method that the team adopted, and ran 25 training sessions for one health system customer.",
             "Took the Pendo Android SDK through a device manufacturer's open-source compliance review, which Pendo had not done at that depth before. The package covered 48 dependencies and was accepted after seven revisions.",
             "Built a Salesforce Knowledge integration that is live in production, and delivered a NICE CXone chat integration inside the Pendo Resource Center.",
-            "Carried up to 26 customer engagements at once and wrote the statement-of-work templates used to scope new ones."
+            "Carried many customer engagements at once and wrote the statement-of-work templates used to scope new ones."
           ]
         },
         {
