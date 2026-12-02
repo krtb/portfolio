@@ -38,11 +38,11 @@ export default function RootLayout({
       >
         <ThemeProvider>
           <nav className="fixed top-0 w-full bg-white/80 dark:bg-zinc-950/80 backdrop-blur-sm border-b border-zinc-200 dark:border-zinc-800 z-50">
-            <div className="max-w-2xl mx-auto px-6 h-14 flex items-center justify-between">
+            <div className="max-w-2xl mx-auto px-4 sm:px-6 h-14 flex items-center justify-between">
               <a
                 href="/"
                 aria-label="Kurt Bauer, home"
-                className="flex items-center gap-3 text-zinc-900 dark:text-zinc-100"
+                className="flex items-center gap-2 sm:gap-3 whitespace-nowrap text-sm sm:text-base text-zinc-900 dark:text-zinc-100"
                 style={{ fontFamily: '"Clash Grotesk", sans-serif', fontWeight: 500 }}
               >
                 <span
@@ -51,18 +51,24 @@ export default function RootLayout({
                 >
                   KB
                 </span>
-                <span>Kurt Bauer</span>
+                <span className="max-[359px]:hidden">Kurt Bauer</span>
               </a>
               <div className="flex items-center gap-1">
                 <a
                   href="/projects"
-                  className="px-3 py-2 text-sm text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-100 transition-colors"
+                  className="px-2 sm:px-3 py-2 text-sm text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-100 transition-colors"
                 >
                   Projects
                 </a>
                 <a
+                  href="/resume"
+                  className="px-2 sm:px-3 py-2 text-sm text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-100 transition-colors"
+                >
+                  Resume
+                </a>
+                <a
                   href="/about"
-                  className="px-3 py-2 text-sm text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-100 transition-colors"
+                  className="px-2 sm:px-3 py-2 text-sm text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-100 transition-colors"
                 >
                   About
                 </a>
