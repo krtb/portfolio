@@ -17,3 +17,11 @@ body {
     color: var(--foreground);
     font-family: var(--font-geist-sans), Arial, Helvetica, sans-serif;
 }
+
+/* Headings use Clash Grotesk Medium, the same face as the header logo. Only the 500 weight is loaded, so the weight is pinned to it. */
+h1,
+h2,
+h3 {
+    font-family: "Clash Grotesk", var(--font-geist-sans), Arial, Helvetica, sans-serif;
+    font-weight: 500;
+}
