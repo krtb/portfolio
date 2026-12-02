@@ -5,7 +5,7 @@ import { resume } from "@/data/resume";
 export const metadata: Metadata = {
   title: "Resume, Kurt Bauer",
   description:
-    "Resume of Kurt Bauer, customer engineer in Brooklyn, New York. Read it here or download the PDF.",
+    "Resume of Kurt Bauer, senior customer engineer (forward deployed) in Brooklyn, New York. Read it here or download the PDF.",
 };
 
 const sectionLabel =
