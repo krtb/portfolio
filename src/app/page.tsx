@@ -11,12 +11,12 @@ export default function Home() {
             Kurt Bauer
           </h1>
           <p className="text-xl text-zinc-600 dark:text-zinc-400 mb-4">
-            Customer Engineer, Applied Machine Learning
+            Senior Customer Engineer (Forward Deployed), Applied Machine Learning and AI
           </p>
           <p className="text-zinc-600 dark:text-zinc-400 leading-relaxed">
-            I build and evaluate the data layer behind customer churn models,
-            and I build integrations for enterprise customers. Based in
-            Brooklyn, New York.
+            Forward deployed engineer for applied machine learning. I take churn
+            and expansion models from training data SQL to the executive
+            readout. Based in Brooklyn, New York.
           </p>
         </header>
 

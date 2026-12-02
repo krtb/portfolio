@@ -16,7 +16,7 @@ const geistMono = Geist_Mono({
 
 export const metadata: Metadata = {
   title: "Kurt Bauer, Customer Engineer",
-  description: "Customer engineer in Brooklyn, New York. I build and evaluate the data layer behind customer churn models, and I build integrations for enterprise customers.",
+  description: "Forward deployed engineer for applied machine learning in Brooklyn, New York. I take churn and expansion models from training data SQL to the executive readout.",
 };
 
 export default function RootLayout({
