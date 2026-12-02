@@ -11,8 +11,9 @@ export default function About() {
           <p className="text-zinc-600 dark:text-zinc-400 leading-relaxed">
             I'm a customer engineer with five years at Pendo. I work on Pendo
             Predict, a machine learning product that scores accounts for churn
-            and expansion risk. I write the SQL and Python behind those models
-            and check them against actual outcomes. Before that I spent four
+            and expansion risk. I build and maintain the SQL and Python behind
+            those models with Claude Code, and check them against actual
+            outcomes. Before that I spent four
             and a half years in professional services, building integrations
             for enterprise customers.
           </p>
@@ -23,22 +24,41 @@ export default function About() {
           <h2 className="text-sm font-medium text-zinc-500 dark:text-zinc-500 uppercase tracking-wide mb-4">
             Skills
           </h2>
-          <div className="space-y-3 text-zinc-600 dark:text-zinc-400">
+          <div className="space-y-6 text-zinc-600 dark:text-zinc-400">
             <div>
               <span className="font-medium text-zinc-900 dark:text-zinc-100">Languages: </span>
-              JavaScript, TypeScript, Python, SQL, HTML, CSS
+              Python, SQL, JavaScript, TypeScript, HTML, CSS
+              <p className="text-sm leading-relaxed mt-2">
+                I maintain a Python and SQL repository for churn model builds and direct Claude Code to extend it. Before that I built customer integrations in JavaScript, HTML and CSS. This site is written in TypeScript.
+              </p>
+            </div>
+            <div>
+              <span className="font-medium text-zinc-900 dark:text-zinc-100">Data and models: </span>
+              Snowflake, model evaluation
+              <p className="text-sm leading-relaxed mt-2">
+                I review and run SQL against customers' Snowflake data to build model training tables. I check those models against actual renewal outcomes with label audits and leakage tests.
+              </p>
+            </div>
+            <div>
+              <span className="font-medium text-zinc-900 dark:text-zinc-100">Integrations: </span>
+              Salesforce, NICE CXone, Node.js, REST APIs
+              <p className="text-sm leading-relaxed mt-2">
+                I built browser integrations in JavaScript for enterprise customers, including Salesforce Embedded Chat, Salesforce Knowledge and NICE CXone. I also contributed Node.js server routes that call a REST API for bulk data uploads.
+              </p>
             </div>
             <div>
               <span className="font-medium text-zinc-900 dark:text-zinc-100">Frameworks: </span>
-              React, Vue, Next.js, Node.js
+              React Native, React, Next.js, Tailwind CSS
+              <p className="text-sm leading-relaxed mt-2">
+                I built mobile apps in React Native at EachScape. I built this site with React, Next.js and Tailwind CSS.
+              </p>
             </div>
             <div>
               <span className="font-medium text-zinc-900 dark:text-zinc-100">Tools: </span>
-              Git, REST APIs, GraphQL, Puppeteer, Webpack, Vite
-            </div>
-            <div>
-              <span className="font-medium text-zinc-900 dark:text-zinc-100">Platforms: </span>
-              Salesforce, Pendo, CXone, Vercel
+              Claude Code, Git, Vercel
+              <p className="text-sm leading-relaxed mt-2">
+                I use Claude Code every day with custom agent instructions, reusable skills and commit hooks. A separate reviewer agent must pass every change. This site deploys on Vercel from GitHub.
+              </p>
             </div>
           </div>
         </section>
@@ -56,7 +76,7 @@ export default function About() {
               className="flex items-center gap-2 text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-100 transition-colors"
             >
               <Github size={18} />
-              <span>GitHub</span>
+              <span>krtb</span>
             </a>
             <a
               href="https://linkedin.com/in/kurt-bauer"
@@ -65,15 +85,12 @@ export default function About() {
               className="flex items-center gap-2 text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-100 transition-colors"
             >
               <Linkedin size={18} />
-              <span>LinkedIn</span>
+              <span>kurt-bauer</span>
             </a>
-            <a
-              href="mailto:hikrt@pm.me"
-              className="flex items-center gap-2 text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-100 transition-colors"
-            >
+            <div className="flex items-center gap-2 text-zinc-600 dark:text-zinc-400">
               <Mail size={18} />
-              <span>Email</span>
-            </a>
+              <span>hikrt@pm.me</span>
+            </div>
           </div>
         </section>
       </div>

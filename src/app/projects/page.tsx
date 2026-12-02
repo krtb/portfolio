@@ -1,22 +1,15 @@
+type Project = {
+  title: string;
+  description: string;
+  tags?: string[];
+};
+
 export default function Projects() {
-  const projects = [
+  const projects: Project[] = [
     {
-      title: "SFDC Chat & Knowledge Base Integration",
+      title: "Visitor ID Remap",
       description:
-        "Custom UI for surfacing Salesforce knowledge articles within chat workflows. Built for enterprise customers needing seamless support experiences.",
-      tags: ["React", "Salesforce API", "Node.js"],
-    },
-    {
-      title: "Platform Migration Toolkit",
-      description:
-        "React-based tool for automating data transformation between analytics platforms.",
-      tags: ["React", "API Integration", "Data Transformation"],
-    },
-    {
-      title: "Visitor Identity Remapping System",
-      description:
-        "Scripts and tooling for resolving visitor ID collisions and deduplication across enterprise analytics implementations.",
-      tags: ["Node.js", "Data Processing", "APIs"],
+        "Ran a remap of about one million visitor IDs for a large online university. I validated the customer's mapping files, resolved 44 cases where several old IDs merged into one, and submitted the result for processing.",
     },
   ];
 
@@ -36,19 +29,25 @@ export default function Projects() {
               className="border border-zinc-200 dark:border-zinc-800 rounded-lg p-6 hover:border-zinc-300 dark:hover:border-zinc-700 transition-colors"
             >
               <h2 className="text-xl font-medium mb-2">{project.title}</h2>
-              <p className="text-zinc-600 dark:text-zinc-400 mb-4">
+              <p
+                className={`text-zinc-600 dark:text-zinc-400${
+                  project.tags?.length ? " mb-4" : ""
+                }`}
+              >
                 {project.description}
               </p>
-              <div className="flex flex-wrap gap-2">
-                {project.tags.map((tag) => (
-                  <span
-                    key={tag}
-                    className="text-xs px-2 py-1 bg-zinc-100 dark:bg-zinc-800 text-zinc-600 dark:text-zinc-400 rounded"
-                  >
-                    {tag}
-                  </span>
-                ))}
-              </div>
+              {project.tags && project.tags.length > 0 && (
+                <div className="flex flex-wrap gap-2">
+                  {project.tags.map((tag) => (
+                    <span
+                      key={tag}
+                      className="text-xs px-2 py-1 bg-zinc-100 dark:bg-zinc-800 text-zinc-600 dark:text-zinc-400 rounded"
+                    >
+                      {tag}
+                    </span>
+                  ))}
+                </div>
+              )}
             </div>
           ))}
         </div>
