@@ -26,14 +26,32 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" suppressHydrationWarning>
+      <head>
+        {/* Clash Grotesk from Fontshare, used for the logo lockup */}
+        <link
+          rel="stylesheet"
+          href="https://api.fontshare.com/v2/css?f[]=clash-grotesk@500&display=swap"
+        />
+      </head>
       <body
         className={`${geistSans.variable} ${geistMono.variable} antialiased`}
       >
         <ThemeProvider>
           <nav className="fixed top-0 w-full bg-white/80 dark:bg-zinc-950/80 backdrop-blur-sm border-b border-zinc-200 dark:border-zinc-800 z-50">
             <div className="max-w-2xl mx-auto px-6 h-14 flex items-center justify-between">
-              <a href="/" className="font-medium text-zinc-900 dark:text-zinc-100">
-                KB
+              <a
+                href="/"
+                aria-label="Kurt Bauer, home"
+                className="flex items-center gap-3 text-zinc-900 dark:text-zinc-100"
+                style={{ fontFamily: '"Clash Grotesk", sans-serif', fontWeight: 500 }}
+              >
+                <span
+                  aria-hidden="true"
+                  className="inline-flex items-center justify-center w-7 h-7 rounded-[20%] bg-black text-white dark:bg-white dark:text-black text-[15px] leading-none tracking-[0.02em]"
+                >
+                  KB
+                </span>
+                <span>Kurt Bauer</span>
               </a>
               <div className="flex items-center gap-1">
                 <a
