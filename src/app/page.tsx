@@ -11,7 +11,7 @@ export default function Home() {
             Kurt Bauer
           </h1>
           <p className="text-xl text-zinc-600 dark:text-zinc-400 mb-4">
-            Customer Engineer, Applied Machine Learning
+            Senior Customer Engineer, Applied Machine Learning and AI Delivery
           </p>
           <p className="text-zinc-600 dark:text-zinc-400 leading-relaxed">
             I deliver churn and expansion models to enterprise customers, from
