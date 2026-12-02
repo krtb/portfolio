@@ -15,7 +15,7 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Kurt Bauer, Customer Engineer",
+  title: "Kurt Bauer, Senior Customer Engineer",
   description: "Forward deployed engineer for applied machine learning in Brooklyn, New York. I take churn and expansion models from training data SQL to the executive readout.",
 };
 

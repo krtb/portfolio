@@ -9,7 +9,7 @@ export default function About() {
         {/* Bio */}
         <section className="mb-12">
           <p className="text-zinc-600 dark:text-zinc-400 leading-relaxed">
-            I'm a customer engineer with five years at Pendo. I work on Pendo
+            I'm a senior customer engineer, forward deployed, with five years at Pendo. I work on Pendo
             Predict, a machine learning product that scores accounts for churn
             and expansion risk. I build and maintain the SQL and Python behind
             those models with Claude Code, and check them against actual
@@ -43,7 +43,7 @@ export default function About() {
               <span className="font-medium text-zinc-900 dark:text-zinc-100">Integrations: </span>
               Salesforce, NICE CXone, Node.js, REST APIs
               <p className="text-sm leading-relaxed mt-2">
-                I built browser integrations in JavaScript for enterprise customers, including Salesforce Embedded Chat, Salesforce Knowledge and NICE CXone. I also contributed Node.js server routes that call a REST API for bulk data uploads.
+                I built browser integrations in JavaScript for enterprise customers, including Salesforce Embedded Chat, Salesforce Knowledge and NICE CXone. I also contributed Node.js and Express server routes to a shared internal tool in 2022 and 2023.
               </p>
             </div>
             <div>
