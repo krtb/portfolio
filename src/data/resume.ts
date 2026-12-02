@@ -92,11 +92,11 @@ export const resume = {
     },
     {
       "label": "Data and cloud",
-      "items": "Snowflake, AWS Athena, BigQuery, Google Cloud Storage"
+      "items": "Snowflake, AWS Athena"
     },
     {
       "label": "Tools",
-      "items": "Git, Node.js, REST APIs, OAuth2, Salesforce, Pendo"
+      "items": "Git, Node.js, REST APIs, Salesforce, Pendo"
     }
   ]
 } as const;
