@@ -4,7 +4,7 @@ export const resume = {
   "name": "Kurt Bauer",
   "headline": "Senior Customer Engineer (Forward Deployed), Applied Machine Learning and AI",
   "location": "Brooklyn, NY",
-  "email": "hikrt@pm.me",
+  "email": "elkrtb@pm.me",
   "linkedin": "linkedin.com/in/kurt-bauer",
   "github": "github.com/krtb",
   "summary": "Senior customer engineer with five years at Pendo, working forward deployed with enterprise customers. I direct and review the SQL and Python behind customer churn models, evaluate those models against actual outcomes, and run my engineering work through Claude Code with a reviewer agent on every change. Before that I built production integrations and ran large data migrations for enterprise customers.",
