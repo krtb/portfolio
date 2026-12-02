@@ -7,7 +7,7 @@ export const resume = {
   "email": "hikrt@pm.me",
   "linkedin": "linkedin.com/in/kurt-bauer",
   "github": "github.com/krtb",
-  "summary": "Senior customer engineer with five years at Pendo, working forward deployed with enterprise customers. I write the SQL and Python behind customer churn models, evaluate those models against actual outcomes, and run my engineering work through Claude Code with a reviewer agent on every change. Before that I built production integrations and ran large data migrations for enterprise customers.",
+  "summary": "Senior customer engineer with five years at Pendo, working forward deployed with enterprise customers. I direct and review the SQL and Python behind customer churn models, evaluate those models against actual outcomes, and run my engineering work through Claude Code with a reviewer agent on every change. Before that I built production integrations and ran large data migrations for enterprise customers.",
   "jobs": [
     {
       "company": "Pendo",
@@ -18,7 +18,7 @@ export const resume = {
           "bullets": [
             "Work forward deployed on Pendo Predict, a machine learning product for churn and expansion scoring, embedded with several enterprise accounts at once and owning each model from training data to executive readout.",
             "Use Claude Code every day with custom agent instructions, reusable skills and commit hooks. Built a review gate in which a separate reviewer agent must pass every change before it can be committed.",
-            "Write the production SQL on Snowflake and AWS Athena that shapes product usage and account data into each model's training table.",
+            "Direct, review and run the production SQL on Snowflake and AWS Athena that shapes product usage and account data into each model's training table.",
             "Evaluate production churn models against actual renewal outcomes, with record-level label audits and leakage tests. Traced wrong scores to label definitions and stale data syncs, and took each fix through engineering.",
             "Built the Python delivery repository for Predict customer engineering, with query generators, YAML model specs, a SQL catalog and a test suite. Wrote the four-stage delivery method it follows.",
             "Present model results and limits to customer executives."
