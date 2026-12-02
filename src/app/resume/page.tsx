@@ -14,6 +14,14 @@ const muted = "text-zinc-600 dark:text-zinc-400";
 const link =
   "underline underline-offset-4 decoration-zinc-300 dark:decoration-zinc-700 hover:text-zinc-900 dark:hover:text-zinc-100 transition-colors";
 
+const companyUrls: Record<string, string> = {
+  Pendo: "https://www.pendo.io",
+};
+const schoolUrls: Record<string, string> = {
+  "Flatiron School": "https://flatironschool.com",
+  "University of Florida": "https://www.ufl.edu",
+};
+
 export default function Resume() {
   return (
     <main className="min-h-screen bg-white dark:bg-zinc-950 text-zinc-900 dark:text-zinc-100">
@@ -66,7 +74,19 @@ export default function Resume() {
                 <div key={`${job.company}-${role.title}`}>
                   <h3 className="font-medium">{role.title}</h3>
                   <p className="text-sm text-zinc-500 dark:text-zinc-500 mb-3">
-                    {job.company}, {role.dates}
+                    {companyUrls[job.company] ? (
+                      <a
+                        href={companyUrls[job.company]}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className={link}
+                      >
+                        {job.company}
+                      </a>
+                    ) : (
+                      job.company
+                    )}
+                    , {role.dates}
                   </p>
                   <ul
                     className={`${muted} list-disc pl-5 space-y-2 leading-relaxed`}
@@ -88,7 +108,18 @@ export default function Resume() {
             {resume.education.map((e) => (
               <p key={e.school} className={muted}>
                 <span className="font-medium text-zinc-900 dark:text-zinc-100">
-                  {e.school}
+                  {schoolUrls[e.school] ? (
+                    <a
+                      href={schoolUrls[e.school]}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className={link}
+                    >
+                      {e.school}
+                    </a>
+                  ) : (
+                    e.school
+                  )}
                 </span>
                 , {e.detail}
               </p>
