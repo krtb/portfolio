@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { Github, Linkedin, Mail } from "lucide-react";
+import { projects } from "@/data/projects";
 
 export default function Home() {
   return (
@@ -57,12 +58,17 @@ export default function Home() {
             Projects
           </h2>
           <div className="space-y-6">
-            <div className="border border-zinc-200 dark:border-zinc-800 rounded-lg p-4 hover:border-zinc-300 dark:hover:border-zinc-700 transition-colors">
-              <h3 className="font-medium mb-1">Visitor ID Remap</h3>
-              <p className="text-sm text-zinc-600 dark:text-zinc-400">
-                Ran a remap of about one million visitor IDs for a large online university. I validated the customer's mapping files, resolved 44 cases where several old IDs merged into one, and submitted the result for processing.
-              </p>
-            </div>
+            {projects.map((project) => (
+              <div
+                key={project.title}
+                className="border border-zinc-200 dark:border-zinc-800 rounded-lg p-4 hover:border-zinc-300 dark:hover:border-zinc-700 transition-colors"
+              >
+                <h3 className="font-medium mb-1">{project.title}</h3>
+                <p className="text-sm text-zinc-600 dark:text-zinc-400">
+                  {project.description}
+                </p>
+              </div>
+            ))}
           </div>
         </section>
 

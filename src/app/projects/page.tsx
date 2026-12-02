@@ -1,18 +1,6 @@
-type Project = {
-  title: string;
-  description: string;
-  tags?: string[];
-};
+import { projects } from "@/data/projects";
 
 export default function Projects() {
-  const projects: Project[] = [
-    {
-      title: "Visitor ID Remap",
-      description:
-        "Ran a remap of about one million visitor IDs for a large online university. I validated the customer's mapping files, resolved 44 cases where several old IDs merged into one, and submitted the result for processing.",
-    },
-  ];
-
   return (
     <main className="min-h-screen bg-white dark:bg-zinc-950 text-zinc-900 dark:text-zinc-100">
       <div className="max-w-2xl mx-auto px-6 py-24">
