@@ -2,7 +2,7 @@
 // Public copy: no phone number, no unfinished project section.
 export const resume = {
   "name": "Kurt Bauer",
-  "headline": "Senior Customer Engineer, Applied Machine Learning and AI Delivery",
+  "headline": "Senior Customer Engineer (Forward Deployed), Applied Machine Learning and AI",
   "location": "Brooklyn, NY",
   "email": "hikrt@pm.me",
   "linkedin": "linkedin.com/in/kurt-bauer",
@@ -16,11 +16,11 @@ export const resume = {
           "title": "Senior Customer Engineer, Pendo Predict",
           "dates": "July 2026 to Present",
           "bullets": [
-            "Deliver Pendo Predict, a machine learning product for churn and expansion scoring, to several enterprise accounts at once.",
+            "Work forward deployed on Pendo Predict, a machine learning product for churn and expansion scoring, embedded with several enterprise accounts at once and owning each model from training data to executive readout.",
+            "Use Claude Code every day with custom agent instructions, reusable skills and commit hooks. Built a review gate in which a separate reviewer agent must pass every change before it can be committed.",
             "Write the production SQL on Snowflake and AWS Athena that shapes product usage and account data into each model's training table.",
             "Evaluate production churn models against actual renewal outcomes, with record-level label audits and leakage tests. Traced wrong scores to label definitions and stale data syncs, and took each fix through engineering.",
             "Built the Python delivery repository for Predict customer engineering, with query generators, YAML model specs, a SQL catalog and a test suite. Wrote the four-stage delivery method it follows.",
-            "Use Claude Code every day with custom agent instructions, reusable skills and commit hooks. Built a review gate in which a separate reviewer agent must pass every change before it can be committed.",
             "Present model results and limits to customer executives."
           ]
         },
