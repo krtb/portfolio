@@ -14,9 +14,9 @@ export default function Home() {
             Customer Engineer, Applied Machine Learning
           </p>
           <p className="text-zinc-600 dark:text-zinc-400 leading-relaxed">
-            I build and evaluate the data layer behind customer churn models,
-            and I build integrations for enterprise customers. Based in
-            Brooklyn, New York.
+            I deliver churn and expansion models to enterprise customers, from
+            the training data SQL to the executive readout. Based in Brooklyn,
+            New York.
           </p>
         </header>
 
