@@ -46,7 +46,7 @@ export default function Home() {
             </a>
             <div className="flex items-center gap-2 text-zinc-600 dark:text-zinc-400">
               <Mail size={18} />
-              <span>hikrt@pm.me</span>
+              <span>elkrtb@pm.me</span>
             </div>
           </div>
         </section>
