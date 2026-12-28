@@ -18,10 +18,74 @@ body {
     font-family: var(--font-geist-sans), Arial, Helvetica, sans-serif;
 }
 
-/* Headings use Clash Grotesk Medium, the same face as the header logo. Only the 500 weight is loaded, so the weight is pinned to it. */
-h1,
-h2,
-h3 {
+nav { font-weight: 450; }
+h2 { font-weight: 550; }
+h3 { font-weight: 500; }
+code, .dates { font-family: var(--font-geist-mono), monospace; }
+body:has(.intro) .brand-name { display: none; }
+h1, .brand, .resume-name {
     font-family: "Clash Grotesk", var(--font-geist-sans), Arial, Helvetica, sans-serif;
     font-weight: 500;
+}
+
+:root {
+  --muted: #50565e;
+  --rule: #dcdfe2;
+  --accent: #00685e;
+}
+.dark {
+  --muted: #b2b8bf;
+  --rule: #33383b;
+  --accent: #78daca;
+}
+.wrap {
+  width: min(1040px, 90%);
+  margin-inline: auto;
+}
+nav, footer, .row { border-color: var(--rule); }
+nav { border-bottom-width: 1px; }
+footer, .row { border-top-width: 1px; }
+main { padding-block: clamp(3rem, 7vw, 6rem); }
+main:not(:has(.resume)) h1 {
+  font-size: clamp(2.3rem, 4vw, 3.5rem);
+  letter-spacing: -.04em;
+  line-height: 1.1;
+  text-wrap: balance;
+}
+main > h1 { margin-bottom: 3rem; }
+.row {
+  display: grid;
+  gap: 1.4rem;
+  padding-block: clamp(2rem, 4vw, 3.5rem);
+}
+@media (min-width: 768px) {
+  .row { grid-template-columns: 32% minmax(0, 65ch); gap: 4%; }
+}
+.row h2 { font-size: 1.45rem; line-height: 1.35; }
+.row h3 { font-size: 1.125rem; margin-bottom: .4rem; }
+.row p, article > p { line-height: 1.75; color: var(--muted); }
+main:has(.intro) { padding-top: clamp(2.25rem, 5.25vw, 4.5rem); }
+.intro { border: 0; padding-top: 0; padding-bottom: clamp(2.25rem, 5.25vw, 4.5rem); }
+@media (max-width: 767px) {
+  .intro { gap: 1.05rem; }
+}
+.intro p { font-size: clamp(1.02rem, 1.7vw, 1.32rem); line-height: 1.5; color: inherit; }
+.note { display: inline-block; color: var(--muted); font: .875rem var(--font-geist-mono), monospace; }
+.intro .note { margin-top: .75rem; }
+main a:not([download]), footer a, nav a:hover {
+  text-decoration: underline;
+  text-underline-offset: .24em;
+  text-decoration-color: var(--accent);
+}
+a:hover { color: var(--accent); }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+.skip { position: absolute; top: -5rem; background: var(--background); padding: .5rem; }
+.skip:focus { top: .5rem; left: .5rem; }
+@media print {
+  nav, footer, .skip, .resume > div:first-child, nextjs-portal { display: none; }
+  main.wrap, .resume { padding: 0; width: 100%; max-width: none; }
+  .resume { font-size: 10pt; }
+  .resume section, .resume .role { margin-bottom: 14pt; break-inside: avoid; }
+  .resume section:has(.role) { break-inside: auto; }
+  .resume li { margin-bottom: 3pt; line-height: 1.4; }
 }

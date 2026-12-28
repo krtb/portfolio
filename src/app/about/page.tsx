@@ -1,99 +1,27 @@
-import { Github, Linkedin, Mail } from "lucide-react";
+export const metadata = { title: "About, Kurt Bauer" };
 
 export default function About() {
   return (
-    <main className="min-h-screen bg-white dark:bg-zinc-950 text-zinc-900 dark:text-zinc-100">
-      <div className="max-w-2xl mx-auto px-6 py-24">
-        <h1 className="text-3xl font-bold tracking-tight mb-8">About</h1>
-
-        {/* Bio */}
-        <section className="mb-12">
-          <p className="text-zinc-600 dark:text-zinc-400 leading-relaxed">
-            I'm a senior customer engineer, forward deployed, with five years at Pendo. I work on Pendo
-            Predict, a machine learning product that scores accounts for churn
-            and expansion risk. I build and maintain the SQL and Python behind
-            those models with Claude Code, and check them against actual
-            outcomes. Before that I spent four
-            and a half years in professional services, building integrations
-            for enterprise customers.
-          </p>
-        </section>
-
-        {/* Skills */}
-        <section className="mb-12">
-          <h2 className="text-sm font-medium text-zinc-500 dark:text-zinc-500 uppercase tracking-wide mb-4">
-            Skills
-          </h2>
-          <div className="space-y-6 text-zinc-600 dark:text-zinc-400">
-            <div>
-              <span className="font-medium text-zinc-900 dark:text-zinc-100">Languages: </span>
-              Python, SQL, JavaScript, TypeScript, HTML, CSS
-              <p className="text-sm leading-relaxed mt-2">
-                I maintain a Python and SQL repository for churn model builds and direct Claude Code to extend it. Before that I built customer integrations in JavaScript, HTML and CSS. This site is written in TypeScript.
-              </p>
-            </div>
-            <div>
-              <span className="font-medium text-zinc-900 dark:text-zinc-100">Data and models: </span>
-              Snowflake, model evaluation
-              <p className="text-sm leading-relaxed mt-2">
-                I review and run SQL against customers' Snowflake data to build model training tables. I check those models against actual renewal outcomes with label audits and leakage tests.
-              </p>
-            </div>
-            <div>
-              <span className="font-medium text-zinc-900 dark:text-zinc-100">Integrations: </span>
-              Salesforce, NICE CXone, Node.js, REST APIs
-              <p className="text-sm leading-relaxed mt-2">
-                I built browser integrations in JavaScript for enterprise customers, including Salesforce Embedded Chat, Salesforce Knowledge and NICE CXone. I also contributed Node.js and Express server routes to a shared internal tool in 2022 and 2023.
-              </p>
-            </div>
-            <div>
-              <span className="font-medium text-zinc-900 dark:text-zinc-100">Frameworks: </span>
-              React Native, React, Next.js, Tailwind CSS
-              <p className="text-sm leading-relaxed mt-2">
-                I built mobile apps in React Native at EachScape. I built this site with React, Next.js and Tailwind CSS.
-              </p>
-            </div>
-            <div>
-              <span className="font-medium text-zinc-900 dark:text-zinc-100">Tools: </span>
-              Claude Code, Git, Vercel
-              <p className="text-sm leading-relaxed mt-2">
-                I use Claude Code every day with custom agent instructions, reusable skills and commit hooks. A separate reviewer agent must pass every change. This site deploys on Vercel from GitHub.
-              </p>
-            </div>
-          </div>
-        </section>
-
-        {/* Contact */}
-        <section>
-          <h2 className="text-sm font-medium text-zinc-500 dark:text-zinc-500 uppercase tracking-wide mb-4">
-            Contact
-          </h2>
-          <div className="flex flex-wrap gap-4">
-            <a
-              href="https://github.com/krtb"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="flex items-center gap-2 text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-100 transition-colors"
-            >
-              <Github size={18} />
-              <span>krtb</span>
-            </a>
-            <a
-              href="https://linkedin.com/in/kurt-bauer"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="flex items-center gap-2 text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-100 transition-colors"
-            >
-              <Linkedin size={18} />
-              <span>kurt-bauer</span>
-            </a>
-            <div className="flex items-center gap-2 text-zinc-600 dark:text-zinc-400">
-              <Mail size={18} />
-              <span>elkrtb@pm.me</span>
-            </div>
-          </div>
-        </section>
-      </div>
-    </main>
+    <>
+      <h1>About</h1>
+      <section className="row">
+        <h2>From literature to software</h2>
+        <div className="space-y-5">
+          <p>I earned a degree in English literature at the University of Florida in 2015 and studied software engineering at Flatiron School in 2018.</p>
+          <p>My first engineering job was at EachScape, where I worked with NBC’s product team on the E! News app in React Native. At JW Player I moved into technical support for video streaming and mobile integrations.</p>
+        </div>
+      </section>
+      <section className="row">
+        <h2>Working with customers</h2>
+        <div className="space-y-5">
+          <p>I joined Pendo in 2021 and spent four and a half years in professional services. I built JavaScript integrations, ran data migrations and contributed Node.js and Express routes to a shared internal tool.</p>
+          <p>In July 2026 I became a Senior Customer Engineer on Pendo Predict. I compare churn scores with actual renewals and check for problems such as outdated data or a mismatch in how we define churn.</p>
+        </div>
+      </section>
+      <section className="row">
+        <h2>Learning Python</h2>
+        <p>I’m learning Python while working with predictive models. AI tools draft much of the SQL and Python. I direct the work, review the code and run it. Outside work, I’m exploring how to test AI tools themselves.</p>
+      </section>
+    </>
   );
 }

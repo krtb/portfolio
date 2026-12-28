@@ -1,15 +1,16 @@
 import type { Metadata } from "next";
 import { Download } from "lucide-react";
+import { formatTechnicalText } from "@/components/technical-text";
 import { resume } from "@/data/resume";
 
 export const metadata: Metadata = {
   title: "Resume, Kurt Bauer",
   description:
-    "Resume of Kurt Bauer, senior customer engineer (forward deployed) in Brooklyn, New York. Read it here or download the PDF.",
+    "Resume of Kurt Bauer, Senior Customer Engineer in Brooklyn, New York. Read it here or download the PDF.",
 };
 
 const sectionLabel =
-  "text-sm font-medium text-zinc-500 dark:text-zinc-500 uppercase tracking-wide mb-4";
+  "text-sm text-zinc-600 dark:text-zinc-400 uppercase tracking-wide mb-4";
 const muted = "text-zinc-600 dark:text-zinc-400";
 const link =
   "underline underline-offset-4 decoration-zinc-300 dark:decoration-zinc-700 hover:text-zinc-900 dark:hover:text-zinc-100 transition-colors";
@@ -24,10 +25,10 @@ const schoolUrls: Record<string, string> = {
 
 export default function Resume() {
   return (
-    <main className="min-h-screen bg-white dark:bg-zinc-950 text-zinc-900 dark:text-zinc-100">
-      <div className="max-w-2xl mx-auto px-6 py-24">
+    <>
+      <div className="resume max-w-[72ch] mx-auto">
         <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between mb-12">
-          <h1 className="text-3xl font-bold tracking-tight">Resume</h1>
+          <h1 className="text-3xl tracking-tight">Resume</h1>
           <a
             href="/Kurt_Bauer_Resume.pdf"
             download
@@ -40,11 +41,11 @@ export default function Resume() {
 
         {/* Header */}
         <section className="mb-12">
-          <h2 className="text-2xl tracking-tight mb-1">{resume.name}</h2>
+          <h2 className="resume-name text-2xl tracking-tight mb-1">{resume.name}</h2>
           <p className={`${muted} mb-4`}>{resume.headline}</p>
           <p className={`${muted} text-sm flex flex-wrap gap-x-4 gap-y-1 mb-6`}>
             <span>{resume.location}</span>
-            <span>{resume.email}</span>
+            <a href={`mailto:${resume.email}`}>{resume.email}</a>
             <a
               href={`https://${resume.linkedin}`}
               target="_blank"
@@ -71,9 +72,9 @@ export default function Resume() {
           <div className="space-y-8">
             {resume.jobs.flatMap((job) =>
               job.roles.map((role) => (
-                <div key={`${job.company}-${role.title}`}>
-                  <h3 className="font-medium">{role.title}</h3>
-                  <p className="text-sm text-zinc-500 dark:text-zinc-500 mb-3">
+                <div className="role" key={`${job.company}-${role.title}`}>
+                  <h3>{role.title}</h3>
+                  <p className="text-sm text-zinc-600 dark:text-zinc-400 mb-3">
                     {companyUrls[job.company] ? (
                       <a
                         href={companyUrls[job.company]}
@@ -86,13 +87,13 @@ export default function Resume() {
                     ) : (
                       job.company
                     )}
-                    , {role.dates}
+                    , <span className="dates">{role.dates}</span>
                   </p>
                   <ul
                     className={`${muted} list-disc pl-5 space-y-2 leading-relaxed`}
                   >
                     {role.bullets.map((bullet) => (
-                      <li key={bullet}>{bullet}</li>
+                      <li key={bullet}>{formatTechnicalText(bullet)}</li>
                     ))}
                   </ul>
                 </div>
@@ -133,8 +134,8 @@ export default function Resume() {
           <div className="space-y-2">
             {resume.skills.map((s) => (
               <p key={s.label} className={muted}>
-                <span className="font-medium text-zinc-900 dark:text-zinc-100">
-                  {s.label}:{" "}
+                <span className="font-medium mr-2 text-zinc-900 dark:text-zinc-100">
+                  {s.label}{" "}
                 </span>
                 {s.items}
               </p>
@@ -142,6 +143,6 @@ export default function Resume() {
           </div>
         </section>
       </div>
-    </main>
+    </>
   );
 }

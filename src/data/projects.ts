@@ -1,27 +1,47 @@
+export const personalProjects = [
+  {
+    title: "WriteProof",
+    status: "In design",
+    description: "A shipment request times out. An AI agent may report that it failed even if the warehouse received it. I’m designing a way to compare the agent’s account with what actually happened.",
+  },
+  {
+    title: "Second Reader",
+    status: "Early development",
+    description: "I’m building a test for AI code reviews. I want to see which problems a reviewer catches with a checklist and how often it raises false alarms.",
+    url: "https://github.com/krtb/second-reader",
+  },
+];
+
 export type Project = {
+  slug: string;
   title: string;
   description: string;
-  tags?: string[];
+  detail: string;
 };
 
-// Wording and numbers come from public-profile-facts.md. Each card is work done
-// for an employer. Replace a card when a public project with a repository and
-// measured numbers exists.
 export const projects: Project[] = [
   {
-    title: "Visitor ID remap",
-    description:
-      "Ran a visitor ID remap of more than one million records for a large online university, including 44 many-to-one merges. Done for my employer, Pendo.",
+    slug: "visitor-id-remapping",
+    title: "Visitor ID remapping",
+    description: "I remapped visitor IDs for an online university.",
+    detail: "The migration included 44 merges in which multiple old IDs mapped to a single new one. The university confirmed the result.",
   },
   {
-    title: "Android SDK open-source compliance review",
-    description:
-      "Took the Pendo Android SDK through a device manufacturer's open-source compliance review covering 48 dependencies. It was accepted after seven revisions. Done for my employer, Pendo.",
+    slug: "salesforce-embedded-chat",
+    title: "Salesforce Embedded Chat",
+    description: "I added Salesforce Embedded Chat to the Pendo Resource Center and passed metadata into each chat.",
+    detail: "I worked with one customer over several engagements. My JavaScript supplied the metadata before a conversation started and used MutationObserver to track changes in the chat interface. Later chat integrations drew on this work.",
   },
   {
-    title: "Salesforce Embedded Chat and Knowledge integrations",
-    description:
-      "Built production integrations in JavaScript for Salesforce Embedded Chat and Salesforce Knowledge inside the Pendo Resource Center. Done for my employer, Pendo.",
-    tags: ["JavaScript", "Salesforce"],
+    slug: "salesforce-knowledge",
+    title: "Salesforce Knowledge",
+    description: "I brought Salesforce Knowledge articles into the Pendo Resource Center.",
+    detail: "I built this integration in JavaScript as a Senior Professional Services Engineer. It was a separate project from my earlier work on Embedded Chat.",
+  },
+  {
+    slug: "android-compliance",
+    title: "Android open source compliance",
+    description: "I took Pendo’s Android SDK through a device manufacturer’s open source review covering 48 dependencies.",
+    detail: "The manufacturer accepted the package after seven revisions.",
   },
 ];
