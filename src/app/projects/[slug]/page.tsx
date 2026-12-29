@@ -1,4 +1,4 @@
-import { formatTechnicalText } from "@/components/technical-text";
+import { formatTechnicalText, PendoName } from "@/components/technical-text";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { projects } from "@/data/projects";
@@ -24,9 +24,9 @@ export default async function ProjectPage(props: Props) {
   return (
     <article className="mx-auto max-w-[65ch] space-y-6 text-lg">
       <Link href="/projects" className="inline-block text-base">All projects</Link>
-      <h1>{project.title}</h1>
-      <div className="note">Professional services at Pendo</div>
-      <p>{project.description}</p>
+      <h1>{formatTechnicalText(project.title)}</h1>
+      <div className="note">Professional services at <PendoName /></div>
+      <p>{formatTechnicalText(project.description)}</p>
       <p>{formatTechnicalText(project.detail)}</p>
     </article>
   );

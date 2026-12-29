@@ -65,7 +65,7 @@ export default function Resume() {
               <span className="contact-full">{resume.github}</span>
             </a>
           </p>
-          <p className={`${muted} leading-relaxed`}>{resume.summary}</p>
+          <p className={`${muted} leading-relaxed`}>{formatTechnicalText(resume.summary)}</p>
         </section>
 
         {/* Experience */}
@@ -84,10 +84,10 @@ export default function Resume() {
                         rel="noopener noreferrer"
                         className={link}
                       >
-                        {job.company}
+                        {formatTechnicalText(job.company)}
                       </a>
                     ) : (
-                      job.company
+                      formatTechnicalText(job.company)
                     )}
                     , <span className="dates">{role.dates}</span>
                   </p>
@@ -139,7 +139,7 @@ export default function Resume() {
                 <span className="font-medium mr-2 text-zinc-900 dark:text-zinc-100">
                   {s.label}{" "}
                 </span>
-                {s.items}
+                {formatTechnicalText(s.items)}
               </p>
             ))}
           </div>
