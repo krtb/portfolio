@@ -105,8 +105,16 @@ export const resume = {
       "items": "Scenario replay, retry and timeout tests, duplicate detection"
     },
     {
-      "label": "Tools",
-      "items": "Git, Claude Code, Ollama, Salesforce, Pendo"
+      "label": "AI Tools",
+      "items": "OpenAI Codex, ChatGPT, Claude Code, Gemini, Ollama"
+    },
+    {
+      "label": "Developer Tools",
+      "items": "Git, GitHub, Playwright, cmux, Ghostty"
+    },
+    {
+      "label": "Platforms",
+      "items": "Salesforce, Pendo, Vercel"
     }
   ],
   "projects": [
