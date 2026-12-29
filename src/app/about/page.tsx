@@ -19,8 +19,11 @@ export default function About() {
         </div>
       </section>
       <section className="row">
-        <h2>Learning Python</h2>
-        <p>I’m learning Python while working with predictive models. AI tools draft much of the SQL and Python. I direct the work, review the code and run it. Outside work, I’m exploring how to test AI tools themselves.</p>
+        <h2>Building with Python</h2>
+        <div className="space-y-5">
+          <p>I’m learning Python through my work with predictive models and independent engineering projects. AI tools help me draft SQL and Python. I review the code, run it and investigate unexpected results.</p>
+          <p>My latest project, Agent Outcome Harness, explores how to verify an AI agent’s decisions against independent business records.</p>
+        </div>
       </section>
     </>
   );
