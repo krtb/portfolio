@@ -1,8 +1,9 @@
 export const personalProjects = [
   {
-    title: "WriteProof",
-    status: "In design",
-    description: "A shipment request times out. An AI agent may report that it failed even if the warehouse received it. I’m designing a way to compare the agent’s account with what actually happened.",
+    title: "Agent Outcome Harness",
+    status: "Python · SQLite",
+    description: "A customer asks for one replacement. What if the carrier accepts a second shipment just before the AI agent replies? I built a simulator to test whether a final check catches the duplicate.",
+    url: "https://github.com/krtb/agent-outcome-harness",
   },
   {
     title: "Second Reader",
