@@ -27,7 +27,7 @@ export default function Resume() {
   return (
     <>
       <div className="resume max-w-[72ch] mx-auto">
-        <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between mb-12">
+        <div className="resume-bar flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between mb-12">
           <h1 className="text-3xl tracking-tight">Resume</h1>
           <a
             href="/Kurt_Bauer_Resume.pdf"
@@ -42,17 +42,18 @@ export default function Resume() {
         {/* Header */}
         <section className="mb-12">
           <h2 className="resume-name text-2xl tracking-tight mb-1">{resume.name}</h2>
-          <p className={`${muted} mb-4`}>{resume.headline}</p>
-          <p className={`${muted} text-sm flex flex-wrap gap-x-4 gap-y-1 mb-6`}>
+          <p className={`resume-subtitle ${muted} mb-4`}>{resume.headline}</p>
+          <p className={`resume-contacts ${muted} text-sm flex flex-wrap gap-x-4 gap-y-1 mb-6`}>
             <span>{resume.location}</span>
-            <a href={`mailto:${resume.email}`}>{resume.email}</a>
+            <a href={`mailto:${resume.email}`}><span>{resume.email}</span></a>
             <a
               href={`https://${resume.linkedin}`}
               target="_blank"
               rel="noopener noreferrer"
               className={link}
             >
-              {resume.linkedin}
+              <span className="contact-short">LinkedIn <span aria-hidden="true">↗</span></span>
+              <span className="contact-full">{resume.linkedin}</span>
             </a>
             <a
               href={`https://${resume.github}`}
@@ -60,7 +61,8 @@ export default function Resume() {
               rel="noopener noreferrer"
               className={link}
             >
-              {resume.github}
+              <span className="contact-short">GitHub <span aria-hidden="true">↗</span></span>
+              <span className="contact-full">{resume.github}</span>
             </a>
           </p>
           <p className={`${muted} leading-relaxed`}>{resume.summary}</p>

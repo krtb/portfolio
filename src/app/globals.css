@@ -237,3 +237,130 @@ a:hover { color: var(--accent); }
     nav .section-link { padding-inline: .24rem; font-size: .8125rem; }
   }
 }
+
+/* Interior pages. All additions here are screen-only. */
+@media screen {
+  main:not(:has(.intro)) {
+    --block: #000;
+    --on-block: #fff;
+  }
+  .dark main:not(:has(.intro)) {
+    --block: #fff;
+    --on-block: #000;
+  }
+  main > h1,
+  main > article > h1 {
+    width: fit-content;
+    max-width: 100%;
+    padding: .065em .14em .1em;
+    background: var(--block);
+    color: var(--on-block);
+    overflow-wrap: anywhere;
+  }
+  main > h1 { margin-bottom: 0; }
+  main > h1 + .row {
+    border-top: 0;
+    padding-top: clamp(2.75rem, 5vw, 4rem);
+  }
+  main > article > h1 + .note { line-height: 1.5; }
+
+  /* The resume title stays plain. The contact links carry the contrast. */
+  .resume .resume-bar {
+    display: flex;
+    flex-flow: row wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-bottom: clamp(2rem, 4vw, 3rem);
+  }
+  .resume h1 {
+    font-size: clamp(2.3rem, 4vw, 3.5rem);
+    letter-spacing: -.04em;
+    line-height: 1.1;
+  }
+  .resume a[download] {
+    align-self: center;
+    min-height: 44px;
+    border: 1px solid currentColor;
+    border-radius: 0;
+    color: var(--foreground);
+    transition: none;
+  }
+  .resume a[download]:is(:hover, :focus-visible, :active) {
+    background-color: var(--block);
+    border-color: var(--block);
+    color: var(--on-block);
+  }
+  .resume .resume-name {
+    font-family: var(--font-geist-sans), Arial, Helvetica, sans-serif;
+    font-size: clamp(1.75rem, 3vw, 2rem);
+    font-weight: 700;
+    letter-spacing: -.035em;
+    line-height: 1.2;
+  }
+  .resume-subtitle, .resume-contacts > span {
+    color: var(--muted);
+    font: .9375rem/1.5 var(--font-geist-mono), monospace;
+  }
+  .resume .resume-subtitle { margin: .5rem 0 .75rem; }
+  .resume-contacts {
+    align-items: center;
+    gap: .125rem .75rem;
+    margin-bottom: 1.25rem;
+  }
+  .resume-contacts > span { font-size: .875rem; }
+  .resume-contacts .contact-full { display: none; }
+  .resume .resume-contacts a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    max-width: 100%;
+    color: var(--on-block);
+    text-decoration: none;
+    transition: none;
+  }
+  .resume-contacts a > span {
+    padding: .25em .5em;
+    background: var(--block);
+    font-weight: 550;
+    line-height: 1.45;
+    overflow-wrap: anywhere;
+  }
+  .resume-contacts a:is(:hover, :active, :focus-visible) > span {
+    text-decoration: underline;
+    text-underline-offset: .15em;
+  }
+  @media (max-width: 540px) {
+    .resume-contacts > span { flex-basis: 100%; }
+    .resume-contacts { column-gap: .625rem; }
+  }
+  .resume section > h2:not(.resume-name) {
+    margin-bottom: 1.5rem;
+    color: var(--foreground);
+    font-size: clamp(1.625rem, 2.45vw, 1.875rem);
+    font-weight: 700;
+    letter-spacing: -.035em;
+    line-height: 1.15;
+    text-transform: none;
+    text-wrap: balance;
+  }
+  .resume section > h2:not(.resume-name)::before {
+    content: "";
+    display: block;
+    width: 1.75rem;
+    height: 3px;
+    margin-bottom: .75rem;
+    background: var(--accent);
+  }
+  .resume .role + .role {
+    border-top: 1px solid var(--rule);
+    padding-top: 1.5rem;
+  }
+  @media (forced-colors: active) {
+    .resume-contacts a > span { text-decoration: underline; }
+  }
+}
+
+@media print {
+  .resume-contacts .contact-short { display: none; }
+}
