@@ -1,3 +1,4 @@
+import { SectionNav } from "@/components/section-nav";
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import { ThemeProvider } from "./providers";
@@ -55,24 +56,7 @@ export default function RootLayout({
                 <span className="brand-name max-[479px]:hidden">Kurt Bauer</span>
               </a>
               <div className="flex items-center sm:gap-1">
-                <a
-                  href="/projects"
-                  className="px-1.5 sm:px-3 py-2 text-sm text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-100 transition-colors"
-                >
-                  Projects
-                </a>
-                <a
-                  href="/resume"
-                  className="px-1.5 sm:px-3 py-2 text-sm text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-100 transition-colors"
-                >
-                  Resume
-                </a>
-                <a
-                  href="/about"
-                  className="px-1.5 sm:px-3 py-2 text-sm text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-100 transition-colors"
-                >
-                  About
-                </a>
+                <SectionNav />
                 <ThemeToggle />
               </div>
             </div>

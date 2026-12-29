@@ -61,7 +61,34 @@ main > h1 { margin-bottom: 3rem; }
 @media (min-width: 768px) {
   .row { grid-template-columns: 32% minmax(0, 65ch); gap: 4%; }
 }
-.row h2 { font-size: 1.45rem; line-height: 1.35; }
+.row > h2 {
+  font-size: clamp(1.625rem, 2.45vw, 1.875rem);
+  font-weight: 700;
+  letter-spacing: -.035em;
+  line-height: 1.15;
+  text-wrap: balance;
+}
+.row > h2::before {
+  content: "";
+  display: block;
+  width: 1.75rem;
+  height: 3px;
+  margin-bottom: .75rem;
+  background: var(--accent);
+}
+.row article + article {
+  border-top: 1px solid var(--rule);
+  padding-top: 1.25rem;
+}
+.row article h3 { font-weight: 550; }
+.row article .note { margin-bottom: .4rem; }
+@media (max-width: 767px) {
+  .row > h2 + div { min-width: 0; }
+  .row article p { line-height: 1.6; }
+}
+@media (min-width: 768px) {
+  .row:has(> h2) { padding-block: clamp(2.75rem, 5vw, 4rem); }
+}
 .row h3 { font-size: 1.125rem; margin-bottom: .4rem; }
 .row p, article > p { line-height: 1.75; color: var(--muted); }
 main:has(.intro) { padding-top: clamp(2.25rem, 5.25vw, 4.5rem); }
@@ -81,6 +108,86 @@ a:hover { color: var(--accent); }
 :focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
 .skip { position: absolute; top: -5rem; background: var(--background); padding: .5rem; }
 .skip:focus { top: .5rem; left: .5rem; }
+@media screen {
+  .intro > div {
+    --identity-bg: #000;
+    --identity-fg: #fff;
+    min-width: 0;
+  }
+  .dark .intro > div {
+    --identity-bg: #fff;
+    --identity-fg: #000;
+  }
+  .intro > div > :is(h1, .note) {
+    display: block;
+    width: fit-content;
+    max-width: 100%;
+    overflow-wrap: anywhere;
+    background-color: var(--identity-bg);
+    color: var(--identity-fg);
+    padding: .065em .14em .1em;
+    border-radius: 0;
+  }
+  .intro > div > .note {
+    margin-top: .55rem;
+    padding: .18em .36em;
+    line-height: 1.25;
+  }
+  .intro > div > :is(h1, .note)::selection {
+    background: var(--identity-fg);
+    color: var(--identity-bg);
+  }
+}
+
+/* Invert just the linked title. Keep the surrounding copy selectable. */
+@media screen {
+  .row article h3 a {
+    --ink: #000;
+    --paper: #fff;
+    text-decoration-color: currentColor;
+    -webkit-box-decoration-break: clone;
+    box-decoration-break: clone;
+  }
+  .dark .row article h3 a {
+    --ink: #fff;
+    --paper: #000;
+  }
+  .row article h3 a::selection {
+    background: var(--ink);
+    color: var(--paper);
+  }
+  @media (hover: hover) {
+    .row article:hover h3 a {
+      color: var(--paper);
+      background: var(--ink);
+      box-shadow: 0 0 0 .14em var(--ink);
+      text-decoration: none;
+    }
+    .row article h3 a:hover {
+      text-decoration: underline currentColor;
+      text-underline-offset: .13em;
+      text-decoration-thickness: .075em;
+    }
+  }
+  .row article h3 a:is(:focus-visible, :active) {
+    background: var(--ink);
+    color: var(--paper);
+    box-shadow: 0 0 0 .14em var(--ink);
+    text-decoration: underline currentColor;
+    text-underline-offset: .13em;
+    text-decoration-thickness: .075em;
+    cursor: pointer;
+  }
+  .row article h3 a:focus-visible {
+    outline: 2px solid var(--ink);
+    outline-offset: .28em;
+  }
+  @media (forced-colors: active) {
+    .row article h3 a:is(:focus-visible, :active) {
+      outline: 2px solid Highlight;
+    }
+  }
+}
 @media print {
   nav, footer, .skip, .resume > div:first-child, nextjs-portal { display: none; }
   main.wrap, .resume { padding: 0; width: 100%; max-width: none; }
@@ -88,4 +195,45 @@ a:hover { color: var(--accent); }
   .resume section, .resume .role { margin-bottom: 14pt; break-inside: avoid; }
   .resume section:has(.role) { break-inside: auto; }
   .resume li { margin-bottom: 3pt; line-height: 1.4; }
+}
+
+@media screen {
+  nav {
+    --nav-ink: #000;
+    --nav-paper: #fff;
+  }
+  .dark nav { --nav-ink: #fff; --nav-paper: #000; }
+  nav .section-link {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 44px;
+    padding-inline: clamp(.3rem, 1.5vw, .75rem);
+    color: var(--muted);
+    font-size: .875rem;
+    text-decoration: none;
+  }
+  nav .section-link[aria-current] span,
+  nav .section-link:is(:active, :focus-visible) span {
+    color: var(--nav-paper);
+    background: var(--nav-ink);
+    box-shadow: 0 0 0 .2em var(--nav-ink);
+  }
+  nav .section-link:is(:active, :focus-visible) span {
+    text-decoration: underline;
+    text-underline-offset: .15em;
+  }
+  @media (hover: hover) {
+    nav .section-link:hover { text-decoration: none; }
+    nav .section-link:hover span {
+      color: var(--nav-paper);
+      background: var(--nav-ink);
+      box-shadow: 0 0 0 .2em var(--nav-ink);
+      text-decoration: underline;
+      text-underline-offset: .15em;
+    }
+  }
+  @media (max-width: 360px) {
+    nav .section-link { padding-inline: .24rem; font-size: .8125rem; }
+  }
 }
