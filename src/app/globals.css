@@ -1,6 +1,6 @@
 @import "tailwindcss";
 
-@variant dark (&:is(.dark *));
+@custom-variant dark (&:where(.dark, .dark *));
 
 :root {
     --background: #ffffff;
@@ -113,17 +113,11 @@ a:hover { color: var(--accent); }
     --employer-bg: #df2053;
     --employer-fg: #fff;
   }
-  .intro .employer-name { white-space: nowrap; }
   .pendo-name {
     background-color: var(--employer-bg);
     color: var(--employer-fg);
     padding-inline: .2em;
     white-space: nowrap;
-  }
-  /* Isolate the white underline from the surrounding link decoration. */
-  main a .pendo-name {
-    display: inline-block;
-    line-height: 1.2;
   }
   main a.pendo-name, main a .pendo-name {
     color: var(--employer-fg);
@@ -135,6 +129,7 @@ a:hover { color: var(--accent); }
   main a:is(:hover, :focus-visible) .pendo-name {
     text-decoration-thickness: .115em;
   }
+  .intro > p { min-width: 0; }
   .intro > div {
     --identity-bg: #000;
     --identity-fg: #fff;
@@ -208,6 +203,27 @@ a:hover { color: var(--accent); }
     outline: 2px solid var(--ink);
     outline-offset: .28em;
   }
+  /* Paint each part of a mixed title once, including on hover and focus. */
+  .row article h3 a:has(> .pendo-name) {
+    color: inherit;
+    background: none;
+    box-shadow: none;
+    text-decoration: none;
+  }
+  .project-title-rest {
+    text-decoration: underline;
+    text-underline-offset: .24em;
+  }
+  .row article h3 a:is(:focus-visible, :active) .project-title-rest {
+    color: var(--paper);
+    background: var(--ink);
+  }
+  @media (hover: hover) {
+    .row article:hover .project-title-rest {
+      color: var(--paper);
+      background: var(--ink);
+    }
+  }
   @media (forced-colors: active) {
     .row article h3 a:is(:focus-visible, :active) {
       outline: 2px solid Highlight;
@@ -215,9 +231,28 @@ a:hover { color: var(--accent); }
   }
 }
 @media print {
-  nav, footer, .skip, .resume > div:first-child, nextjs-portal { display: none; }
+  :root, :root.dark {
+    color-scheme: light !important;
+    --foreground: #171717;
+    --background: #fff;
+    --muted: #373742;
+    --accent: #00685e;
+    --rule: #dcdfe2;
+  }
+  .resume .text-zinc-600 { color: var(--muted); }
+  .resume .text-zinc-900 { color: var(--foreground); }
+  nav, footer, .skip, .resume-bar, nextjs-portal { display: none; }
   main.wrap, .resume { padding: 0; width: 100%; max-width: none; }
   .resume { font-size: 10pt; }
+  .resume-heading {
+    font-size: 10pt;
+    font-weight: 650;
+    letter-spacing: .04em;
+    text-transform: uppercase;
+    margin-bottom: .75rem;
+  }
+  .resume-contacts { gap: .5rem .9rem; margin-bottom: 1rem; }
+  .resume .resume-contacts a { color: inherit; }
   .resume section, .resume .role { margin-bottom: 14pt; break-inside: avoid; }
   .resume section:has(.role) { break-inside: auto; }
   .resume li { margin-bottom: 3pt; line-height: 1.4; }
@@ -259,7 +294,10 @@ a:hover { color: var(--accent); }
       text-underline-offset: .15em;
     }
   }
+  nav .brand { min-height: 44px; min-width: 44px; }
+  nav button:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
   @media (max-width: 360px) {
+    nav > .wrap { width: calc(100% - 1rem); }
     nav .section-link { padding-inline: .24rem; font-size: .8125rem; }
   }
 }
@@ -360,17 +398,16 @@ a:hover { color: var(--accent); }
     .resume-contacts > span { flex-basis: 100%; }
     .resume-contacts { column-gap: .625rem; }
   }
-  .resume section > h2:not(.resume-name) {
+  .resume .resume-heading {
     margin-bottom: 1.5rem;
     color: var(--foreground);
     font-size: clamp(1.625rem, 2.45vw, 1.875rem);
     font-weight: 700;
     letter-spacing: -.035em;
     line-height: 1.15;
-    text-transform: none;
     text-wrap: balance;
   }
-  .resume section > h2:not(.resume-name)::before {
+  .resume .resume-heading::before {
     content: "";
     display: block;
     width: 1.75rem;
@@ -389,4 +426,72 @@ a:hover { color: var(--accent); }
 
 @media print {
   .resume-contacts .contact-short { display: none; }
+}
+
+/* Keep each skill and its examples together when the list wraps. */
+.resume-skills > div {
+  display: grid;
+  grid-template-columns: 10.25rem minmax(0, 1fr);
+  gap: .125rem 1rem;
+  line-height: 1.55;
+  break-inside: avoid;
+}
+.resume-skills > div + div { margin-top: .75rem; }
+.resume-skills dt { font-weight: 550; }
+.resume-skills dd { margin: 0; color: var(--muted); }
+
+@media screen and (max-width: 640px) {
+  .resume-skills > div { grid-template-columns: minmax(0, 1fr); }
+  .resume-skills > div + div { margin-top: 1rem; }
+}
+@media print {
+  .resume-skills > div { grid-template-columns: 104pt minmax(0, 1fr); gap: 8pt; line-height: 1.4; }
+  .resume-skills > div + div { margin-top: 5pt; }
+  .resume-skills dd { color: inherit; }
+}
+
+.load-example {
+  border-top: 1px solid var(--rule);
+  padding-top: 1.75rem;
+}
+.load-example h2 {
+  font-size: clamp(1.5rem, 3vw, 1.875rem);
+  line-height: 1.2;
+  letter-spacing: -.035em;
+  font-weight: 700;
+}
+.load-example h2::before {
+  content: "";
+  display: block;
+  width: 1.75rem;
+  height: 3px;
+  background: var(--accent);
+  margin-bottom: .75rem;
+}
+.load-example p { color: var(--muted); line-height: 1.75; }
+.load-example table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: clamp(.875rem, 3.6vw, 1rem);
+  line-height: 1.4;
+  break-inside: avoid;
+}
+.load-example caption {
+  text-align: left;
+  color: var(--muted);
+  padding-bottom: .5rem;
+  font-size: .875rem;
+}
+.load-example :is(th, td) {
+  padding: .7rem .2rem;
+  border-bottom: 1px solid var(--rule);
+  text-align: right;
+}
+.load-example th { font-weight: 550; }
+.load-example thead th { color: var(--accent); border-color: currentColor; }
+.load-example tr > :first-child { padding-left: 0; text-align: left; }
+.load-example tr > :last-child { padding-right: 0; }
+.load-example td { font-family: var(--font-geist-mono), monospace; }
+@media (max-width: 360px) {
+  .load-example th { overflow-wrap: anywhere; }
 }

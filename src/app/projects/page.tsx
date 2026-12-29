@@ -2,7 +2,7 @@ import { ProjectList } from "@/components/project-list";
 
 export const metadata = {
   title: "Projects, Kurt Bauer",
-  description: "Kurt Bauer’s projects in AI evaluation, customer integrations and data migration, with examples from his work at Pendo.",
+  description: "Kurt Bauer’s work on predictive models, AI agent evaluation, customer integrations and data migration at Pendo and in personal projects.",
 };
 
 export default function Projects() {
