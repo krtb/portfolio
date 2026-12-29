@@ -21,13 +21,38 @@ export async function generateMetadata(props: Props) {
 
 export default async function ProjectPage(props: Props) {
   const project = await getProject(props);
+  const { example } = project;
   return (
     <article className="mx-auto max-w-[65ch] space-y-6 text-lg">
-      <Link href="/projects" className="inline-block text-base">All projects</Link>
+      <Link href="/projects" className="inline-block text-base">All Projects</Link>
       <h1>{formatTechnicalText(project.title)}</h1>
-      <div className="note">Professional services at <PendoName /></div>
+      <div className="note">{project.team} at <PendoName /></div>
       <p>{formatTechnicalText(project.description)}</p>
       <p>{formatTechnicalText(project.detail)}</p>
+      {example && (
+        <section className="load-example space-y-5" aria-labelledby="example-title">
+          <h2 id="example-title">{example.title}</h2>
+          <p>{formatTechnicalText(example.intro)}</p>
+          <table>
+            <caption>{example.caption}</caption>
+            <thead>
+              <tr>
+                {example.columns.map(label => <th key={label} scope="col">{label}</th>)}
+              </tr>
+            </thead>
+            <tbody>
+              {example.rows.map(([label, ...counts]) => (
+                <tr key={label}>
+                  <th scope="row">{label}</th>
+                  {counts.map((count, index) => <td key={example.columns[index + 1]}>{count}</td>)}
+                </tr>
+              ))}
+            </tbody>
+          </table>
+          <p>{formatTechnicalText(example.explanation)}</p>
+          <p>{formatTechnicalText(example.takeaway)}</p>
+        </section>
+      )}
     </article>
   );
 }

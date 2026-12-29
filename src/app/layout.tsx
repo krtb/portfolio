@@ -18,7 +18,7 @@ const geistMono = Geist_Mono({
 
 export const metadata: Metadata = {
   title: "Kurt Bauer, Senior Customer Engineer",
-  description: "Kurt Bauer is a Senior Customer Engineer in Brooklyn. He evaluates predictive models at Pendo and builds tools to check the work of AI agents.",
+  description: "Kurt Bauer is a Senior Customer Engineer in Brooklyn. He helps customers evaluate churn models at Pendo and builds tools to check AI agents’ claims against business records.",
 };
 
 export default function RootLayout({
@@ -27,7 +27,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" suppressHydrationWarning>
+    <html lang="en" className="dark" suppressHydrationWarning>
       <head>
         {/* Clash Grotesk from Fontshare, used for the logo lockup */}
         <link

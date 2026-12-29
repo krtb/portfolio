@@ -9,11 +9,7 @@ export const metadata: Metadata = {
     "Resume of Kurt Bauer, Senior Customer Engineer in Brooklyn, New York. Read it here or download the PDF.",
 };
 
-const sectionLabel =
-  "text-sm text-zinc-600 dark:text-zinc-400 uppercase tracking-wide mb-4";
 const muted = "text-zinc-600 dark:text-zinc-400";
-const link =
-  "underline underline-offset-4 decoration-zinc-300 dark:decoration-zinc-700 hover:text-zinc-900 dark:hover:text-zinc-100 transition-colors";
 
 const companyUrls: Record<string, string> = {
   Pendo: "https://www.pendo.io",
@@ -27,12 +23,12 @@ export default function Resume() {
   return (
     <>
       <div className="resume max-w-[72ch] mx-auto">
-        <div className="resume-bar flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between mb-12">
-          <h1 className="text-3xl tracking-tight">Resume</h1>
+        <div className="resume-bar">
+          <h1>Resume</h1>
           <a
             href="/Kurt_Bauer_Resume.pdf"
             download
-            className="inline-flex items-center justify-center gap-2 self-start rounded-lg border border-zinc-200 dark:border-zinc-800 px-4 py-3 text-sm font-medium hover:border-zinc-300 dark:hover:border-zinc-700 transition-colors"
+            className="inline-flex items-center justify-center gap-2 px-4 py-3 text-sm font-medium"
           >
             <Download size={16} aria-hidden="true" />
             Download PDF
@@ -43,14 +39,13 @@ export default function Resume() {
         <section className="mb-12">
           <h2 className="resume-name text-2xl tracking-tight mb-1">{resume.name}</h2>
           <p className={`resume-subtitle ${muted} mb-4`}>{resume.headline}</p>
-          <p className={`resume-contacts ${muted} text-sm flex flex-wrap gap-x-4 gap-y-1 mb-6`}>
+          <p className="resume-contacts text-sm flex flex-wrap">
             <span>{resume.location}</span>
             <a href={`mailto:${resume.email}`}><span>{resume.email}</span></a>
             <a
               href={`https://${resume.linkedin}`}
               target="_blank"
               rel="noopener noreferrer"
-              className={link}
             >
               <span className="contact-short">LinkedIn <span aria-hidden="true">↗</span></span>
               <span className="contact-full">{resume.linkedin}</span>
@@ -59,7 +54,6 @@ export default function Resume() {
               href={`https://${resume.github}`}
               target="_blank"
               rel="noopener noreferrer"
-              className={link}
             >
               <span className="contact-short">GitHub <span aria-hidden="true">↗</span></span>
               <span className="contact-full">{resume.github}</span>
@@ -70,7 +64,7 @@ export default function Resume() {
 
         {/* Experience */}
         <section className="mb-12">
-          <h2 className={sectionLabel}>Experience</h2>
+          <h2 className="resume-heading">Experience</h2>
           <div className="space-y-8">
             {resume.jobs.flatMap((job) =>
               job.roles.map((role) => (
@@ -82,9 +76,9 @@ export default function Resume() {
                         href={companyUrls[job.company]}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className={link}
+                        className={job.company === "Pendo" ? "pendo-name" : undefined}
                       >
-                        {formatTechnicalText(job.company)}
+                        {job.company}
                       </a>
                     ) : (
                       formatTechnicalText(job.company)
@@ -104,9 +98,22 @@ export default function Resume() {
           </div>
         </section>
 
+        {/* Public work */}
+        <section className="mb-12">
+          <h2 className="resume-heading">Selected Projects</h2>
+          <div className="space-y-5">
+            {resume.projects.map(({ title, url, description }) => (
+              <div key={url}>
+                <h3><a href={url}>{title}</a></h3>
+                <p className={muted}>{description}</p>
+              </div>
+            ))}
+          </div>
+        </section>
+
         {/* Education */}
         <section className="mb-12">
-          <h2 className={sectionLabel}>Education</h2>
+          <h2 className="resume-heading">Education</h2>
           <div className="space-y-2">
             {resume.education.map((e) => (
               <p key={e.school} className={muted}>
@@ -116,7 +123,6 @@ export default function Resume() {
                       href={schoolUrls[e.school]}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className={link}
                     >
                       {e.school}
                     </a>
@@ -132,17 +138,15 @@ export default function Resume() {
 
         {/* Skills */}
         <section>
-          <h2 className={sectionLabel}>Technical skills</h2>
-          <div className="space-y-2">
-            {resume.skills.map((s) => (
-              <p key={s.label} className={muted}>
-                <span className="font-medium mr-2 text-zinc-900 dark:text-zinc-100">
-                  {s.label}{" "}
-                </span>
-                {formatTechnicalText(s.items)}
-              </p>
+          <h2 className="resume-heading">Technical Skills</h2>
+          <dl className="resume-skills">
+            {resume.skills.map(({ label, items }) => (
+              <div key={label}>
+                <dt>{label}</dt>
+                <dd>{formatTechnicalText(items)}</dd>
+              </div>
             ))}
-          </div>
+          </dl>
         </section>
       </div>
     </>
