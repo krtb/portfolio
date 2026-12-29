@@ -109,6 +109,16 @@ a:hover { color: var(--accent); }
 .skip { position: absolute; top: -5rem; background: var(--background); padding: .5rem; }
 .skip:focus { top: .5rem; left: .5rem; }
 @media screen {
+  .intro {
+    --employer-bg: #ff4876;
+    --employer-fg: #000;
+  }
+  .intro .employer-name { white-space: nowrap; }
+  .intro .employer-name > span {
+    background-color: var(--employer-bg);
+    color: var(--employer-fg);
+    padding-inline: .2em;
+  }
   .intro > div {
     --identity-bg: #000;
     --identity-fg: #fff;

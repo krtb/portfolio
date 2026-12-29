@@ -18,7 +18,7 @@ const geistMono = Geist_Mono({
 
 export const metadata: Metadata = {
   title: "Kurt Bauer, Senior Customer Engineer",
-  description: "Kurt Bauer’s projects, experience and work with predictive models at Pendo.",
+  description: "Kurt Bauer is a Senior Customer Engineer in Brooklyn. He evaluates predictive models at Pendo and builds tools to check the work of AI agents.",
 };
 
 export default function RootLayout({
