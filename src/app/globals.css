@@ -109,15 +109,31 @@ a:hover { color: var(--accent); }
 .skip { position: absolute; top: -5rem; background: var(--background); padding: .5rem; }
 .skip:focus { top: .5rem; left: .5rem; }
 @media screen {
-  .intro {
-    --employer-bg: #ff4876;
-    --employer-fg: #000;
+  main {
+    --employer-bg: #df2053;
+    --employer-fg: #fff;
   }
   .intro .employer-name { white-space: nowrap; }
-  .intro .employer-name > span {
+  .pendo-name {
     background-color: var(--employer-bg);
     color: var(--employer-fg);
     padding-inline: .2em;
+    white-space: nowrap;
+  }
+  /* Isolate the white underline from the surrounding link decoration. */
+  main a .pendo-name {
+    display: inline-block;
+    line-height: 1.2;
+  }
+  main a.pendo-name, main a .pendo-name {
+    color: var(--employer-fg);
+    text-decoration: underline currentColor;
+    text-decoration-thickness: .075em;
+    text-underline-offset: .12em;
+  }
+  main a.pendo-name:is(:hover, :focus-visible),
+  main a:is(:hover, :focus-visible) .pendo-name {
+    text-decoration-thickness: .115em;
   }
   .intro > div {
     --identity-bg: #000;

@@ -1,3 +1,5 @@
+import { PendoName } from "@/components/technical-text";
+
 export const metadata = {
   title: "About, Kurt Bauer",
   description: "Kurt Bauer on studying literature and linguistics, moving into software engineering and learning to test AI agents.",
@@ -20,10 +22,10 @@ export default function About() {
       <section className="row">
         <h2>Working with customers</h2>
         <div className="space-y-5">
-          <p>I joined Pendo in 2021 and spent four and a half years in professional services. I built JavaScript integrations, ran migrations and added routes to a shared internal tool built with Node.js and Express.</p>
-          <p>One financial services customer had a workflow with more than 140 undocumented steps. To move it over to Pendo, I had to piece together what each step did. I got it down to 14.</p>
-          <p>My biggest project was developing the customer delivery roadmap for Pendo Data Sync. I started it on my own. Eventually, I had to figure out what the next consultant would need to run an engagement without me. I pulled together the kickoff materials, technical notes and a handoff guide.</p>
-          <p>In July 2026, I joined Pendo Predict as a Senior Customer Engineer. A customer can be at risk of leaving and still renew. When I look into a surprising score, I want to know how old the data was and what counted as churn in the first place.</p>
+          <p>I joined <PendoName /> in 2021 and spent four and a half years in professional services. I built JavaScript integrations, ran migrations and added routes to a shared internal tool built with Node.js and Express.</p>
+          <p>One financial services customer had a workflow with more than 140 undocumented steps. To move it over to <PendoName />, I had to piece together what each step did. I got it down to 14.</p>
+          <p>My biggest project was developing the customer delivery roadmap for <PendoName /> Data Sync. I started it on my own. Eventually, I had to figure out what the next consultant would need to run an engagement without me. I pulled together the kickoff materials, technical notes and a handoff guide.</p>
+          <p>In July 2026, I joined <PendoName /> Predict as a Senior Customer Engineer. A customer can be at risk of leaving and still renew. When I look into a surprising score, I want to know how old the data was and what counted as churn in the first place.</p>
         </div>
       </section>
       <section className="row">
