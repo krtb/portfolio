@@ -203,27 +203,6 @@ a:hover { color: var(--accent); }
     outline: 2px solid var(--ink);
     outline-offset: .28em;
   }
-  /* Paint each part of a mixed title once, including on hover and focus. */
-  .row article h3 a:has(> .pendo-name) {
-    color: inherit;
-    background: none;
-    box-shadow: none;
-    text-decoration: none;
-  }
-  .project-title-rest {
-    text-decoration: underline;
-    text-underline-offset: .24em;
-  }
-  .row article h3 a:is(:focus-visible, :active) .project-title-rest {
-    color: var(--paper);
-    background: var(--ink);
-  }
-  @media (hover: hover) {
-    .row article:hover .project-title-rest {
-      color: var(--paper);
-      background: var(--ink);
-    }
-  }
   @media (forced-colors: active) {
     .row article h3 a:is(:focus-visible, :active) {
       outline: 2px solid Highlight;

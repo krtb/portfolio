@@ -27,11 +27,7 @@ export function ProjectList({ compact = false }: { compact?: boolean }) {
             <article key={slug}>
               <h3>
                 <Link href={`/projects/${slug}`}>
-                  {title.startsWith("Pendo ") ? (
-                    <>
-                      <PendoName /> <span className="project-title-rest">{title.slice("Pendo ".length)}</span>
-                    </>
-                  ) : formatTechnicalText(title)}
+                  {formatTechnicalText(title.replace(/^Pendo /, ""))}
                 </Link>
               </h3>
               <p>{formatTechnicalText(description)}</p>
