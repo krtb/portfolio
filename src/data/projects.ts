@@ -4,6 +4,7 @@ export const personalProjects = [
     status: "Python · SQLite",
     featured: true,
     description: "A customer asks for one replacement. What if the carrier accepts a second shipment just before the agent replies? I designed a harness to replay nine simulated scenarios using recorded actions from one local Qwen run. In one case, the last check before the reply caught a duplicate that arrived after the first check.",
+    slug: "agent-outcome-harness",
     url: "https://github.com/krtb/agent-outcome-harness",
   },
   {
@@ -11,6 +12,7 @@ export const personalProjects = [
     status: "Early development",
     featured: false,
     description: "My first script calls the Claude API and reports token usage and estimated cost. Next I’ll test whether a checklist helps an AI reviewer catch more defects and how often it raises false alarms.",
+    slug: "second-reader",
     url: "https://github.com/krtb/second-reader",
   },
 ];
@@ -21,6 +23,7 @@ export type Project = {
   title: string;
   description: string;
   detail: string;
+  useDetailAsCaption?: boolean;
   discussion?: {
     title: string;
     paragraphs: string[];
@@ -112,6 +115,7 @@ export const projects: Project[] = [
   {
     team: "Professional Services",
     slug: "visitor-id-remapping",
+    useDetailAsCaption: true,
     title: "Visitor ID Remapping",
     description: "I remapped visitor IDs for a large online university.",
     detail: "In 44 cases, several old IDs mapped to a single new one. I handled those merges as part of the migration, and the university confirmed the result.",
@@ -119,6 +123,7 @@ export const projects: Project[] = [
   {
     team: "Professional Services",
     slug: "android-compliance",
+    useDetailAsCaption: true,
     title: "Android Open-Source Compliance",
     description: "I took Pendo’s Android SDK through a device manufacturer’s open-source compliance review.",
     detail: "The manufacturer reviewed the SDK’s dependencies and accepted the compliance package after seven revisions.",
