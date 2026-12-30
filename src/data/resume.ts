@@ -26,8 +26,8 @@ export const resume = {
           "dates": "August 2023 to June 2026",
           "bullets": [
             "Developed the customer delivery roadmap for Pendo Data Sync. Mapped reporting needs to the export schema and advised engineers when to reload a full day of events and when to replace only the matches for a single page or feature.",
-            "Integrated Salesforce Knowledge search and article reading into the Pendo Resource Center. Coordinated Salesforce access and investigated production issues using browser requests and middleware logs.",
-            "Adapted a NiCE CXone chat integration pattern for Salesforce Enhanced Chat. Reproduced a bug that left users without a way back to the help panel after minimizing chat and verified the fix in the browser.",
+            "Integrated Salesforce Knowledge into the Pendo Resource Center. Traced four missing article suggestions to a spreadsheet row limit and verified the fix in production.",
+            "Handled restored NiCE CXone sessions and adapted the integration for Salesforce Enhanced Chat. Fixed a bug that left users unable to return to help after minimizing chat.",
             "Led a financial services customer’s migration from a competing platform. Reverse-engineered more than 140 undocumented workflow steps and reduced the process to 14.",
             "Remapped visitor IDs for a large online university, including 44 many-to-one merges. The university confirmed the result.",
             "Took Pendo’s Android SDK through a device manufacturer’s open-source compliance review. The manufacturer accepted the package after seven revisions.",

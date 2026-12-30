@@ -85,15 +85,29 @@ export const projects: Project[] = [
     team: "Professional Services",
     slug: "salesforce-knowledge",
     title: "Salesforce Knowledge",
-    description: "I brought Salesforce Knowledge into the Pendo Resource Center so people could search, read and follow links between articles without leaving the app.",
-    detail: "The panel suggested articles based on the page someone was viewing. The customer’s content team matched pages to search terms in a spreadsheet. When five page mappings didn’t work, I traced four of them to a limit on how many rows the integration read. I raised the limit and verified the fix in production. The fifth page was missing from the spreadsheet itself.",
+    description: "I brought Salesforce Knowledge into the Pendo Resource Center so people could find articles for the page they were on and follow related links without leaving the app.",
+    discussion: {
+      title: "Why Five Pages Had No Suggestions",
+      paragraphs: [
+        "The customer’s content team used a spreadsheet to match pages in the app to search terms. When five pages didn’t show the expected articles, I checked which rows the integration actually read.",
+        "Four mappings fell beyond the row limit. I raised the limit and verified the fix in production. The fifth page was missing from the spreadsheet. Changing the code again wouldn’t have fixed it.",
+      ],
+    },
+    detail: "Once someone opened an article, they could follow a link to another one and use the panel’s back button to return. I also worked on expanding screenshots so readers could see details that were hard to make out in a narrow panel.",
   },
   {
     team: "Professional Services",
     slug: "salesforce-embedded-chat",
     title: "Support Chat Integrations",
-    description: "I connected the Pendo Resource Center to NiCE CXone, Salesforce Enhanced Chat and an AI support widget.",
-    detail: "I first tried embedding Salesforce chat in the help panel. Reopening the panel could start the chat script twice. I adapted a pattern I’d used with CXone. The panel closed while chat ran on the page and returned when the user minimized or closed chat. I worked with engineers on what data the APIs could provide and where new endpoints might help. AI assistants drafted much of the code for Salesforce chat and the support widget. I tested both in the browser.",
+    description: "I connected NiCE CXone, Salesforce Enhanced Chat and an AI support widget to the Pendo Resource Center. The tricky part was keeping the help panel and an active conversation from covering each other.",
+    discussion: {
+      title: "When a Conversation Survives a Refresh",
+      paragraphs: [
+        "CXone could reopen a conversation after a page refresh. If the help panel opened too, a customer could end up looking at a new chat form while their original conversation was still active. I checked for a restored session and closed the panel so the conversation took priority.",
+        "With Salesforce, reopening the panel could start the chat script twice. I adapted the CXone approach to let chat run separately from the panel. I used the Salesforce launch API to open chat and a MutationObserver to watch for changes to the chat window. When the user minimized or closed it, the help panel came back.",
+      ],
+    },
+    detail: "I reproduced the minimize bug in the browser and verified that users could get back to help. AI assistants drafted much of the Salesforce and AI widget code. I tested both integrations in the browser.",
   },
   {
     team: "Professional Services",
