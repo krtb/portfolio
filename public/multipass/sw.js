@@ -1,5 +1,5 @@
 // Increment when changing any file in this directory.
-const cacheName='kb-event-499-1'
+const cacheName='kb-event-4911-1'
 const files=['pass.html','Kurt-Bauer-Calling-Card.png','Multipass.png','Kurt-Bauer.vcf','app.webmanifest','apple.png','kb.png','small.png','space-bold.woff','geist.woff','geist-mono.woff'].map(p=>new URL(p,self.registration.scope).href)
 self.oninstall=e=>e.waitUntil((async()=>{
   const cache=await caches.open(cacheName)

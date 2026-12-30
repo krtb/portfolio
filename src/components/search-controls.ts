@@ -1,8 +1,11 @@
+import { type Locale } from "@/i18n/locale";
+import { translator } from "@/i18n/translate";
 import { searchPortfolio } from "../data/search";
 
 // The native dialog manages background interaction and keyboard focus. The
 // result list is intentionally empty in the initial HTML on every route.
-export function bindSearch(dialog: HTMLDialogElement, destination = (href: string) => href) {
+export function bindSearch(dialog: HTMLDialogElement, destination = (href: string) => href, locale: Locale = "default") {
+  const t = translator(locale);
   const input = dialog.querySelector<HTMLInputElement>("#find-term")!;
   const results = dialog.querySelector<HTMLUListElement>("#find-results")!;
   const count = dialog.querySelector<HTMLElement>(".find-count")!;
@@ -26,11 +29,11 @@ export function bindSearch(dialog: HTMLDialogElement, destination = (href: strin
 
   function update() {
     const query = input.value.trim();
-    const hits = searchPortfolio(query);
+    const hits = searchPortfolio(query, locale);
     topics.hidden = Boolean(query && hits.length);
-    count.textContent = !query ? "Quick links" : hits.length === 0
-      ? "No matches. Try a shorter term or choose a suggestion."
-      : hits.length === 1 ? "1 result" : hits.length + " results";
+    count.textContent = !query ? t("Quick links") : hits.length === 0
+      ? t("No matches. Try a shorter term or choose a suggestion.")
+      : hits.length === 1 ? t("1 result") : hits.length + t(" results");
     const list = document.createDocumentFragment();
     for (const {href, title, kind, snippet} of hits) {
       const row = document.createElement("li");

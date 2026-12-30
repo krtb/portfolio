@@ -1,14 +1,16 @@
-import type { Metadata } from "next";
+import { type PageProps, localeOf, alternates } from "@/i18n/locale";
+import { translator } from "@/i18n/translate";
 import { Download } from "lucide-react";
 import { formatProductText, formatTechnicalText } from "@/components/technical-text";
 import { roleId } from "@/data/search";
 import { resume } from "@/data/resume";
 
-export const metadata: Metadata = {
-  title: "Resume, Kurt Bauer",
-  description:
-    "Resume of Kurt Bauer, Senior Customer Engineer in Brooklyn, New York. Read it here or download the PDF.",
-};
+export async function generateMetadata({ params }: PageProps) {
+  const locale = localeOf(await params);
+  const t = translator(locale);
+  return { title: t("Resume") + ", Kurt Bauer", description: t("Resume of Kurt Bauer, Senior Customer Engineer in Brooklyn, New York. Read it here or download the PDF."),
+    alternates: alternates(locale, "/resume") };
+}
 
 const muted = "text-zinc-600 dark:text-zinc-400";
 
@@ -20,19 +22,21 @@ const schoolUrls: Record<string, string> = {
   "University of Florida": "https://www.ufl.edu",
 };
 
-export default function Resume() {
+export default async function Resume({ params }: PageProps) {
+  const locale = localeOf(await params);
+  const t = translator(locale);
   return (
     <>
       <div className="resume max-w-[72ch] mx-auto">
         <div className="resume-bar">
-          <h1>Resume</h1>
+          <h1>{t("Resume")}</h1>
           <a
             href="/Kurt_Bauer_Resume.pdf"
-            download
+            download hrefLang="en"
             className="inline-flex items-center justify-center gap-2 px-4 py-3 text-sm font-medium"
           >
             <Download size={16} aria-hidden="true" />
-            Download PDF
+            {t("Download PDF")}
           </a>
         </div>
 
@@ -60,12 +64,12 @@ export default function Resume() {
               <span className="contact-full">{resume.github}</span>
             </a>
           </p>
-          <p className={`${muted} leading-relaxed`}>{formatTechnicalText(resume.summary)}</p>
+          <p className={`${muted} leading-relaxed`}>{formatTechnicalText(t(resume.summary))}</p>
         </section>
 
         {/* Experience */}
         <section className="mb-12">
-          <h2 className="resume-heading" id="experience">Experience</h2>
+          <h2 className="resume-heading" id="experience">{t("Experience")}</h2>
           <div className="space-y-8">
             {resume.jobs.flatMap((job) =>
               job.roles.map((role) => (
@@ -82,15 +86,15 @@ export default function Resume() {
                         {job.company}
                       </a>
                     ) : (
-                      formatTechnicalText(job.company)
+                      formatTechnicalText(t(job.company))
                     )}
-                    , <span className="dates">{role.dates}</span>
+                    , <span className="dates">{t(role.dates)}</span>
                   </p>
                   <ul
                     className={`${muted} list-disc pl-5 space-y-2 leading-relaxed`}
                   >
                     {role.bullets.map((bullet) => (
-                      <li key={bullet}>{formatProductText(bullet)}</li>
+                      <li key={bullet}>{formatProductText(t(bullet))}</li>
                     ))}
                   </ul>
                 </div>
@@ -101,12 +105,12 @@ export default function Resume() {
 
         {/* Public work */}
         <section className="mb-12">
-          <h2 className="resume-heading" id="selected-projects">Selected Projects</h2>
+          <h2 className="resume-heading" id="selected-projects">{t("Selected Projects")}</h2>
           <div className="space-y-5">
             {resume.projects.map(({ title, url, description }) => (
               <div key={url}>
-                <h3><a href={url}>{title}</a></h3>
-                <p className={muted}>{description}</p>
+                <h3><a href={url}>{t(title)}</a></h3>
+                <p className={muted}>{t(description)}</p>
               </div>
             ))}
           </div>
@@ -114,7 +118,7 @@ export default function Resume() {
 
         {/* Education */}
         <section className="mb-12">
-          <h2 className="resume-heading" id="education">Education</h2>
+          <h2 className="resume-heading" id="education">{t("Education")}</h2>
           <div className="space-y-2">
             {resume.education.map((e) => (
               <p key={e.school} className={muted}>
@@ -131,7 +135,7 @@ export default function Resume() {
                     e.school
                   )}
                 </span>
-                , {e.detail}
+                , {t(e.detail)}
               </p>
             ))}
           </div>
@@ -139,12 +143,12 @@ export default function Resume() {
 
         {/* Skills */}
         <section>
-          <h2 className="resume-heading" id="technical-skills">Technical Skills</h2>
+          <h2 className="resume-heading" id="technical-skills">{t("Technical Skills")}</h2>
           <dl className="resume-skills">
             {resume.skills.map(({ label, items }) => (
-              <div key={label}>
-                <dt>{label}</dt>
-                <dd>{formatTechnicalText(items)}</dd>
+              <div key={t(label)}>
+                <dt>{t(label)}</dt>
+                <dd>{formatTechnicalText(t(items))}</dd>
               </div>
             ))}
           </dl>

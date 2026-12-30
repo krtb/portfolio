@@ -1,3 +1,5 @@
+import { type Locale } from "@/i18n/locale";
+import { translator } from "@/i18n/translate";
 import { personalProjects, projects } from "./projects";
 import { posts } from "./posts";
 import { resume } from "./resume";
@@ -12,10 +14,10 @@ type Entry = {
 
 // These are lookup terms, never title or job claims. Results show the work itself.
 const topics: Record<string, string> = {
-  "agent-outcome-harness": "AI evaluation agent evals LLM reliability LLM evaluation AI agents agent safety applied AI testing retry timeout duplicate detection verification tool calling scenario replay agentic AI",
+  "agent-outcome-harness": "AI evaluation evaluación de IA KI Tests agent evals LLM reliability LLM evaluation AI agents agent safety applied AI testing retry timeout duplicate detection verification tool calling scenario replay agentic AI",
   "second-reader": "AI code review LLM Claude API tokens cost estimation",
   "predict-model-delivery": "predictive analytics ML machine learning evaluation data science predictive modeling retention churn risk labels customer success SQL testing model validation forward deployed engineer FDE applied AI",
-  "data-sync": "presales solutions engineering customer facing consulting implementation ETL ELT data engineering integration data pipeline batch warehouse Avro Snowflake bilingual español forward deployed engineer FDE",
+  "data-sync": "presales solutions engineering customer facing consulting implementation ETL ELT data engineering integration data pipeline batch warehouse Avro Snowflake bilingual español spanisch forward deployed engineer FDE",
   "migration-tools": "full stack web development frontend backend JavaScript Vue.js Node.js REST APIs Express endpoints internal tools developer tooling",
   "salesforce-knowledge": "SFDC KB knowledge base CRM customer integration resource center search contextual help troubleshooting production debugging",
   "salesforce-embedded-chat": "SFDC embedded service CXone CRM JavaScript DOM integration session recovery support chat live chat",
@@ -26,8 +28,13 @@ const topics: Record<string, string> = {
 const entries: Entry[] = [
   {
     title: "Calling Card", kind: "Contact", href: "/card",
-    terms: "multipass multi pass offline vcard vcf QR code scan business card save contact networking events share email",
+    terms: "multipass multi pass offline vcard vcf QR code scan business card save contact networking events share email contacto tarjeta de visita visitenkarte kontakt",
     lines: ["Open MULTIPASS to save Kurt Bauer’s contact details or share his QR code."],
+  },
+  {
+    title: "Kurt Bauer", kind: "Profile", href: "/#spoken",
+    terms: "spoken languages idiomas sprachen alemán german deutsch",
+    lines: ["I speak English, Spanish and German."],
   },
   ...projects.map(p => ({
     title: p.title.replace(/^Pendo /, ""),
@@ -51,7 +58,7 @@ const entries: Entry[] = [
   },
   {
     title: "Technical Skills", kind: "Resume", href: "/resume#technical-skills",
-    terms: "stack technologies tools frameworks programming languages competencies",
+    terms: "conocimientos técnicos technische kenntnisse stack technologies tools frameworks programming languages competencies",
     lines: resume.skills.map(s => s.label + " · " + s.items),
   },
   {
@@ -81,7 +88,7 @@ const entries: Entry[] = [
   },
   {
     title: "From Literature to Software", kind: "About", href: "/about",
-    terms: "Kurt Bauer background biography career history journalism covid NBC EachScape JW Player",
+    terms: "Kurt Bauer background biography career history deutsch alemán german journalism covid NBC EachScape JW Player",
     lines: ["How I went from studying English literature to building apps and supporting live video."],
   },
   {
@@ -134,10 +141,25 @@ function normalize(text: string) {
     .replace(/[^a-z0-9]+/g, " ").trim();
 }
 
-const records = entries.map(entry => ({
+function localize(entry: Entry, locale: Locale): Entry {
+  const t = translator(locale);
+  const line = (text: string) => text.split(" · ").map(t).join(" · ");
+  return {
+    ...entry, title: t(entry.title),
+    kind: line(entry.kind).replace("Blog · Post ", "Blog · " + t("Post") + " "),
+    lines: entry.lines.map(line),
+    terms: [entry.terms, entry.title, ...entry.lines].join(" "),
+  };
+}
+
+function index(locale: Locale) {
+  return entries.map(original => localize(original, locale)).map(entry => ({
   entry, title: normalize(entry.title), tags: normalize(entry.terms + " " + entry.kind),
   lines: entry.lines.map(normalize),
-}));
+  }));
+}
+
+const indexes = new Map<Locale, ReturnType<typeof index>>();
 
 const shortcuts = ["/resume#experience", "/resume#technical-skills", "/projects", "/resume"];
 
@@ -152,13 +174,16 @@ function excerpt(text: string, words: string[]) {
   return (start ? "… " : "") + parts.slice(start, end).join(" ") + (end < parts.length ? "…" : "");
 }
 
-export function searchPortfolio(input: string) {
+export function searchPortfolio(input: string, locale: Locale = "default") {
+  const t = translator(locale);
+  const records = indexes.get(locale) ?? index(locale);
+  indexes.set(locale, records);
   const query = normalize(input);
   if (!query) return input.trim() ? [] : shortcuts.map(href => {
-    const entry = entries.find(e => e.href === href)!;
+    const { entry } = records.find(e => e.entry.href === href)!;
     return { title: entry.title, kind: entry.kind, href, snippet: "" };
   });
-  const words = Array.from(new Set(query.split(" "))).filter(word => !["and", "with", "in", "at", "for", "the"].includes(word));
+  const words = Array.from(new Set(query.split(" "))).filter(word => !["and", "with", "in", "at", "for", "the", "de", "del", "la", "el", "en", "der", "die", "das", "und", "fur", "von"].includes(word));
   if (!words.length) return [];
   const matches = (text: string, word: string) => text.split(" ").some(part =>
     part === word || (word.length >= 3 && !["sql", "rest", "aws", "api", "git"].includes(word) && part.startsWith(word)));
@@ -173,12 +198,12 @@ export function searchPortfolio(input: string) {
       else if (matches(tags, word)) score += 4;
       else return [];
     }
-    if (entry.kind === "Case study" || entry.kind === "Personal project") score += 6;
+    if (entry.kind === t("Case study") || entry.kind === t("Personal project")) score += 6;
     const weights = lines.map(line => words.filter(word => matches(line, word)).length + (line.includes(query) ? 1 : 0));
     const best = Math.max(...weights);
     score += best;
     const text = entry.lines[weights.indexOf(best)];
-    if (entry.href === "/projects#agent-outcome-harness" && (words.includes("evaluation") || query === "ai")) score += 18;
+    if (entry.href === "/projects#agent-outcome-harness" && (words.includes("evaluation") || ["ai", "ia", "ki"].includes(query))) score += 18;
     if (title.endsWith(" " + query)) score += 12;
     return [{score, title: entry.title, kind: entry.kind, href: entry.href, snippet: excerpt(text, words)}];
   }).sort((a,b) => b.score - a.score);

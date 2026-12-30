@@ -1,9 +1,10 @@
 import { SectionNav } from "@/components/section-nav";
-import type { Metadata } from "next";
+import { type PageProps, localeOf, language, localPath, detectLanguage } from "@/i18n/locale";
+import { translator } from "@/i18n/translate";
 import { Geist, Geist_Mono } from "next/font/google";
-import { ThemeProvider } from "./providers";
+import { ThemeProvider } from "@/app/providers";
 import { resume } from "@/data/resume";
-import "./globals.css";
+import "@/app/globals.css";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -15,19 +16,13 @@ const geistMono = Geist_Mono({
   subsets: ["latin"],
 });
 
-export const metadata: Metadata = {
-  title: "Kurt Bauer, Senior Customer Engineer",
-  description: "Kurt Bauer is a Senior Customer Engineer in Brooklyn. He helps customers evaluate churn models at Pendo and builds tools to check AI agents’ claims against business records.",
-};
-
-export default function RootLayout({
-  children,
-}: Readonly<{
-  children: React.ReactNode;
-}>) {
+export default async function RootLayout({ children, params }: PageProps & { children: React.ReactNode }) {
+  const locale = localeOf(await params);
+  const t = translator(locale);
   return (
-    <html lang="en" className="kb-opal" suppressHydrationWarning>
+    <html lang={language(locale)} className="kb-opal" suppressHydrationWarning>
       <head>
+        {locale === "default" && <script dangerouslySetInnerHTML={{ __html: detectLanguage }} />}
         {/* Reserve space for the saved rail before the first paint. */}
         <script dangerouslySetInnerHTML={{ __html:
           "try{const n=localStorage.getItem('kb-nav');if(n==='rail'||n==='wide')document.documentElement.dataset.nav=n}catch{}",
@@ -42,11 +37,11 @@ export default function RootLayout({
         className={`${geistSans.variable} ${geistMono.variable} antialiased`}
       >
         <ThemeProvider>
-          <a className="skip" href="#content">Skip to content</a>
-          <SectionNav />
+          <a className="skip" href="#content">{t("Skip to content")}</a>
+          <SectionNav locale={locale} />
           <main id="content" className="wrap">{children}</main>
           <footer className="wrap flex flex-wrap gap-x-6 gap-y-3 py-8 text-sm">
-            <a href="/card" className="calling-link">Calling Card</a>
+            <a href={localPath(locale, "/card")} className="calling-link">{t("Calling Card")}</a>
             <a href={`mailto:${resume.email}`}>{resume.email}</a>
             <a href={`https://${resume.github}`}>GitHub</a>
             <a href={`https://${resume.linkedin}`}>LinkedIn</a>

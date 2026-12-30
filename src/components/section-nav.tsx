@@ -1,5 +1,8 @@
 "use client";
+import { type Locale, localPath, plainPath } from "@/i18n/locale";
+import { translator } from "@/i18n/translate";
 
+import { LanguagePicker } from "./language-picker";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { PortfolioSearch, SearchButton } from "./portfolio-search";
@@ -27,10 +30,11 @@ function Icon({ name }: { name: keyof typeof paths }) {
   );
 }
 
-function CallingCardLink() {
-  const active = usePathname() === "/card";
+function CallingCardLink({ locale }: { locale: Locale }) {
+  const t = translator(locale);
+  const active = plainPath(usePathname()) === "/card";
   return (
-    <a href="/card" className="card-shortcut" aria-label="Calling Card"
+    <a href={localPath(locale, "/card")} className="card-shortcut" aria-label={t("Calling Card")}
       aria-current={active ? "page" : undefined}>
       <span className="card-rotor" aria-hidden="true">
         <span className="card-side card-id">
@@ -42,21 +46,22 @@ function CallingCardLink() {
         </span>
         <span className="card-side card-monogram">KB</span>
       </span>
-      <span className="card-label" aria-hidden="true">Calling Card</span>
+      <span className="card-label" aria-hidden="true">{t("Calling Card")}</span>
     </a>
   );
 }
 
-function Sections() {
-  const path = usePathname();
+function Sections({ locale }: { locale: Locale }) {
+  const t = translator(locale);
+  const path = plainPath(usePathname());
   return (
     <>
       {(["Projects", "Blog", "Resume", "About"] as const).map(label => {
         const href = "/" + label.toLowerCase();
         const current = path === href ? "page" : path.startsWith(href + "/") ? "location" : undefined;
         return (
-          <a key={href} href={href} aria-current={current} className="section-link" title={label}>
-            <Icon name={label} /><span>{label}</span>
+          <a key={href} href={localPath(locale, href)} aria-current={current} className="section-link" title={t(label)}>
+            <Icon name={label} /><span>{t(label)}</span>
           </a>
         );
       })}
@@ -67,7 +72,8 @@ function Sections() {
 type Position = "top" | "rail" | "wide";
 const desktop = "(min-width: 900px) and (min-height: 480px)";
 
-export function SectionNav() {
+export function SectionNav({ locale }: { locale: Locale }) {
+  const t = translator(locale);
   const [position, setPosition] = useState<Position>("top");
   const side = position !== "top";
   const expanded = position === "wide";
@@ -114,51 +120,53 @@ export function SectionNav() {
 
   return (
     <>
-      <nav className="site-nav" aria-label="Main">
+      <nav className="site-nav" aria-label={t("Main")}>
         <div className="wrap nav-row">
-          <button type="button" ref={menuButton} className="drawer-open" aria-label="Open navigation"
+          <button type="button" ref={menuButton} className="drawer-open" aria-label={t("Open navigation")}
             aria-haspopup="dialog" aria-controls="nav-drawer" onClick={() => drawer.current?.showModal()}>
             <Icon name="menu" />
           </button>
-          <a href="/" aria-label="Kurt Bauer, home" className="brand">
+          <a href={localPath(locale, "/")} aria-label={t("Kurt Bauer, home")} className="brand">
             <span className="badge" aria-hidden="true">KB</span>
             <span className="brand-name">Kurt Bauer</span>
           </a>
-          <button type="button" className="resize-rail" title={sizeLabel} aria-label={sizeLabel}
+          <button type="button" className="resize-rail" title={t(sizeLabel)} aria-label={t(sizeLabel)}
             aria-expanded={expanded} onClick={() => choose(expanded ? "rail" : "wide")}>
             <Icon name={expanded ? "collapse" : "expand"} />
           </button>
-          <div className="nav-links"><Sections /></div>
+          <div className="nav-links"><Sections locale={locale} /></div>
           <div className="nav-tools">
-            <CallingCardLink />
-            <SearchButton />
-            <ThemePicker />
-            <button type="button" ref={layoutButton} className="layout-toggle" title={layoutLabel}
-              aria-label={layoutLabel} onClick={togglePosition}>
+            <CallingCardLink locale={locale} />
+            <SearchButton locale={locale} />
+            <LanguagePicker locale={locale} />
+            <ThemePicker locale={locale} />
+            <button type="button" ref={layoutButton} className="layout-toggle" title={t(layoutLabel)}
+              aria-label={t(layoutLabel)} onClick={togglePosition}>
               <Icon name={side ? "top" : "side"} />
-              <span>Top navigation</span>
+              <span>{t("Top navigation")}</span>
             </button>
           </div>
         </div>
-        <dialog className="nav-drawer" id="nav-drawer" aria-label="Navigation" ref={drawer}
+        <dialog className="nav-drawer" id="nav-drawer" aria-label={t("Navigation")} ref={drawer}
           onClick={e => { if (e.target === e.currentTarget) e.currentTarget.close(); }}>
           <div className="drawer-panel">
             <div className="drawer-heading">
-              <a className="brand" href="/"><span className="badge" aria-hidden="true">KB</span>Kurt Bauer</a>
-              <button type="button" aria-label="Close navigation" onClick={() => drawer.current?.close()}>
+              <a className="brand" href={localPath(locale, "/")}><span className="badge" aria-hidden="true">KB</span>Kurt Bauer</a>
+              <button type="button" aria-label={t("Close navigation")} onClick={() => drawer.current?.close()}>
                 <Icon name="close" />
               </button>
             </div>
-            <CallingCardLink />
-            <SearchButton />
-            <Sections />
+            <CallingCardLink locale={locale} />
+            <SearchButton locale={locale} />
+            <Sections locale={locale} />
+            <LanguagePicker locale={locale} />
             <button type="button" className="drawer-return" onClick={togglePosition}>
-              <Icon name="top" />Use top navigation
+              <Icon name="top" />{t("Use top navigation")}
             </button>
           </div>
         </dialog>
       </nav>
-      <PortfolioSearch />
+      <PortfolioSearch locale={locale} />
     </>
   );
 }
