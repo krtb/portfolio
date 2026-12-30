@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><title>MULTIPASS</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0b182e">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="MULTIPASS">
+<link rel="apple-touch-icon" href="apple.png"><link rel="manifest" href="app.webmanifest">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(ellipse at 110% 12%,#67385788,transparent 53%),radial-gradient(ellipse at 0 90%,#14626ea6,transparent 55%),#0b182e;color:#f1f7ff;font:16px system-ui,sans-serif;min-height:100vh;min-height:100dvh;display:grid;place-items:center;padding:max(16px,env(safe-area-inset-top)) max(16px,env(safe-area-inset-right)) max(16px,env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left))}
+main{width:min(100%,390px);min-width:0}
+header,nav{display:flex;align-items:center;justify-content:space-between;gap:10px}
+h1{font:700 15px monospace;letter-spacing:.13em;margin:0}
+output{color:#dae5fa;font-size:13px}
+.ready{color:#a0f3ce}.ready:before{content:'● ';font-size:10px}
+button,a{touch-action:manipulation;font:600 15px system-ui;color:inherit;cursor:pointer;border-radius:14px}
+#flip{display:block;width:min(100%,max(265px,calc((100svh - 248px)*.71)));margin:22px auto 0;border:0;padding:5px;perspective:1100px;border-radius:22px;background:linear-gradient(125deg,#d9fbff,#7497b7 17%,#dcfaff 26%,#6b78a9 42%,#ebc3e6 64%,#667ca5 81%,#acffde);box-shadow:0 2px #bbcbea,0 5px #425475,0 16px 32px #0006}
+#flip span{display:grid;transform-style:preserve-3d}
+img{grid-area:1/1;width:100%;height:auto;border-radius:18px;-webkit-backface-visibility:hidden;backface-visibility:hidden}
+img+img,[aria-pressed=true] span{transform:rotateY(180deg)}
+@media(prefers-reduced-motion:no-preference){#flip span{transition:transform .58s cubic-bezier(.25,.7,.32,1)}}
+p{text-align:center;font-size:14px;line-height:1.5;color:#cbdcf6;margin:20px 0}
+nav>*{flex:1;padding:14px 3px;text-align:center;text-decoration:none;border:1px solid #8ca7bf;background:#182946}
+nav a{background:linear-gradient(#bdfadc,#90dfbf);color:#10233e;border-color:#c3ffe6;box-shadow:0 3px #4c977c}
+:focus-visible{outline:3px solid white;outline-offset:5px}
+@media(display-mode:standalone){aside{display:none}}
+aside p{margin-bottom:0;font-size:13px}
+@font-face{font-family:Geist;src:url("geist.woff") format("woff");font-weight:100 900;font-display:swap}
+@font-face{font-family:"Geist Mono";src:url("geist-mono.woff") format("woff");font-weight:100 900;font-display:swap}
+@font-face {font-family:"Space Grotesk";src:url("space-bold.woff") format("woff");font-weight:700;font-display:swap}
+body{font-family:Geist,system-ui,sans-serif}
+h1{font:760 clamp(1.13rem,5.3vw,1.45rem)/1 Geist,system-ui,sans-serif;letter-spacing:-.047em}
+.pass-wordmark{display:inline-flex;align-items:center;gap:.48em;transform:skewX(-9deg);color:#b3f8dd;filter:drop-shadow(0 2px #060f23)}
+.pass-wordmark b{font:inherit}
+.pass-stripes{width:1.26em;height:.62em;transform:skewX(-14deg);background:linear-gradient(90deg,transparent 83%,#ffadde 83%),repeating-linear-gradient(to right,#9debc6 0 12%,transparent 12% 21%)}
+output{font:500 .76rem/1.4 "Geist Mono",monospace;text-align:right}
+header{flex-wrap:wrap}
+nav>*{display:flex;align-items:center;justify-content:center;gap:.36rem;min-height:48px;padding:.6rem .25rem;font:700 clamp(.86rem,4vw,1rem)/1.2 "Space Grotesk",system-ui,sans-serif;letter-spacing:-.025em;box-shadow:inset 1px 1px 1px #effaff70,0 2px #08162a}
+nav svg{width:1.22em;height:1.22em;flex:none;stroke-width:2}
+nav a{flex:1.1;background:linear-gradient(150deg,#c4ffe1,#88dfb7);box-shadow:inset 1px 1px 1px #efffff,0 2px #499b82}
+nav button{background:linear-gradient(150deg,#394e70,#223551 82%)}
+nav>*:active{box-shadow:inset 0 1px 3px #04102240}
+@media(max-width:355px){.pass-stripes{display:none}}
+
+</style></head>
+<body><main>
+<header><h1><span class="pass-wordmark"><span class="pass-stripes" aria-hidden="true"></span><b>MULTIPASS</b></span></h1><output>Checking storage…</output></header>
+<button id="flip" aria-pressed="false" aria-label="Flip Kurt Bauer’s calling card" aria-describedby="hint"><span>
+<img src="Kurt-Bauer-Calling-Card.png" width="1200" height="1686" alt="Kurt Bauer contact QR">
+<img src="Multipass.png" width="1200" height="1686" alt="Kurt Bauer MULTIPASS">
+</span></button>
+<p id="hint" aria-live="polite">Scan to save my contact. Tap to flip.</p>
+<nav><a href="Kurt-Bauer.vcf" download><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><circle cx="9" cy="7" r="3.35"/><path d="M2.5 20v-1.5c0-3.1 2.4-5.5 5.6-5.5h1.8c2.9 0 5.1 1.8 5.5 4.7M18.5 7.5v6m-3-3h6"/></svg>Save contact</a><button id="share"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M12 14V2.8M7.8 7 12 2.8 16.2 7M7.5 10H5a1 1 0 0 0-1 1v8.5A1.5 1.5 0 0 0 5.5 21h13a1.5 1.5 0 0 0 1.5-1.5V11a1 1 0 0 0-1-1h-2.5"/></svg>Share card</button></nav>
+<aside><p>On iPhone, use Safari’s Share menu to add this to your Home Screen. Open it once online.</p></aside>
+</main>
+<script>
+const statusLine=document.querySelector('output'), flip=document.querySelector('#flip'),hint=document.querySelector('#hint')
+flip.onclick=()=>{
+ const back=flip.getAttribute('aria-pressed')==='false'
+ flip.setAttribute('aria-pressed',String(back))
+ hint.textContent=back?'Kurt Bauer · Tap to return to the QR.':'Scan to save my contact. Tap to flip.'
+}
+let file
+fetch('Kurt-Bauer-Calling-Card.png').then(r=>r.ok?r.blob():null).then(b=>{if(b)file=new File([b],'Kurt-Bauer.png',{type:'image/png'})}).catch(()=>{})
+document.querySelector('#share').onclick=async()=>{
+ try{
+ if(file&&navigator.canShare?.({files:[file]}))await navigator.share({files:[file]})
+ else if(navigator.share)await navigator.share({text:'Kurt Bauer · elkrtb@pm.me · https://kurtbauer.org'})
+ else{const a=document.createElement('a');a.href='Kurt-Bauer-Calling-Card.png';a.download='Kurt-Bauer.png';a.click()}
+ }catch(e){if(e.name!=='AbortError')hint.textContent='Scan the QR or use Save contact.'}
+}
+async function check(){
+ const fail=()=>{statusLine.textContent='Offline unavailable';statusLine.className=''}
+ const timer=setTimeout(fail,12000)
+ try{
+ if(!navigator.serviceWorker.controller) await navigator.serviceWorker.register('./sw.js')
+ const reg=await navigator.serviceWorker.ready
+ const channel=new MessageChannel()
+ channel.port1.onmessage=e=>{
+ clearTimeout(timer);channel.port1.close()
+ if(!e.data)return fail()
+ statusLine.textContent='Ready offline';statusLine.className='ready'
+ }
+ reg.active.postMessage('check',[channel.port2])
+ }catch{clearTimeout(timer);fail()}
+}
+addEventListener('pageshow',check)
+addEventListener('online',check)
+</script></body></html>

@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 380 68" preserveAspectRatio="none">
+<defs><linearGradient id="foil"><stop stop-color="#6ce4c3"/><stop offset=".44" stop-color="#c6e8ff"/><stop offset=".66" stop-color="#f2a0dc"/><stop offset="1" stop-color="#7083c8"/></linearGradient></defs>
+<g fill="none" stroke="url(#foil)" stroke-width=".65" opacity=".48">
+<path d="M-8 5 C85 2.0 102 82.0 185 61.0 S240 -25 394 -3.0"/>
+<path d="M-8 2 C85 3.1 102 83.8 185 62.7 S240 -21 394 -1.7"/>
+<path d="M-8 -1 C85 4.2 102 85.6 185 64.4 S240 -17 394 -0.4"/>
+<path d="M-8 -4 C85 5.3 102 87.4 185 66.1 S240 -13 394 0.9"/>
+<path d="M-8 -7 C85 6.4 102 89.2 185 67.8 S240 -9 394 2.2"/>
+<path d="M-8 -10 C85 7.5 102 91.0 185 69.5 S240 -5 394 3.5"/>
+<path d="M-8 -13 C85 8.6 102 92.8 185 71.2 S240 -1 394 4.8"/>
+<path d="M-8 -16 C85 9.7 102 94.6 185 72.9 S240 3 394 6.1"/>
+<path d="M-8 -19 C85 10.8 102 96.4 185 74.6 S240 7 394 7.4"/>
+<path d="M-8 -22 C85 11.9 102 98.2 185 76.3 S240 11 394 8.7"/>
+<path d="M-8 -25 C85 13.0 102 100.0 185 78.0 S240 15 394 10.0"/>
+<path d="M-8 -28 C85 14.1 102 101.8 185 79.7 S240 19 394 11.3"/>
+<path d="M-8 -31 C85 15.2 102 103.6 185 81.4 S240 23 394 12.6"/>
+<path d="M-8 -34 C85 16.3 102 105.4 185 83.1 S240 27 394 13.9"/>
+</g>
+</svg>
