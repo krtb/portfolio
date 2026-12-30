@@ -45,6 +45,7 @@ export default function About() {
         <h2>About This Site</h2>
         <div className="space-y-5">
           <p>I built this site with React, Next.js and TypeScript. Keyboard users can see which project link has focus. On a phone, the résumé shows short contact labels. On paper, it prints the full URLs so readers can still find me.</p>
+          <p>A Firefox theme by <a href="https://addons.mozilla.org/en-US/firefox/user/14645366/">tobythetober</a> inspired this site’s teal and purple palette.</p>
           <p>For a look at how I test churn predictions, start with <Link className="pendo-name" href="/projects#work-at-pendo">Work at Pendo</Link>.</p>
         </div>
       </section>
