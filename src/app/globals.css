@@ -3,13 +3,27 @@
 @custom-variant dark (&:where(.dark, .dark *));
 
 :root {
-    --background: #ffffff;
-    --foreground: #171717;
+    --background: #f6f9ff;
+    --foreground: #101e36;
+    --muted: #445a73;
+    --rule: #c8d6e6;
+    --accent: #006c76;
+    --secondary: #563c9c;
+    --surface: #e9e7fb;
+    --highlight: #254d7e;
+    --ribbon: linear-gradient(104deg, #064350, #13243e 46%, #241337 76%, #171d36);
+    --spectrum: linear-gradient(95deg, var(--accent), var(--secondary));
 }
 
 .dark {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+    --background: #06101b;
+    --foreground: #f3f7ff;
+    --muted: #b4c8de;
+    --rule: #273952;
+    --accent: #67e3da;
+    --secondary: #c0b0ff;
+    --surface: #211f3c;
+    --spectrum: linear-gradient(95deg, var(--accent), var(--secondary));
 }
 
 body {
@@ -28,16 +42,6 @@ h1, .brand, .resume-name {
     font-weight: 500;
 }
 
-:root {
-  --muted: #50565e;
-  --rule: #dcdfe2;
-  --accent: #00685e;
-}
-.dark {
-  --muted: #b2b8bf;
-  --rule: #33383b;
-  --accent: #78daca;
-}
 .wrap {
   width: min(1040px, 90%);
   margin-inline: auto;
@@ -74,7 +78,7 @@ main > h1 { margin-bottom: 3rem; }
   width: 1.75rem;
   height: 3px;
   margin-bottom: .75rem;
-  background: var(--accent);
+  background: var(--spectrum);
 }
 .row article + article {
   border-top: 1px solid var(--rule);
@@ -115,7 +119,7 @@ main a.product-doc:is(:hover, :focus-visible) {
 .skip:focus { top: .5rem; left: .5rem; }
 @media screen {
   main {
-    --employer-bg: #df2053;
+    --employer-bg: var(--highlight);
     --employer-fg: #fff;
   }
   .pendo-name {
@@ -136,13 +140,13 @@ main a.product-doc:is(:hover, :focus-visible) {
   }
   .intro > p { min-width: 0; }
   .intro > div {
-    --identity-bg: #000;
-    --identity-fg: #fff;
+    --identity-bg: #142a48;
+    --identity-fg: #f6fbff;
     min-width: 0;
   }
   .dark .intro > div {
-    --identity-bg: #fff;
-    --identity-fg: #000;
+    --identity-bg: #d9f6f4;
+    --identity-fg: #0b2337;
   }
   .intro > div > :is(h1, .note) {
     display: block;
@@ -168,22 +172,22 @@ main a.product-doc:is(:hover, :focus-visible) {
 /* Invert just the linked title. Keep the surrounding copy selectable. */
 @media screen {
   .row article h3 a {
-    --ink: #000;
-    --paper: #fff;
-    text-decoration-color: currentColor;
+    --ink: var(--accent);
+    --paper: var(--background);
+    text-decoration-color: var(--accent);
     -webkit-box-decoration-break: clone;
     box-decoration-break: clone;
   }
   .dark .row article h3 a {
-    --ink: #fff;
-    --paper: #000;
+    --ink: var(--accent);
+    --paper: var(--background);
   }
   .row article h3 a::selection {
     background: var(--ink);
     color: var(--paper);
   }
   @media (hover: hover) {
-    .row article:hover:where(:not(:has(.product-doc:hover))) h3 a {
+    .row article:hover:where(:not(:has(.product-doc:hover, figure:hover))) h3 a {
       color: var(--paper);
       background: var(--ink);
       box-shadow: 0 0 0 .14em var(--ink);
@@ -220,7 +224,7 @@ main a.product-doc:is(:hover, :focus-visible) {
     --foreground: #171717;
     --background: #fff;
     --muted: #373742;
-    --accent: #00685e;
+    --accent: #006c76;
     --rule: #dcdfe2;
   }
   .resume .text-zinc-600 { color: var(--muted); }
@@ -244,17 +248,20 @@ main a.product-doc:is(:hover, :focus-visible) {
 
 @media screen {
   nav {
-    --nav-ink: #000;
-    --nav-paper: #fff;
+    --nav-ink: #b4f8ed;
+    --nav-paper: #0b2134;
+    background: var(--ribbon);
+    color: #f3f7ff;
+    border-color: #38506b;
   }
-  .dark nav { --nav-ink: #fff; --nav-paper: #000; }
+
   nav .section-link {
     display: inline-flex;
     align-items: center;
     justify-content: center;
     min-height: 44px;
     padding-inline: clamp(.3rem, 1.5vw, .75rem);
-    color: var(--muted);
+    color: #e3edfc;
     font-size: .875rem;
     text-decoration: none;
   }
@@ -279,7 +286,20 @@ main a.product-doc:is(:hover, :focus-visible) {
     }
   }
   nav .brand { min-height: 44px; min-width: 44px; }
-  nav button:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+  nav :is(a,button):focus-visible { outline: 3px solid #83f0e7; outline-offset: 2px; }
+  nav .brand, nav .brand:hover { color: #f6fbff; }
+  nav .brand > span:first-child, nav.review-links .brand > span.badge {
+    color: #0b2337;
+    background: #b4f8ed;
+  }
+  nav button, nav.review-links button[aria-label] { color: #b4f8ed; border-color: #7085a0; }
+  nav button:hover { color: #fff; background-color: #354468; }
+  nav .section-link span { border-radius: .12em; }
+  .resume .text-zinc-600 { color: var(--muted); }
+  .resume .text-zinc-900 { color: var(--foreground); }
+  .load-example thead th { color: var(--secondary); }
+  ::selection { background: var(--secondary); color: var(--background); }
+
   @media (max-width: 360px) {
     nav > .wrap { width: calc(100% - 1rem); }
     nav .section-link { padding-inline: .24rem; font-size: .8125rem; }
@@ -289,12 +309,12 @@ main a.product-doc:is(:hover, :focus-visible) {
 /* Interior pages. All additions here are screen-only. */
 @media screen {
   main:not(:has(.intro)) {
-    --block: #000;
-    --on-block: #fff;
+    --block: #142a48;
+    --on-block: #f6fbff;
   }
   .dark main:not(:has(.intro)) {
-    --block: #fff;
-    --on-block: #000;
+    --block: #d9f6f4;
+    --on-block: #0b2337;
   }
   main > h1,
   main > article > h1 {
@@ -397,7 +417,7 @@ main a.product-doc:is(:hover, :focus-visible) {
     width: 1.75rem;
     height: 3px;
     margin-bottom: .75rem;
-    background: var(--accent);
+    background: var(--spectrum);
   }
   .resume .role + .role {
     border-top: 1px solid var(--rule);
@@ -450,7 +470,7 @@ main a.product-doc:is(:hover, :focus-visible) {
   display: block;
   width: 1.75rem;
   height: 3px;
-  background: var(--accent);
+  background: var(--spectrum);
   margin-bottom: .75rem;
 }
 .project-section p { color: var(--muted); line-height: 1.75; }
@@ -481,59 +501,38 @@ main a.product-doc:is(:hover, :focus-visible) {
   .load-example th { overflow-wrap: anywhere; }
 }
 
-/* One shared sheet. Keep the artwork out of the link and tab order. */
-.illustrated, .case-intro { display: flow-root; }
-.project-art {
-  display: block;
-  float: right;
-  width: clamp(6rem, 23%, 9.25rem);
-  aspect-ratio: 1;
-  margin: 0 0 .65rem 1.25rem;
-  background: #070709 url("/project-plates.webp") no-repeat;
-  background-size: 300% 300%;
-  border-radius: .65rem;
-  box-shadow: inset 0 0 0 1px var(--rule);
+/* The lists and case studies all use the same inline ProjectFigure. */
+.row.project-group { grid-template-columns: minmax(0, 1fr); gap: 1.75rem; }
+.project-entry {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1.25rem;
+  align-items: start;
 }
-.case-intro .project-art { width: min(34%, 13rem); }
-.project-art[data-project="agent-outcome-harness"] { background-position: 0% 0%; }
-.project-art[data-project="second-reader"] { background-position: 50% 0%; }
-.project-art[data-project="predict-model-delivery"] { background-position: 100% 0%; }
-.project-art[data-project="data-sync"] { background-position: 0% 50%; }
-.project-art[data-project="migration-tools"] { background-position: 50% 50%; }
-.project-art[data-project="salesforce-knowledge"] { background-position: 100% 50%; }
-.project-art[data-project="salesforce-embedded-chat"] { background-position: 0% 100%; }
-.project-art[data-project="visitor-id-remapping"] { background-position: 50% 100%; }
-.project-art[data-project="android-compliance"] { background-position: 100% 100%; }
+.project-entry .flow-plate { padding-block: 0; border-block: 0; }
+.project-entry .flow-plate figcaption { width: 100%; max-width: 30rem; }
+@media (min-width: 840px) {
+  .project-entry { grid-template-columns: minmax(0, 1fr) minmax(0, 44%); gap: 6%; }
+  .project-group article + article { padding-top: 2rem; }
+}
 
-@media (max-width: 540px) {
-  .illustrated .project-art { width: 22%; margin: 0 0 .65rem .75rem; }
-  .case-intro .project-art { float: none; width: min(58%, 12rem); margin: 0 auto 1.4rem; }
+.light .flow-plate {
+  --fig-canvas: #f0f5fc;
+  --fig-panel: #ffffff;
+  --fig-edge: #c2cfdf;
+  --fig-ink: #101e36;
+  --fig-muted: #475d76;
+  --fig-rule: #d1deea;
+  --fig-aqua: #006c76;
+  --fig-violet: #563c9c;
+  --fig-tint: #f1edff;
+  --fig-link: #155791;
+  --fig-subtle: #e7f0fa;
+  --fig-inset: #f1f5fb;
+  --fig-area: #ceefee;
+  --fig-result: #e9e7fb;
 }
-@media print, (forced-colors: active) { .project-art { display: none; } }
-
-.flow-more { clear: both; padding-top: .45rem; }
-.flow-more summary {
-  color: var(--accent);
-  cursor: pointer;
-  width: fit-content;
-  min-height: 44px;
-  padding-block: .65rem;
-  font-weight: 550;
-}
-.flow-more[open] summary { margin-bottom: .4rem; }
 .flow-plate {
-  --plate-bg: #f4f8f7;
-  --plate-panel: #ffffff;
-  --sync-outline: #aac3be;
-  --sync-branch: #00665a;
-  --plate-edge: #c0d1ce;
-  --plate-line: #59736e;
-  --plate-ink: #15191a;
-  --plate-sub: #384b49;
-  --plate-mint: #00665a;
-  --plate-pink: #a71442;
-  --plate-wash: #daf3ed;
-  --plate-rose: #ffe7ed;
   display: grid;
   grid-template-columns: minmax(0,1fr);
   justify-items: center;
@@ -543,40 +542,11 @@ main a.product-doc:is(:hover, :focus-visible) {
   border-block: 1px solid var(--rule);
   break-inside: avoid;
 }
-.dark .flow-plate {
-  --plate-bg: #0c1112;
-  --plate-panel: #152021;
-  --sync-outline: #2b4141;
-  --sync-branch: #7ddfcc;
-  --plate-edge: #314748;
-  --plate-line: #82a39f;
-  --plate-ink: #f7f5f0;
-  --plate-sub: #d3dedc;
-  --plate-mint: #87e8d5;
-  --plate-pink: #ff8da3;
-  --plate-wash: #123632;
-  --plate-rose: #391f2a;
-}
-.flow-plate svg { display: block; width: 100%; max-width: 30rem; height: auto; }
+.flow-plate svg { display: block; width: 100%; max-width: 30rem; height: auto; aspect-ratio: 420 / 356; }
 .flow-plate figcaption { color: var(--muted); font-size: 1rem; line-height: 1.55; max-width: 53ch; }
 .flow-plate strong { display: block; color: var(--foreground); font-size: 1.1rem; margin-bottom: .25rem; }
-.flow-plate.merge {
-  --ink: var(--plate-ink);
-  --mint: var(--plate-mint);
-  --bg: var(--plate-bg);
-  grid-template-columns: minmax(0, 41%) 1fr;
-  align-items: center;
-  padding: 1rem;
-  background: var(--bg);
-  border: 1px solid var(--rule);
-  border-radius: .6rem;
-}
-.flow-plate.merge svg { max-width: 17rem; }
-@media (max-width: 600px) {
-  .flow-plate.merge { grid-template-columns: minmax(0,1fr); gap: .5rem; }
-}
 /* In high contrast and on paper the caption carries the complete finding. */
 @media print, (forced-colors: active) {
   .flow-plate svg { display: none; }
-  .flow-plate, .flow-plate.merge { display: block; background: transparent; }
+  .flow-plate { display: block; background: transparent; }
 }
