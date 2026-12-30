@@ -480,3 +480,103 @@ main a.product-doc:is(:hover, :focus-visible) {
 @media (max-width: 360px) {
   .load-example th { overflow-wrap: anywhere; }
 }
+
+/* One shared sheet. Keep the artwork out of the link and tab order. */
+.illustrated, .case-intro { display: flow-root; }
+.project-art {
+  display: block;
+  float: right;
+  width: clamp(6rem, 23%, 9.25rem);
+  aspect-ratio: 1;
+  margin: 0 0 .65rem 1.25rem;
+  background: #070709 url("/project-plates.webp") no-repeat;
+  background-size: 300% 300%;
+  border-radius: .65rem;
+  box-shadow: inset 0 0 0 1px var(--rule);
+}
+.case-intro .project-art { width: min(34%, 13rem); }
+.project-art[data-project="agent-outcome-harness"] { background-position: 0% 0%; }
+.project-art[data-project="second-reader"] { background-position: 50% 0%; }
+.project-art[data-project="predict-model-delivery"] { background-position: 100% 0%; }
+.project-art[data-project="data-sync"] { background-position: 0% 50%; }
+.project-art[data-project="migration-tools"] { background-position: 50% 50%; }
+.project-art[data-project="salesforce-knowledge"] { background-position: 100% 50%; }
+.project-art[data-project="salesforce-embedded-chat"] { background-position: 0% 100%; }
+.project-art[data-project="visitor-id-remapping"] { background-position: 50% 100%; }
+.project-art[data-project="android-compliance"] { background-position: 100% 100%; }
+
+@media (max-width: 540px) {
+  .illustrated .project-art { width: 22%; margin: 0 0 .65rem .75rem; }
+  .case-intro .project-art { float: none; width: min(58%, 12rem); margin: 0 auto 1.4rem; }
+}
+@media print, (forced-colors: active) { .project-art { display: none; } }
+
+.flow-more { clear: both; padding-top: .45rem; }
+.flow-more summary {
+  color: var(--accent);
+  cursor: pointer;
+  width: fit-content;
+  min-height: 44px;
+  padding-block: .65rem;
+  font-weight: 550;
+}
+.flow-more[open] summary { margin-bottom: .4rem; }
+.flow-plate {
+  --plate-bg: #f4f8f7;
+  --plate-panel: #ffffff;
+  --sync-outline: #aac3be;
+  --sync-branch: #00665a;
+  --plate-edge: #c0d1ce;
+  --plate-line: #59736e;
+  --plate-ink: #15191a;
+  --plate-sub: #384b49;
+  --plate-mint: #00665a;
+  --plate-pink: #a71442;
+  --plate-wash: #daf3ed;
+  --plate-rose: #ffe7ed;
+  display: grid;
+  grid-template-columns: minmax(0,1fr);
+  justify-items: center;
+  gap: 1rem;
+  padding-block: .75rem 1rem;
+  margin-inline: 0;
+  border-block: 1px solid var(--rule);
+  break-inside: avoid;
+}
+.dark .flow-plate {
+  --plate-bg: #0c1112;
+  --plate-panel: #152021;
+  --sync-outline: #2b4141;
+  --sync-branch: #7ddfcc;
+  --plate-edge: #314748;
+  --plate-line: #82a39f;
+  --plate-ink: #f7f5f0;
+  --plate-sub: #d3dedc;
+  --plate-mint: #87e8d5;
+  --plate-pink: #ff8da3;
+  --plate-wash: #123632;
+  --plate-rose: #391f2a;
+}
+.flow-plate svg { display: block; width: 100%; max-width: 30rem; height: auto; }
+.flow-plate figcaption { color: var(--muted); font-size: 1rem; line-height: 1.55; max-width: 53ch; }
+.flow-plate strong { display: block; color: var(--foreground); font-size: 1.1rem; margin-bottom: .25rem; }
+.flow-plate.merge {
+  --ink: var(--plate-ink);
+  --mint: var(--plate-mint);
+  --bg: var(--plate-bg);
+  grid-template-columns: minmax(0, 41%) 1fr;
+  align-items: center;
+  padding: 1rem;
+  background: var(--bg);
+  border: 1px solid var(--rule);
+  border-radius: .6rem;
+}
+.flow-plate.merge svg { max-width: 17rem; }
+@media (max-width: 600px) {
+  .flow-plate.merge { grid-template-columns: minmax(0,1fr); gap: .5rem; }
+}
+/* In high contrast and on paper the caption carries the complete finding. */
+@media print, (forced-colors: active) {
+  .flow-plate svg { display: none; }
+  .flow-plate, .flow-plate.merge { display: block; background: transparent; }
+}

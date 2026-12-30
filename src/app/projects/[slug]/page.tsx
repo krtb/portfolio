@@ -1,3 +1,5 @@
+import { ProjectFigure } from "@/components/project-figure";
+import { ProjectArt } from "@/components/project-art";
 import { formatProductText, formatTechnicalText, PendoName } from "@/components/technical-text";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -22,13 +24,16 @@ export async function generateMetadata(props: Props) {
 export default async function ProjectPage(props: Props) {
   const project = await getProject(props);
   const { discussion, example } = project;
+  // Short case studies use their existing outcome paragraph as the figure caption.
+  const captionIsDetail = project.useDetailAsCaption;
   const detail = <p>{formatTechnicalText(project.detail)}</p>;
   return (
     <article className="mx-auto max-w-[65ch] space-y-6 text-lg">
       <Link href="/projects" className="inline-block text-base">All Projects</Link>
       <h1>{formatTechnicalText(project.title)}</h1>
       <div className="note">{project.team} at <PendoName /></div>
-      <p>{formatProductText(project.description)}</p>
+      <p className="case-intro"><ProjectArt slug={project.slug} />{formatProductText(project.description)}</p>
+      <ProjectFigure slug={project.slug} detail={captionIsDetail ? project.detail : undefined} />
       {discussion && (
         <section className="project-section space-y-5" aria-labelledby="discussion-title">
           <h2 id="discussion-title">{discussion.title}</h2>
@@ -61,7 +66,7 @@ export default async function ProjectPage(props: Props) {
           <p>{formatTechnicalText(example.explanation)}</p>
           <p>{formatTechnicalText(example.takeaway)}</p>
         </section>
-      ) : detail}
+      ) : captionIsDetail ? null : detail}
     </article>
   );
 }
