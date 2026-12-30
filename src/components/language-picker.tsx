@@ -1,6 +1,6 @@
 "use client";
 
-import { language, languages, localPath, plainPath, type Language, type Locale } from "@/i18n/locale";
+import { language, languages, languageTag, localPath, plainPath, type Language, type Locale } from "@/i18n/locale";
 
 // A native picker keeps the iOS sheet, keyboard controls and OS focus management.
 export function LanguagePicker({ locale }: { locale: Locale }) {
@@ -25,7 +25,7 @@ export function LanguagePicker({ locale }: { locale: Locale }) {
       <span aria-hidden="true">{languages[current]}</span>
       <select aria-label={name} value={current} onChange={e => choose(e.target.value as Language)}>
         {Object.entries(languages).map(([code, label]) =>
-          <option lang={code} key={code} value={code}>{label}</option>)}
+          <option lang={languageTag(code as Language)} key={code} value={code}>{label}</option>)}
       </select>
     </label>
   );

@@ -1,3 +1,4 @@
+import { DemoLink } from "@/components/demo-link";
 import { localeOf, localPath, alternates } from "@/i18n/locale";
 import { translator } from "@/i18n/translate";
 import { ProjectFigure } from "@/components/project-figure";
@@ -39,6 +40,7 @@ export default async function ProjectPage(props: Props) {
       <h1>{formatTechnicalText(t(project.title))}</h1>
       <div className="note">{t(project.team)}{t(" at ")}<PendoName /></div>
       <p>{formatProductText(t(project.description))}</p>
+      <DemoLink slug={project.slug} title={t(project.title)} locale={locale} />
       <ProjectFigure locale={locale} slug={project.slug} detail={captionIsDetail ? project.detail : undefined} />
       {discussion && (
         <section className="project-section space-y-5" aria-labelledby="discussion-title">

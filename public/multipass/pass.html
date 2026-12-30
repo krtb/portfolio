@@ -63,17 +63,17 @@ if (!['en','de','es'].includes(lang)) {
  lang = (navigator.languages || [navigator.language]).map(tag=>tag.toLowerCase().split('-')[0])
    .find(code=>['en','de','es'].includes(code)) || 'en'
 }
-document.documentElement.lang = lang
+document.documentElement.lang = lang === 'es' ? 'es-PE' : lang
 const tr = (en,es,de) => lang === 'es' ? es : lang === 'de' ? de : en
-const front = tr('Scan to save my contact. Tap to flip.','Escanea para guardar mi contacto. Toca para girar.','Zum Speichern scannen. Zum Umdrehen antippen.')
+const front = tr('Scan to save my contact. Tap to flip.','Escanea el QR para guardar mis datos. Toca la tarjeta para voltearla.','Zum Speichern scannen. Zum Umdrehen antippen.')
 const reverse = tr('MULTIPASS 1142 · Tap to return to the QR.','MULTIPASS 1142 · Toca para volver al QR.','MULTIPASS 1142 · Für den QR-Code antippen.')
 hint.textContent = front
-flip.setAttribute('aria-label',tr('Flip Kurt Bauer’s calling card','Girar la tarjeta de Kurt Bauer','Visitenkarte von Kurt Bauer umdrehen'))
+flip.setAttribute('aria-label',tr('Flip Kurt Bauer’s calling card','Voltear la tarjeta de Kurt Bauer','Visitenkarte von Kurt Bauer umdrehen'))
 flip.querySelector('img').alt = tr('Kurt Bauer contact QR','QR de contacto de Kurt Bauer','Kontakt-QR-Code von Kurt Bauer')
-statusLine.textContent = tr('Checking storage…','Comprobando…','Speicherprüfung…')
+statusLine.textContent = tr('Checking storage…','Verificando…','Speicherprüfung…')
 document.querySelector('nav a').lastChild.textContent = tr('Save contact','Guardar contacto','Kontakt sichern')
 document.querySelector('#share').lastChild.textContent = tr('Share card','Compartir','Karte teilen')
-document.querySelector('aside p').textContent = tr('On iPhone, use Safari’s Share menu to add this to your Home Screen. Open it once online.','En el iPhone, usa Compartir en Safari y añade la tarjeta a la pantalla de inicio. Ábrela una vez con conexión.','Auf dem iPhone kannst du die Karte in Safari über „Teilen“ zum Home-Bildschirm hinzufügen. Öffne sie einmal mit Internetverbindung.')
+document.querySelector('aside p').textContent = tr('On iPhone, use Safari’s Share menu to add this to your Home Screen. Open it once online.','En tu iPhone, toca Compartir en Safari y agrega la tarjeta a la pantalla de inicio. Ábrela una vez con conexión a internet.','Auf dem iPhone kannst du die Karte in Safari über „Teilen“ zum Home-Bildschirm hinzufügen. Öffne sie einmal mit Internetverbindung.')
 flip.onclick=()=>{
  const back=flip.getAttribute('aria-pressed')==='false'
  flip.setAttribute('aria-pressed',String(back))
@@ -86,10 +86,10 @@ document.querySelector('#share').onclick=async()=>{
  if(file&&navigator.canShare?.({files:[file]}))await navigator.share({files:[file]})
  else if(navigator.share)await navigator.share({text:'Kurt Bauer · elkrtb@pm.me · https://kurtbauer.org'})
  else{const a=document.createElement('a');a.href='Kurt-Bauer-Calling-Card.png';a.download='Kurt-Bauer.png';a.click()}
- }catch(e){if(e.name!=='AbortError')hint.textContent=tr('Scan the QR or use Save contact.','Escanea el QR o pulsa Guardar contacto.','QR-Code scannen oder Kontakt sichern.')}
+ }catch(e){if(e.name!=='AbortError')hint.textContent=tr('Scan the QR or use Save contact.','Escanea el QR o toca Guardar contacto.','QR-Code scannen oder Kontakt sichern.')}
 }
 async function check(){
- const fail=()=>{statusLine.textContent=tr('Offline unavailable','Sin acceso offline','Offline nicht verfügbar');statusLine.className=''}
+ const fail=()=>{statusLine.textContent=tr('Offline unavailable','Requiere conexión','Offline nicht verfügbar');statusLine.className=''}
  const timer=setTimeout(fail,12000)
  try{
  if(!navigator.serviceWorker.controller || navigator.onLine) {
@@ -100,7 +100,7 @@ async function check(){
  channel.port1.onmessage=e=>{
  clearTimeout(timer);channel.port1.close()
  if(!e.data)return fail()
- statusLine.textContent=tr('Ready offline','Listo sin conexión','Offline bereit');statusLine.className='ready'
+ statusLine.textContent=tr('Ready offline','Lista sin conexión','Offline bereit');statusLine.className='ready'
  }
  reg.active.postMessage('check',[channel.port2])
  }catch{clearTimeout(timer);fail()}

@@ -1,5 +1,5 @@
 // Unprefixed English URLs keep existing bookmarks. A prefixed URL always wins.
-export const languages = { en: "English", es: "Español", de: "Deutsch" } as const;
+export const languages = { en: "English", es: "Español (Perú)", de: "Deutsch" } as const;
 export type Language = keyof typeof languages;
 export type Locale = Language | "default";
 export type PageProps = { params: Promise<{ lang?: string }> };
@@ -10,6 +10,11 @@ export function localeOf({ lang }: { lang?: string }): Locale {
 export function language(locale: Locale): Language {
   return locale === "default" ? "en" : locale;
 }
+// Keep /es and the saved language key stable for all Spanish-speaking visitors.
+export function languageTag(locale: Locale) {
+  return locale === "es" ? "es-PE" : language(locale);
+}
+
 export function localPath(locale: Locale, path: string) {
   return locale === "default" ? path : "/" + locale + (path === "/" ? "" : path.startsWith("/#") ? path.slice(1) : path);
 }
