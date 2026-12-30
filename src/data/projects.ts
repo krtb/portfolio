@@ -17,10 +17,14 @@ export const personalProjects = [
 
 export type Project = {
   slug: string;
-  team: "Customer Engineering" | "Professional Services";
+  team: "Customer Engineering" | "Professional Services" | "Customer Engineering and Professional Services";
   title: string;
   description: string;
   detail: string;
+  discussion?: {
+    title: string;
+    paragraphs: string[];
+  };
   example?: {
     title: string;
     intro: string;
@@ -41,11 +45,21 @@ export const projects: Project[] = [
     detail: "Two colleagues wrote the Python query generators. I added YAML model specifications, a SQL catalog generator and golden-file tests. When a change affects the generated output, the tests show how it differs from a saved example. To check whether a churn prediction makes sense, I also look at how the customer defined churn and what happened at renewal.",
   },
   {
-    team: "Professional Services",
+    team: "Customer Engineering and Professional Services",
     slug: "data-sync",
     title: "Pendo Data Sync",
-    description: "I developed the customer delivery roadmap for Pendo Data Sync. I helped data engineers decide which warehouse records to replace when events arrived late or tracking rules changed.",
-    detail: "A customer’s data engineer wanted to keep warehouse costs down by loading only what had changed. Which timestamp could they use? A click from Tuesday can arrive on Thursday and still carry Tuesday’s timestamp. A loader looking for clicks after Wednesday would miss it. Raw events have no last-updated field, so I recommended replacing recent data by day. Each export’s bill of materials identifies the days and items it covers.",
+    description: "I developed the customer delivery roadmap for Pendo Data Sync. I also advised a bank’s engineers in Spanish on how to show contact center agents where callers got stuck in the app.",
+    discussion: {
+      title: "What Happened Before the Call?",
+      paragraphs: [
+        "If a customer calls the bank minutes after getting stuck, last night’s export misses the very steps the agent needs to see. The bank wanted to spare callers the trouble of retracing those steps.",
+        "I joined the presales call as the Data Sync specialist. I asked the bank’s AI and infrastructure engineers how they planned to use the data. Their modeling plans were still open, so we started with the agent’s immediate question.",
+        "We explored using Pendo MCP to look up recent app activity during a call. For historical analysis, I explained how the team could join daily Data Sync exports with the bank’s own records in AWS.",
+        "I asked our engineering manager to clarify what happens when an admin edits a tag. Renaming a feature updates its label. Changing the matching rule can change which past clicks count.",
+        "A direct warehouse sync handles those corrections. With Amazon S3, the bank’s pipeline would need to load them. I recommended that admins notify the data team before changing rules and offered starter SQL queries for loading the exports.",
+      ],
+    },
+    detail: "In my delivery work, a data engineer wanted to keep warehouse costs down by loading only what had changed. Which timestamp could they use? A click from Tuesday can arrive on Thursday and still carry Tuesday’s timestamp. A loader looking for clicks after Wednesday would miss it. Raw events have no last-updated field, so I recommended replacing recent data by day. Each export’s bill of materials identifies the days and items it covers.",
     example: {
       title: "One Day, Three Exports",
       intro: "Suppose Tuesday’s first export contains 100 events. Three more arrive late. The final export includes all 103. If the warehouse appends that batch, Tuesday’s report shows 203 events. Replacing that app’s raw events for Tuesday gives the correct count of 103.",
@@ -78,7 +92,7 @@ export const projects: Project[] = [
     team: "Professional Services",
     slug: "salesforce-embedded-chat",
     title: "Support Chat Integrations",
-    description: "I connected the Pendo Resource Center to NICE CXone, Salesforce Enhanced Chat and an AI support widget.",
+    description: "I connected the Pendo Resource Center to NiCE CXone, Salesforce Enhanced Chat and an AI support widget.",
     detail: "I first tried embedding Salesforce chat in the help panel. Reopening the panel could start the chat script twice. I adapted a pattern I’d used with CXone. The panel closed while chat ran on the page and returned when the user minimized or closed chat. I worked with engineers on what data the APIs could provide and where new endpoints might help. AI assistants drafted much of the code for Salesforce chat and the support widget. I tested both in the browser.",
   },
   {

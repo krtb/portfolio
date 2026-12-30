@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { formatTechnicalText, PendoName } from "@/components/technical-text";
+import { formatProductText, formatTechnicalText, PendoName } from "@/components/technical-text";
 import { personalProjects, projects } from "@/data/projects";
 
 export function ProjectList({ compact = false }: { compact?: boolean }) {
@@ -21,7 +21,7 @@ export function ProjectList({ compact = false }: { compact?: boolean }) {
         </div>
       </section>
       <section className="row">
-        <h2>Work at <PendoName /></h2>
+        <h2 id="work-at-pendo" className="scroll-mt-8">Work at <PendoName /></h2>
         <div className={compact ? "space-y-6" : "space-y-9"}>
           {projects.map(({ slug, title, description }) => (
             <article key={slug}>
@@ -30,7 +30,7 @@ export function ProjectList({ compact = false }: { compact?: boolean }) {
                   {formatTechnicalText(title.replace(/^Pendo /, ""))}
                 </Link>
               </h3>
-              <p>{formatTechnicalText(description)}</p>
+              <p>{formatProductText(description)}</p>
             </article>
           ))}
         </div>

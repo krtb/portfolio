@@ -1,4 +1,4 @@
-import { formatTechnicalText, PendoName } from "@/components/technical-text";
+import { formatProductText, formatTechnicalText, PendoName } from "@/components/technical-text";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { projects } from "@/data/projects";
@@ -21,17 +21,26 @@ export async function generateMetadata(props: Props) {
 
 export default async function ProjectPage(props: Props) {
   const project = await getProject(props);
-  const { example } = project;
+  const { discussion, example } = project;
+  const detail = <p>{formatTechnicalText(project.detail)}</p>;
   return (
     <article className="mx-auto max-w-[65ch] space-y-6 text-lg">
       <Link href="/projects" className="inline-block text-base">All Projects</Link>
       <h1>{formatTechnicalText(project.title)}</h1>
       <div className="note">{project.team} at <PendoName /></div>
-      <p>{formatTechnicalText(project.description)}</p>
-      <p>{formatTechnicalText(project.detail)}</p>
-      {example && (
-        <section className="load-example space-y-5" aria-labelledby="example-title">
+      <p>{formatProductText(project.description)}</p>
+      {discussion && (
+        <section className="project-section space-y-5" aria-labelledby="discussion-title">
+          <h2 id="discussion-title">{discussion.title}</h2>
+          {discussion.paragraphs.map(paragraph => (
+            <p key={paragraph}>{formatTechnicalText(paragraph)}</p>
+          ))}
+        </section>
+      )}
+      {example ? (
+        <section className="project-section load-example space-y-5" aria-labelledby="example-title">
           <h2 id="example-title">{example.title}</h2>
+          {detail}
           <p>{formatTechnicalText(example.intro)}</p>
           <table>
             <caption>{example.caption}</caption>
@@ -52,7 +61,7 @@ export default async function ProjectPage(props: Props) {
           <p>{formatTechnicalText(example.explanation)}</p>
           <p>{formatTechnicalText(example.takeaway)}</p>
         </section>
-      )}
+      ) : detail}
     </article>
   );
 }
