@@ -43,9 +43,14 @@
     matches:['id','date','featureId','eventId'],
     responses:['id','date','guideId','visitorId','score']
   };
-  const empty = () => ({
-    checkpoint:0, history:[], tables:Object.fromEntries(Object.keys(columns).map(k=>[k,[]]))
-  });
+  function empty(app) {
+    const state = {checkpoint:0, history:[], tables:Object.fromEntries(Object.keys(columns).map(k=>[k,[]]))};
+    if (app!==undefined) {
+      requireThat(typeof app==='string' && app.trim(),'Invalid application');
+      state.app=app;
+    }
+    return state;
+  }
   function requireThat(condition,message) { if (!condition) throw new Error(message); }
   const name = part => [part.table,part.date,part.featureId].filter(Boolean).join(' / ');
   function checkPart(p) {
@@ -107,7 +112,7 @@
     return indexes;
   }
   async function stage(previous, manifest, readFile, progress = () => {}) {
-    requireThat(!previous.app || previous.app===manifest.app,'Wrong application');
+    requireThat(!previous.app || previous.app===manifest?.app,'Wrong application');
     const parts = plan(manifest,previous.checkpoint);
     if (!parts.length) return previous;
     const tables = {...previous.tables};
@@ -296,13 +301,21 @@
   }
   function localChat({storage, key='service-kit-chat', failFirst=false, reply}={}) {
     let current = null;
-    let persist = !!storage;
+    let persist = !!storage, savedThread = false;
+    function clearSaved() {
+      if (!savedThread) return;
+      storage.removeItem(key);
+      savedThread = false;
+    }
     function write() {
       if (!persist) return;
       try {
-        if (current) storage.setItem(key,JSON.stringify(current));
-        else storage.removeItem(key);
-      } catch (_) { persist = false; }
+        storage.setItem(key,JSON.stringify(current));
+        savedThread = true;
+      } catch (_) {
+        persist = false;
+        try { clearSaved(); } catch (_) {}
+      }
     }
     function read() {
       if (!persist) return;
@@ -311,7 +324,10 @@
         if (saved == null) return;
         const data = JSON.parse(saved);
         if (data && typeof data.id==='string' && Array.isArray(data.messages) &&
-          data.context && typeof data.context.page==='string' && data.messages.every(m=>m && typeof m.text==='string') && typeof data.name==='string') current = data;
+          data.context && typeof data.context.page==='string' && data.messages.every(m=>m && typeof m.text==='string') && typeof data.name==='string') {
+          current = data;
+          savedThread = true;
+        }
       } catch (_) { persist = false; }
     }
     const ready = readyOnce(async ()=>{
@@ -339,7 +355,11 @@
         if (!current || current.id!==id || !text.trim()) throw Error('Inactive chat or blank message');
         return append(text.trim());
       },
-      async end(id) { if (current && id===current.id) {current=null;write();} },
+      async end(id) {
+        if (!current || current.id!==id) return;
+        clearSaved();
+        current=null;
+      },
       get persistent() { return persist; }
     };
   }
@@ -724,7 +744,7 @@ window.helpContent = {
   const main = $('main');
   const catalog = source.catalog;
   const small = matchMedia('(max-width: 840px)');
-  let data=engine.empty(), pinned=0, table='events', offset=0, account='', day='', busy=false;
+  let data=engine.empty(source.app), pinned=0, table='events', offset=0, account='', day='', busy=false;
   let message='', runs=[];
   const size=7;
   const contextFor = n => [
@@ -867,17 +887,18 @@ window.helpContent = {
   };
   function resetData(){
     if(busy)return;
-    data=engine.empty();pinned=offset=0;account=day=message='';runs=[];draw();
+    data=engine.empty(source.app);pinned=offset=0;account=day=message='';runs=[];draw();
   }
   $('reset').onclick=resetData;
   await load(); pinned=1;message='';draw();
   const {articles,routes,visitor,reply}=helpContent;
-  let session;
+  let session, activeChat=false;
   try { session=window.sessionStorage; } catch (_) {}
   function visibility({open,active}){
+    activeChat=active;
     $('workspace').classList.toggle('with-help',open);
     $('help').setAttribute('aria-expanded',String(open));
-    $('help').querySelector('span').textContent=demo && open?'Close':active?'Chat':'Help';
+    $('help').querySelector('span').textContent=open?'Close':activeChat?'Chat':'Help';
     if(!open) $('help').focus({preventScroll:true});
   }
   const center=mountCenter($('center'),{
@@ -895,7 +916,7 @@ window.helpContent = {
   if(demo==='chat') await center.openChat();
   $('help').onclick=()=>{
     if(!$('center').hidden)return center.close();
-    if(demo==='chat')return center.openChat();
+    if(activeChat || demo==='chat')return center.openChat();
     if(demo==='knowledge')return center.openKnowledge();
     center.open();
   };
