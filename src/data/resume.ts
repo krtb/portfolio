@@ -16,6 +16,7 @@ export const resume = {
           "bullets": [
             "Built a repository for the Predict customer engineering team around Python query generators written by two colleagues. Added YAML model specifications, a SQL catalog generator and golden-file tests. Wrote the team’s four-stage model delivery process.",
             "Compare churn predictions with actual renewals, audit labels and test for data leakage. Work with engineers to correct data and labeling errors.",
+            "Advised a bank’s AI and infrastructure engineers in Spanish during presales. Compared Pendo MCP for looking up a caller’s recent app activity with daily Data Sync exports for analysis in AWS.",
             "Evaluated an expansion model by checking how many accounts that increased their spending ranked in the top two score tiers.",
             "Review and run SQL in Snowflake and Amazon Athena to prepare training tables from usage and account data. Explain model results and limitations to executives."
           ]
@@ -26,7 +27,7 @@ export const resume = {
           "bullets": [
             "Developed the customer delivery roadmap for Pendo Data Sync. Mapped reporting needs to the export schema and advised engineers when to reload a full day of events and when to replace only the matches for a single page or feature.",
             "Integrated Salesforce Knowledge search and article reading into the Pendo Resource Center. Coordinated Salesforce access and investigated production issues using browser requests and middleware logs.",
-            "Adapted a NICE CXone chat integration pattern for Salesforce Enhanced Chat. Reproduced a bug that left users without a way back to the help panel after minimizing chat and verified the fix in the browser.",
+            "Adapted a NiCE CXone chat integration pattern for Salesforce Enhanced Chat. Reproduced a bug that left users without a way back to the help panel after minimizing chat and verified the fix in the browser.",
             "Led a financial services customer’s migration from a competing platform. Reverse-engineered more than 140 undocumented workflow steps and reduced the process to 14.",
             "Remapped visitor IDs for a large online university, including 44 many-to-one merges. The university confirmed the result.",
             "Took Pendo’s Android SDK through a device manufacturer’s open-source compliance review. The manufacturer accepted the package after seven revisions.",

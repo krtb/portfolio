@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { Download } from "lucide-react";
-import { formatTechnicalText } from "@/components/technical-text";
+import { formatProductText, formatTechnicalText } from "@/components/technical-text";
 import { resume } from "@/data/resume";
 
 export const metadata: Metadata = {
@@ -89,7 +89,7 @@ export default function Resume() {
                     className={`${muted} list-disc pl-5 space-y-2 leading-relaxed`}
                   >
                     {role.bullets.map((bullet) => (
-                      <li key={bullet}>{formatTechnicalText(bullet)}</li>
+                      <li key={bullet}>{formatProductText(bullet)}</li>
                     ))}
                   </ul>
                 </div>

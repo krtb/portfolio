@@ -105,6 +105,11 @@ main a:not([download]), footer a, nav a:hover {
   text-decoration-color: var(--accent);
 }
 a:hover { color: var(--accent); }
+main a.product-doc { text-underline-offset: .16em; }
+main a.product-doc:is(:hover, :focus-visible) {
+  color: var(--accent);
+  text-decoration-thickness: .12em;
+}
 :focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
 .skip { position: absolute; top: -5rem; background: var(--background); padding: .5rem; }
 .skip:focus { top: .5rem; left: .5rem; }
@@ -178,7 +183,7 @@ a:hover { color: var(--accent); }
     color: var(--paper);
   }
   @media (hover: hover) {
-    .row article:hover h3 a {
+    .row article:hover:where(:not(:has(.product-doc:hover))) h3 a {
       color: var(--paper);
       background: var(--ink);
       box-shadow: 0 0 0 .14em var(--ink);
@@ -429,17 +434,18 @@ a:hover { color: var(--accent); }
   .resume-skills dd { color: inherit; }
 }
 
-.load-example {
+.project-section {
   border-top: 1px solid var(--rule);
   padding-top: 1.75rem;
 }
-.load-example h2 {
+.project-section h2 {
   font-size: clamp(1.5rem, 3vw, 1.875rem);
   line-height: 1.2;
   letter-spacing: -.035em;
   font-weight: 700;
+  text-wrap: balance;
 }
-.load-example h2::before {
+.project-section h2::before {
   content: "";
   display: block;
   width: 1.75rem;
@@ -447,7 +453,7 @@ a:hover { color: var(--accent); }
   background: var(--accent);
   margin-bottom: .75rem;
 }
-.load-example p { color: var(--muted); line-height: 1.75; }
+.project-section p { color: var(--muted); line-height: 1.75; }
 .load-example table {
   width: 100%;
   border-collapse: collapse;
