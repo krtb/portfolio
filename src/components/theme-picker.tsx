@@ -1,4 +1,6 @@
 "use client";
+import { type Locale, language } from "@/i18n/locale";
+import { translator } from "@/i18n/translate";
 
 import { useTheme } from "next-themes";
 import { useEffect, useRef, useState, type KeyboardEvent } from "react";
@@ -28,7 +30,8 @@ function ThemeIcon({ mode }: { mode: Theme }) {
   );
 }
 
-export function ThemePicker() {
+export function ThemePicker({ locale }: { locale: Locale }) {
+  const t = translator(locale);
   const { theme, setTheme } = useTheme();
   const [mounted, setMounted] = useState(false);
   const [open, setOpen] = useState(false);
@@ -84,16 +87,16 @@ export function ThemePicker() {
   return (
     <div className="theme-picker" ref={box} onKeyDown={navigate}>
       <button type="button" ref={trigger} className="theme-trigger"
-        title="Change theme" aria-label={`Change theme, currently ${active}`}
+        title={t("Change theme")} aria-label={language(locale) === "en" ? `Change theme, currently ${active}` : t("Change theme") + ", " + t(active)}
         aria-expanded={open} aria-controls="theme-choices" onClick={() => setOpen(!open)}>
         <ThemeIcon mode={active} />
       </button>
-      <div id="theme-choices" className="theme-choices" role="group" aria-label="Theme" hidden={!open}>
+      <div id="theme-choices" className="theme-choices" role="group" aria-label={t("Theme")} hidden={!open}>
         {choices.map(mode => (
           <button type="button" key={mode} data-theme={mode} aria-pressed={active === mode}
             ref={active === mode ? selection : null} onClick={() => { setTheme(mode); close(); }}>
             <ThemeIcon mode={mode} />
-            {mode[0].toUpperCase() + mode.slice(1)}
+            {language(locale) === "en" ? mode[0].toUpperCase() + mode.slice(1) : t(mode)}
           </button>
         ))}
       </div>
