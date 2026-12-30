@@ -3,7 +3,7 @@ export const personalProjects = [
     title: "Agent Outcome Harness",
     status: "Python · SQLite",
     featured: true,
-    description: "A customer asks for one replacement. What if the carrier accepts a second shipment just before the agent replies? I designed a harness to replay nine simulated scenarios using recorded actions from one local Qwen run. In one case, the last check before the reply caught a duplicate that arrived after the first check.",
+    description: "A customer asks for one replacement. What if the carrier accepts a second shipment just before the agent replies? I designed a harness to replay nine simulated scenarios using recorded actions from one local Qwen run. Checking only after the write produced one false confirmation. Adding a final check before the reply brought that count to zero. All 38 regression tests passed.",
     slug: "agent-outcome-harness",
     url: "https://github.com/krtb/agent-outcome-harness",
   },
