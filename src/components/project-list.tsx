@@ -27,6 +27,13 @@ export function ProjectList({ compact = false }: { compact?: boolean }) {
       <section className="row project-group">
         <h2 id="work-at-pendo" className="scroll-mt-8">Work at <PendoName /></h2>
         <div className={compact ? "space-y-6" : "space-y-9"}>
+          {compact && (
+            <p className="max-w-[72ch]">
+              I’ve spent five years at <PendoName />, a software company with <a href="https://www.pendo.io/about/">850+ employees</a>.
+              In Professional Services, I cut one customer’s workflow from more than 140 steps to 14.
+              Today I build tools that help other engineers check the SQL behind churn predictions.
+            </p>
+          )}
           {projects.map(({ slug, title, description, useDetailAsCaption, detail }) => (
             <article key={slug} className="project-entry" data-project={slug}>
               <div>

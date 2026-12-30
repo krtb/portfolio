@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Download } from "lucide-react";
 import { formatProductText, formatTechnicalText } from "@/components/technical-text";
+import { roleId } from "@/data/search";
 import { resume } from "@/data/resume";
 
 export const metadata: Metadata = {
@@ -64,11 +65,11 @@ export default function Resume() {
 
         {/* Experience */}
         <section className="mb-12">
-          <h2 className="resume-heading">Experience</h2>
+          <h2 className="resume-heading" id="experience">Experience</h2>
           <div className="space-y-8">
             {resume.jobs.flatMap((job) =>
               job.roles.map((role) => (
-                <div className="role" key={`${job.company}-${role.title}`}>
+                <div className="role" id={roleId(job.company, role.title)} key={`${job.company}-${role.title}`}>
                   <h3>{role.title}</h3>
                   <p className="text-sm text-zinc-600 dark:text-zinc-400 mb-3">
                     {companyUrls[job.company] ? (
@@ -100,7 +101,7 @@ export default function Resume() {
 
         {/* Public work */}
         <section className="mb-12">
-          <h2 className="resume-heading">Selected Projects</h2>
+          <h2 className="resume-heading" id="selected-projects">Selected Projects</h2>
           <div className="space-y-5">
             {resume.projects.map(({ title, url, description }) => (
               <div key={url}>
@@ -113,7 +114,7 @@ export default function Resume() {
 
         {/* Education */}
         <section className="mb-12">
-          <h2 className="resume-heading">Education</h2>
+          <h2 className="resume-heading" id="education">Education</h2>
           <div className="space-y-2">
             {resume.education.map((e) => (
               <p key={e.school} className={muted}>
@@ -138,7 +139,7 @@ export default function Resume() {
 
         {/* Skills */}
         <section>
-          <h2 className="resume-heading">Technical Skills</h2>
+          <h2 className="resume-heading" id="technical-skills">Technical Skills</h2>
           <dl className="resume-skills">
             {resume.skills.map(({ label, items }) => (
               <div key={label}>

@@ -2,7 +2,6 @@ import { SectionNav } from "@/components/section-nav";
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import { ThemeProvider } from "./providers";
-import { ThemeToggle } from "@/components/theme-toggle";
 import { resume } from "@/data/resume";
 import "./globals.css";
 
@@ -27,8 +26,12 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className="dark" suppressHydrationWarning>
+    <html lang="en" className="kb-opal" suppressHydrationWarning>
       <head>
+        {/* Reserve space for the saved rail before the first paint. */}
+        <script dangerouslySetInnerHTML={{ __html:
+          "try{const n=localStorage.getItem('kb-nav');if(n==='rail'||n==='wide')document.documentElement.dataset.nav=n}catch{}",
+        }} />
         {/* Clash Grotesk from Fontshare, used for the logo lockup */}
         <link
           rel="stylesheet"
@@ -40,29 +43,10 @@ export default function RootLayout({
       >
         <ThemeProvider>
           <a className="skip" href="#content">Skip to content</a>
-          <nav aria-label="Main">
-            <div className="wrap flex items-center justify-between py-5">
-              <a
-                href="/"
-                aria-label="Kurt Bauer, home"
-                className="brand flex items-center gap-2 sm:gap-3 whitespace-nowrap text-sm sm:text-base text-zinc-900 dark:text-zinc-100"
-              >
-                <span
-                  aria-hidden="true"
-                  className="inline-flex items-center justify-center w-7 h-7 rounded-[20%] bg-black text-white dark:bg-white dark:text-black text-[15px] leading-none tracking-[0.02em]"
-                >
-                  KB
-                </span>
-                <span className="brand-name max-[479px]:hidden">Kurt Bauer</span>
-              </a>
-              <div className="flex items-center sm:gap-1">
-                <SectionNav />
-                <ThemeToggle />
-              </div>
-            </div>
-          </nav>
+          <SectionNav />
           <main id="content" className="wrap">{children}</main>
           <footer className="wrap flex flex-wrap gap-x-6 gap-y-3 py-8 text-sm">
+            <a href="/card" className="calling-link">Calling Card</a>
             <a href={`mailto:${resume.email}`}>{resume.email}</a>
             <a href={`https://${resume.github}`}>GitHub</a>
             <a href={`https://${resume.linkedin}`}>LinkedIn</a>

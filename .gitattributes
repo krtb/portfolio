@@ -1,0 +1,3 @@
+# Preserve CRLF bytes for the scannable vCard and its downloadable copy.
+/public/Kurt-Bauer.vcf -text -diff
+/public/multipass/Kurt-Bauer.vcf -text -diff
