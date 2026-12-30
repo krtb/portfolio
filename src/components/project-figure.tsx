@@ -1,369 +1,382 @@
 import type { ReactNode } from "react";
 
-const figures: Record<string, [string, string | null, ReactNode]> = {
-  "agent-outcome-harness": [
-    "One Request, Two Shipments",
-    "The carrier showed one shipment at first. In this simulation, my harness caught a second shipment just before the agent replied.",
-    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 268" width="720" height="536" role="img" aria-labelledby="agent-outcome-harness-title" aria-describedby="agent-outcome-harness-desc" fontFamily="Arial, sans-serif">
-      <title id="agent-outcome-harness-title">One Request, Two Shipments</title>
-      <desc id="agent-outcome-harness-desc">In a simulated order, the first check finds one shipment. The carrier accepts a second shipment before the reply. The final check finds two and flags the duplicate.</desc>
-      <rect x="0" y="0" width="360" height="268" rx="14" fill="var(--plate-bg)" stroke="none" strokeWidth="1"/>
-      <g transform="translate(19 16)">
-        <path d="M0 6 12 0l12 6v14l-12 6-12-6zM0 6l12 6 12-6M12 12v14M6 3l12 6v5" stroke="var(--plate-mint)" strokeWidth="1.7" fill="none" strokeLinecap="round" strokeLinejoin="round"/>
-      </g>
-      <text x="55" y="35" fontSize="19" fill="var(--plate-ink)" fontWeight="bold">One replacement requested</text>
-      <path d="M18 56H342" stroke="var(--plate-edge)" strokeWidth="1" fill="none" strokeLinecap="round" strokeLinejoin="round"/>
-      <path d="M32 89V220" stroke="var(--plate-line)" strokeWidth="1.6" fill="none" strokeLinecap="round" strokeLinejoin="round"/>
-      <circle cx="32" cy="88" r="11" fill="var(--plate-wash)" stroke="var(--plate-mint)" strokeWidth="1.7"/>
-      <g transform="translate(32 88)">
-        <path d="M-6 0l4 4 8-9" stroke="var(--plate-mint)" strokeWidth="2.1" fill="none" strokeLinecap="round" strokeLinejoin="round"/>
-      </g>
-      <text x="57" y="85" fontSize="18" fill="var(--plate-ink)" fontWeight="bold">First check</text>
-      <text x="57" y="107" fontSize="16" fill="var(--plate-sub)">One shipment on record.</text>
-      <circle cx="32" cy="149" r="11" fill="var(--plate-rose)" stroke="var(--plate-pink)" strokeWidth="1.7"/>
-      <path d="M27 149h10m-5-5v10" stroke="var(--plate-pink)" strokeWidth="2" fill="none" strokeLinecap="round" strokeLinejoin="round"/>
-      <text x="57" y="146" fontSize="18" fill="var(--plate-pink)" fontWeight="bold">Before the reply</text>
-      <text x="57" y="168" fontSize="16" fill="var(--plate-sub)">The carrier accepts a second.</text>
-      <rect x="12" y="190" width="336" height="65" rx="10" fill="var(--plate-rose)" stroke="none" strokeWidth="1"/>
-      <circle cx="32" cy="220" r="11" fill="var(--plate-bg)" stroke="var(--plate-pink)" strokeWidth="1.7"/>
-      <path d="M29 216v8m6-8v8" stroke="var(--plate-pink)" strokeWidth="2.4" fill="none" strokeLinecap="round" strokeLinejoin="round"/>
-      <text x="57" y="216" fontSize="17" fill="var(--plate-ink)" fontWeight="bold">Final check catches a duplicate</text>
-      <text x="57" y="238" fontSize="16" fill="var(--plate-ink)">Two shipments for one request.</text>
-      <g transform="translate(302 75)">
-        <path d="M0 6 12 0l12 6v14l-12 6-12-6zM0 6l12 6 12-6M12 12v14M6 3l12 6v5" stroke="var(--plate-mint)" strokeWidth="1.7" fill="none" strokeLinecap="round" strokeLinejoin="round"/>
-      </g>
-      <g transform="translate(302 133)">
-        <path d="M0 6 12 0l12 6v14l-12 6-12-6zM0 6l12 6 12-6M12 12v14M6 3l12 6v5" stroke="var(--plate-pink)" strokeWidth="1.7" fill="none" strokeLinecap="round" strokeLinejoin="round"/>
-      </g>
-    </svg>,
-  ],
-  "second-reader": [
-    "What the Script Measures",
-    "My script reports usage and estimated cost for a Claude API call. I still need to test whether a checklist improves the review.",
-    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 270" width="720" height="540" role="img" aria-labelledby="second-reader-title" aria-describedby="second-reader-desc" fontFamily="Arial, sans-serif">
-      <title id="second-reader-title">What the Script Measures</title>
-      <desc id="second-reader-desc">Today the script measures tokens and estimated cost. A planned comparison will count missed defects and false alarms with and without a checklist.</desc>
-      <rect x="0" y="0" width="360" height="270" rx="14" fill="var(--plate-bg)" stroke="none" strokeWidth="1"/>
-      <rect x="12" y="12" width="336" height="105" rx="9" fill="var(--plate-panel)" stroke="var(--plate-edge)" strokeWidth="1"/>
-      <text x="27" y="37" fontSize="13" fill="var(--plate-mint)" fontWeight="bold" letterSpacing="1.05">WORKING TODAY</text>
-      <text x="27" y="63" fontSize="20" fill="var(--plate-ink)" fontWeight="bold">Claude API call</text>
-      <g transform="translate(282 21)">
-        <path d="M0 0h42v49l-7-4-7 4-7-4-7 4-7-4-7 4zM8 11h26M8 19h11m7 0h8M8 28h11m7 0h8" stroke="var(--plate-mint)" strokeWidth="1.7" fill="none" strokeLinecap="round" strokeLinejoin="round"/>
-      </g>
-      <rect x="26" y="78" width="133" height="28" rx="6" fill="var(--plate-wash)" stroke="none" strokeWidth="1"/>
-      <rect x="167" y="78" width="165" height="28" rx="6" fill="var(--plate-wash)" stroke="none" strokeWidth="1"/>
-      <text x="92" y="97" fontSize="16" fill="var(--plate-mint)" fontWeight="bold" textAnchor="middle">Token count</text>
-      <text x="249" y="97" fontSize="16" fill="var(--plate-mint)" fontWeight="bold" textAnchor="middle">Estimated cost</text>
-      <rect x="12" y="131" width="336" height="126" rx="9" fill="var(--plate-bg)" stroke="var(--plate-line)" strokeWidth="1.4" strokeDasharray="5 5"/>
-      <text x="27" y="157" fontSize="13" fill="var(--plate-pink)" fontWeight="bold" letterSpacing="1.05">PLANNED TEST</text>
-      <text x="27" y="182" fontSize="19" fill="var(--plate-ink)" fontWeight="bold">Does a checklist help?</text>
-      <text x="27" y="205" fontSize="16" fill="var(--plate-sub)">Compare reviews with and without it.</text>
-      <circle cx="33" cy="232" r="6" fill="var(--plate-bg)" stroke="var(--plate-pink)" strokeWidth="1.7"/>
-      <path d="M30 232h6" stroke="var(--plate-pink)" strokeWidth="1.8" fill="none" strokeLinecap="round" strokeLinejoin="round"/>
-      <text x="46" y="237" fontSize="15.5" fill="var(--plate-ink)">Missed defects</text>
-      <path d="M192 225l7 13h-14zM192 230v2" stroke="var(--plate-pink)" strokeWidth="1.6" fill="none" strokeLinecap="round" strokeLinejoin="round"/>
-      <text x="206" y="237" fontSize="15.5" fill="var(--plate-ink)">False alarms</text>
-    </svg>,
-  ],
-  "predict-model-delivery": [
-    "Does Day 30 Count?",
-    "In this example, adding an equals sign includes day 30. My test flags the difference so a customer engineer can check whether the change was intentional.",
-    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 321" width="720" height="642" role="img" aria-labelledby="predict-model-delivery-title" aria-describedby="predict-model-delivery-desc" fontFamily="Arial, sans-serif">
-      <title id="predict-model-delivery-title">Does Day 30 Count?</title>
-      <desc id="predict-model-delivery-desc">I wrote the YAML specifications. Two colleagues wrote the SQL generation. My golden-file tests compare generated SQL with a saved example. An illustrative change from greater than 30 to greater than or equal to 30 includes day 30.</desc>
-      <rect x="0" y="0" width="360" height="321" rx="14" fill="var(--plate-bg)" stroke="none" strokeWidth="1"/>
-      <path d="M32 32V149" stroke="var(--plate-line)" strokeWidth="1.6" fill="none" strokeLinecap="round" strokeLinejoin="round"/>
-      <circle cx="32" cy="31" r="14" fill="var(--plate-wash)" stroke="var(--plate-mint)" strokeWidth="1.2"/>
-      <text x="32" y="36" fontSize="15" fill="var(--plate-mint)" fontWeight="bold" textAnchor="middle">1</text>
-      <text x="59" y="30" fontSize="17.5" fill="var(--plate-ink)" fontWeight="bold">Model specification</text>
-      <text x="59" y="50" fontSize="15.5" fill="var(--plate-sub)">I define the model in YAML.</text>
-      <circle cx="32" cy="89" r="14" fill="var(--plate-wash)" stroke="var(--plate-mint)" strokeWidth="1.2"/>
-      <text x="32" y="94" fontSize="15" fill="var(--plate-mint)" fontWeight="bold" textAnchor="middle">2</text>
-      <text x="59" y="88" fontSize="17.5" fill="var(--plate-ink)" fontWeight="bold">SQL generation in Python</text>
-      <text x="59" y="108" fontSize="15.5" fill="var(--plate-sub)">Two colleagues wrote the generators.</text>
-      <circle cx="32" cy="147" r="14" fill="var(--plate-wash)" stroke="var(--plate-mint)" strokeWidth="1.2"/>
-      <text x="32" y="152" fontSize="15" fill="var(--plate-mint)" fontWeight="bold" textAnchor="middle">3</text>
-      <text x="59" y="146" fontSize="17.5" fill="var(--plate-ink)" fontWeight="bold">Golden-file test</text>
-      <text x="59" y="166" fontSize="15.5" fill="var(--plate-sub)">My test flags changes to the SQL.</text>
-      <rect x="13" y="188" width="334" height="120" rx="10" fill="var(--plate-panel)" stroke="var(--plate-edge)" strokeWidth="1"/>
-      <text x="27" y="213" fontSize="13" fill="var(--plate-mint)" fontWeight="bold" letterSpacing="1.05">EXAMPLE · REVIEW THE SQL</text>
-      <text x="27" y="244" fontSize="16" fill="var(--plate-sub)">Saved</text>
-      <text x="27" y="281" fontSize="16" fill="var(--plate-sub)">Generated</text>
-      <path d="M26 258H333" stroke="var(--plate-edge)" strokeWidth="1" fill="none" strokeLinecap="round" strokeLinejoin="round"/>
-      <text x="150" y="244" fontSize="18" fill="var(--plate-ink)" fontWeight="bold" fontFamily="monospace">days &gt; 30</text>
-      <rect x="144" y="262" width="119" height="27" rx="4" fill="var(--plate-rose)" stroke="none" strokeWidth="1"/>
-      <text x="150" y="281" fontSize="18" fill="var(--plate-pink)" fontWeight="bold" fontFamily="monospace">days &gt;= 30</text>
-      <path d="M295 234h11v42h-11m5-5-5 5 5 5" stroke="var(--plate-mint)" strokeWidth="1.7" fill="none" strokeLinecap="round" strokeLinejoin="round"/>
-    </svg>,
-  ],
-  "data-sync": [
-    "Two Questions, Two Data Paths",
-    "I helped the bank’s engineers decide how fresh the data needed to be. A daily export could answer a question about trends and still miss what a caller did this morning.",
-    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 304" width="720" height="608" role="img" aria-labelledby="sync-title" aria-describedby="sync-desc">
-      <title id="sync-title">Two ways to use Pendo product data</title>
-      <desc id="sync-desc">Proposed for a bank. Contact center agents could query recent activity through Pendo MCP. Analysts could join daily Data Sync exports with bank records in AWS.</desc>
-      <rect width="360" height="304" rx="14" fill="var(--plate-bg)"/>
-      <g fontFamily="Arial, sans-serif" fill="var(--plate-ink)">
-        <g fill="none" stroke="var(--sync-branch)" strokeWidth="1.8" strokeLinejoin="round" strokeLinecap="round">
-          <rect x="18" y="17" width="32" height="26" rx="5"/>
-          <path d="M23 32h5l4-9 5 14 4-8h4"/>
-          <path d="M34 44v161q0 8 8 8h16M34 94q0 8 8 8h16M53 97l5 5-5 5M53 208l5 5-5 5"/>
-        </g>
-        <text x="65" y="36" fontSize="19" fontWeight="bold">Pendo product data</text>
-        <g fill="var(--plate-panel)" stroke="var(--sync-outline)">
-          <rect x="66" y="60" width="278" height="104" rx="9"/>
-          <rect x="66" y="175" width="278" height="112" rx="9"/>
-        </g>
-        <g fill="var(--plate-mint)" fontSize="12" fontWeight="bold" letterSpacing="1.3">
-          <text x="82" y="82">CONTACT CENTER</text>
-          <text x="82" y="198">DATA TEAM</text>
-        </g>
-        <g fontSize="17" fontWeight="bold">
-          <text x="82" y="108">Where did the caller get stuck?</text>
-          <text x="82" y="224">What changes over time?</text>
-        </g>
-        <g fill="var(--plate-sub)" fontSize="15">
-          <text x="82" y="132">Look up recent app activity</text>
-          <text x="82" y="151">on demand with <tspan fill="var(--plate-pink)" fontWeight="bold">Pendo MCP</tspan>.</text>
-          <text x="82" y="248">Join daily <tspan fill="var(--plate-pink)" fontWeight="bold">Data Sync</tspan> exports</text>
-          <text x="82" y="268">with bank records in AWS.</text>
-        </g>
-        <g fill="none" stroke="var(--plate-mint)" strokeWidth="1.65" strokeLinecap="round">
-          <path d="M307 80v-3a9 9 0 0 1 18 0v5q0 5-8 5"/>
-          <rect x="307" y="76" width="4" height="7" rx="1"/>
-          <rect x="321" y="76" width="4" height="7" rx="1"/>
-          <ellipse cx="316" cy="188" rx="9" ry="3"/>
-          <path d="M307 188v12c0 4 18 4 18 0v-12m-18 6c0 4 18 4 18 0"/>
-        </g>
-      </g>
-    </svg>,
-  ],
-  "migration-tools": [
-    "Which Save Button Counts?",
-    "In this example, the migration tool must point the tag at page 42 in the new subscription. Matching the word “Save” alone would count clicks on both pages.",
-    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 303" width="720" height="606" role="img" aria-labelledby="migration-tools-title" aria-describedby="migration-tools-desc" fontFamily="Arial, sans-serif">
-      <title id="migration-tools-title">Which Save Button Counts?</title>
-      <desc id="migration-tools-desc">Illustrative page IDs. A Billing tag targeting page 17 must point to page 42 in the new subscription. Only the Billing Save button counts. The button with the same label in account settings is excluded.</desc>
-      <rect x="0" y="0" width="360" height="303" rx="14" fill="var(--plate-bg)" stroke="none" strokeWidth="1"/>
-      <text x="15" y="28" fontSize="13" fill="var(--plate-mint)" fontWeight="bold" letterSpacing="1.05">BILLING PAGE · EXAMPLE</text>
-      <rect x="13" y="43" width="139" height="65" rx="9" fill="var(--plate-panel)" stroke="var(--plate-edge)" strokeWidth="1"/>
-      <rect x="208" y="43" width="139" height="65" rx="9" fill="var(--plate-panel)" stroke="var(--plate-edge)" strokeWidth="1"/>
-      <g transform="translate(163 76)">
-        <path d="M0 0h34m-6 -5 6 5-6 5" stroke="var(--plate-mint)" strokeWidth="2" fill="none" strokeLinecap="round" strokeLinejoin="round"/>
-      </g>
-      <text x="82" y="67" fontSize="14" fill="var(--plate-sub)" fontWeight="bold" textAnchor="middle">Old subscription</text>
-      <text x="82" y="94" fontSize="20" fill="var(--plate-ink)" fontWeight="bold" textAnchor="middle">ID 17</text>
-      <text x="277" y="67" fontSize="14" fill="var(--plate-sub)" fontWeight="bold" textAnchor="middle">New subscription</text>
-      <text x="277" y="94" fontSize="20" fill="var(--plate-mint)" fontWeight="bold" textAnchor="middle">ID 42</text>
-      <path d="M277 108v9H92v25m-5-6 5 6 5-6" stroke="var(--plate-mint)" strokeWidth="1.7" fill="none" strokeLinecap="round" strokeLinejoin="round"/>
-      <g transform="translate(13 148)">
-        <rect x="0" y="0" width="158" height="105" rx="8" fill="var(--plate-panel)" stroke="var(--plate-mint)" strokeWidth="1.4"/>
-        <path d="M1 25H157" stroke="var(--plate-edge)" strokeWidth="1" fill="none" strokeLinecap="round" strokeLinejoin="round"/>
-        <circle cx="12" cy="13" r="2" fill="var(--plate-line)" stroke="none" strokeWidth="1.7"/>
-        <circle cx="20" cy="13" r="2" fill="var(--plate-line)" stroke="none" strokeWidth="1.7"/>
-        <circle cx="28" cy="13" r="2" fill="var(--plate-line)" stroke="none" strokeWidth="1.7"/>
-        <text x="79" y="49" fontSize="16" fill="var(--plate-ink)" fontWeight="bold" textAnchor="middle">Billing</text>
-        <rect x="37" y="61" width="84" height="32" rx="6" fill="var(--plate-mint)" stroke="none" strokeWidth="1"/>
-        <text x="79" y="83" fontSize="16" fill="var(--plate-bg)" fontWeight="bold" textAnchor="middle">Save</text>
-        <g transform="translate(35 131)">
-          <path d="M-6 0l4 4 8-9" stroke="var(--plate-mint)" strokeWidth="2.1" fill="none" strokeLinecap="round" strokeLinejoin="round"/>
-        </g>
-        <text x="90" y="136" fontSize="16" fill="var(--plate-mint)" fontWeight="bold" textAnchor="middle">Counted</text>
-      </g>
-      <g transform="translate(189 148)">
-        <rect x="0" y="0" width="158" height="105" rx="8" fill="var(--plate-panel)" stroke="var(--plate-edge)" strokeWidth="1.4"/>
-        <path d="M1 25H157" stroke="var(--plate-edge)" strokeWidth="1" fill="none" strokeLinecap="round" strokeLinejoin="round"/>
-        <circle cx="12" cy="13" r="2" fill="var(--plate-line)" stroke="none" strokeWidth="1.7"/>
-        <circle cx="20" cy="13" r="2" fill="var(--plate-line)" stroke="none" strokeWidth="1.7"/>
-        <circle cx="28" cy="13" r="2" fill="var(--plate-line)" stroke="none" strokeWidth="1.7"/>
-        <text x="79" y="49" fontSize="16" fill="var(--plate-ink)" fontWeight="bold" textAnchor="middle">Account settings</text>
-        <rect x="37" y="61" width="84" height="32" rx="6" fill="var(--plate-edge)" stroke="none" strokeWidth="1"/>
-        <text x="79" y="83" fontSize="16" fill="var(--plate-ink)" fontWeight="bold" textAnchor="middle">Save</text>
-        <path d="M23 131h12" stroke="var(--plate-line)" strokeWidth="2" fill="none" strokeLinecap="round" strokeLinejoin="round"/>
-        <text x="90" y="136" fontSize="16" fill="var(--plate-sub)" fontWeight="bold" textAnchor="middle">Excluded</text>
-      </g>
-    </svg>,
-  ],
-  "salesforce-knowledge": [
-    "Five Pages, Two Causes",
-    "I raised the spreadsheet read limit and verified four fixes in production. The fifth page still needed a row in the spreadsheet.",
-    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 263" width="720" height="526" role="img" aria-labelledby="salesforce-knowledge-title" aria-describedby="salesforce-knowledge-desc" fontFamily="Arial, sans-serif">
-      <title id="salesforce-knowledge-title">Five Pages, Two Causes</title>
-      <desc id="salesforce-knowledge-desc">Five app pages had missing article suggestions. Four mappings existed beyond the spreadsheet read limit. The fifth mapping was missing from the spreadsheet.</desc>
-      <rect x="0" y="0" width="360" height="263" rx="14" fill="var(--plate-bg)" stroke="none" strokeWidth="1"/>
-      <text x="18" y="32" fontSize="19" fill="var(--plate-ink)" fontWeight="bold">Five pages had no suggestions</text>
-      <g transform="translate(23 51)">
-        <path d="M0 0h14l6 6v19H0zM14 0v6h6M5 12h10M5 17h7" stroke="var(--plate-mint)" strokeWidth="1.5" fill="none" strokeLinecap="round" strokeLinejoin="round"/>
-      </g>
-      <g transform="translate(59 51)">
-        <path d="M0 0h14l6 6v19H0zM14 0v6h6M5 12h10M5 17h7" stroke="var(--plate-mint)" strokeWidth="1.5" fill="none" strokeLinecap="round" strokeLinejoin="round"/>
-      </g>
-      <g transform="translate(95 51)">
-        <path d="M0 0h14l6 6v19H0zM14 0v6h6M5 12h10M5 17h7" stroke="var(--plate-mint)" strokeWidth="1.5" fill="none" strokeLinecap="round" strokeLinejoin="round"/>
-      </g>
-      <g transform="translate(131 51)">
-        <path d="M0 0h14l6 6v19H0zM14 0v6h6M5 12h10M5 17h7" stroke="var(--plate-mint)" strokeWidth="1.5" fill="none" strokeLinecap="round" strokeLinejoin="round"/>
-      </g>
-      <g transform="translate(294 51)">
-        <path d="M0 0h14l6 6v19H0zM14 0v6h6M5 12h10M5 17h7" stroke="var(--plate-pink)" strokeWidth="1.5" fill="none" strokeLinecap="round" strokeLinejoin="round"/>
-      </g>
-      <path d="M22 84v6h130v-6M87 90v17m-5-5 5 5 5-5" stroke="var(--plate-mint)" strokeWidth="1.8" fill="none" strokeLinecap="round" strokeLinejoin="round"/>
-      <path d="M304 85v22m-5-5 5 5 5-5" stroke="var(--plate-pink)" strokeWidth="1.8" fill="none" strokeLinecap="round" strokeLinejoin="round"/>
-      <rect x="12" y="115" width="164" height="136" rx="8" fill="var(--plate-wash)" stroke="none" strokeWidth="1"/>
-      <rect x="184" y="115" width="164" height="136" rx="8" fill="var(--plate-rose)" stroke="none" strokeWidth="1"/>
-      <text x="25" y="144" fontSize="19" fill="var(--plate-mint)" fontWeight="bold">4 recovered</text>
-      <text x="197" y="144" fontSize="19" fill="var(--plate-pink)" fontWeight="bold">1 missing</text>
-      <text x="25" y="171" fontSize="16" fill="var(--plate-ink)">Rows existed</text>
-      <text x="25" y="192" fontSize="16" fill="var(--plate-ink)">past the limit.</text>
-      <text x="197" y="171" fontSize="16" fill="var(--plate-ink)">The sheet had</text>
-      <text x="197" y="192" fontSize="16" fill="var(--plate-ink)">no matching row.</text>
-      <path d="M25 208h136" stroke="var(--plate-line)" strokeWidth="1" fill="none" strokeLinecap="round" strokeLinejoin="round"/>
-      <path d="M197 208h136" stroke="var(--plate-line)" strokeWidth="1" fill="none" strokeLinecap="round" strokeLinejoin="round"/>
-      <text x="25" y="234" fontSize="16" fill="var(--plate-mint)" fontWeight="bold">Limit raised</text>
-      <text x="197" y="234" fontSize="16" fill="var(--plate-pink)" fontWeight="bold">Row needed</text>
-    </svg>,
-  ],
-  "salesforce-embedded-chat": [
-    "Which Panel Should Be Open?",
-    "I closed the help panel when CXone restored a conversation. In Salesforce, I used a MutationObserver to bring help back when the user minimized or closed chat.",
-    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 315" width="720" height="630" role="img" aria-labelledby="salesforce-embedded-chat-title" aria-describedby="salesforce-embedded-chat-desc" fontFamily="Arial, sans-serif">
-      <title id="salesforce-embedded-chat-title">Which Panel Should Be Open?</title>
-      <desc id="salesforce-embedded-chat-desc">Two separate integrations. After a refresh, NiCE CXone restores an existing chat and the help panel closes. Minimizing or closing Salesforce Enhanced Chat brings back the help panel.</desc>
-      <rect x="0" y="0" width="360" height="315" rx="14" fill="var(--plate-bg)" stroke="none" strokeWidth="1"/>
-      <rect x="10" y="10" width="340" height="140" rx="10" fill="var(--plate-panel)" stroke="var(--plate-edge)" strokeWidth="1"/>
-      <text x="26" y="36" fontSize="18" fill="var(--plate-mint)" fontWeight="bold">NiCE CXone</text>
-      <g transform="translate(18 52)">
-        <g transform="translate(190 0)">
-          <rect x="0" y="0" width="104" height="65" rx="7" fill="var(--plate-panel)" stroke="var(--plate-line)" strokeWidth="1.2"/>
-          <path d="M1 14h102" stroke="var(--plate-line)" strokeWidth="1" fill="none" strokeLinecap="round" strokeLinejoin="round"/>
-          <circle cx="9" cy="7" r="1.7" fill="var(--plate-line)" stroke="none" strokeWidth="1.7"/>
-          <circle cx="16" cy="7" r="1.7" fill="var(--plate-line)" stroke="none" strokeWidth="1.7"/>
-          <circle cx="23" cy="7" r="1.7" fill="var(--plate-line)" stroke="none" strokeWidth="1.7"/>
-          <path d="M9 24h22M9 31h15M9 38h26" stroke="var(--plate-line)" strokeWidth="1.5" fill="none" strokeLinecap="round" strokeLinejoin="round"/>
-          <path d="M42 21h46v12H53l-6 5v-5h-5zM95 41H59v11h26l6 5v-5h4z" stroke="var(--plate-pink)" strokeWidth="1.5" fill="none" strokeLinecap="round" strokeLinejoin="round"/>
-          <path d="M50 27h21M69 46h17" stroke="var(--plate-pink)" strokeWidth="1.5" fill="none" strokeLinecap="round" strokeLinejoin="round"/>
-        </g>
-        <g transform="translate(145 33)">
-          <path d="M0 0h30m-6 -5 6 5-6 5" stroke="var(--plate-mint)" strokeWidth="2" fill="none" strokeLinecap="round" strokeLinejoin="round"/>
-        </g>
-        <path d="M19 31a12 12 0 1 1 3 11M19 22v10h10" stroke="var(--plate-mint)" strokeWidth="2" fill="none" strokeLinecap="round" strokeLinejoin="round"/>
-        <text x="52" y="30" fontSize="16" fill="var(--plate-ink)" fontWeight="bold">Page</text>
-        <text x="52" y="49" fontSize="16" fill="var(--plate-ink)" fontWeight="bold">refresh</text>
-      </g>
-      <text x="180" y="138" fontSize="16" fill="var(--plate-ink)" fontWeight="bold" textAnchor="middle">If chat resumes, help closes.</text>
-      <rect x="10" y="163" width="340" height="142" rx="10" fill="var(--plate-panel)" stroke="var(--plate-edge)" strokeWidth="1"/>
-      <text x="26" y="190" fontSize="18" fill="var(--plate-mint)" fontWeight="bold">Salesforce Enhanced Chat</text>
-      <g transform="translate(32 203)">
-        <rect x="0" y="0" width="104" height="65" rx="7" fill="var(--plate-panel)" stroke="var(--plate-line)" strokeWidth="1.2"/>
-        <path d="M1 14h102" stroke="var(--plate-line)" strokeWidth="1" fill="none" strokeLinecap="round" strokeLinejoin="round"/>
-        <circle cx="9" cy="7" r="1.7" fill="var(--plate-line)" stroke="none" strokeWidth="1.7"/>
-        <circle cx="16" cy="7" r="1.7" fill="var(--plate-line)" stroke="none" strokeWidth="1.7"/>
-        <circle cx="23" cy="7" r="1.7" fill="var(--plate-line)" stroke="none" strokeWidth="1.7"/>
-        <path d="M9 24h22M9 31h15M9 38h26" stroke="var(--plate-line)" strokeWidth="1.5" fill="none" strokeLinecap="round" strokeLinejoin="round"/>
-        <path d="M42 21h46v12H53l-6 5v-5h-5zM95 41H59v11h26l6 5v-5h4z" stroke="var(--plate-pink)" strokeWidth="1.5" fill="none" strokeLinecap="round" strokeLinejoin="round"/>
-        <path d="M50 27h21M69 46h17" stroke="var(--plate-pink)" strokeWidth="1.5" fill="none" strokeLinecap="round" strokeLinejoin="round"/>
-      </g>
-      <g transform="translate(163 235)">
-        <path d="M0 0h30m-6 -5 6 5-6 5" stroke="var(--plate-mint)" strokeWidth="2" fill="none" strokeLinecap="round" strokeLinejoin="round"/>
-      </g>
-      <g transform="translate(208 203)">
-        <rect x="0" y="0" width="104" height="65" rx="7" fill="var(--plate-panel)" stroke="var(--plate-line)" strokeWidth="1.2"/>
-        <path d="M1 14h102" stroke="var(--plate-line)" strokeWidth="1" fill="none" strokeLinecap="round" strokeLinejoin="round"/>
-        <circle cx="9" cy="7" r="1.7" fill="var(--plate-line)" stroke="none" strokeWidth="1.7"/>
-        <circle cx="16" cy="7" r="1.7" fill="var(--plate-line)" stroke="none" strokeWidth="1.7"/>
-        <circle cx="23" cy="7" r="1.7" fill="var(--plate-line)" stroke="none" strokeWidth="1.7"/>
-        <path d="M9 24h22M9 31h15M9 38h26" stroke="var(--plate-line)" strokeWidth="1.5" fill="none" strokeLinecap="round" strokeLinejoin="round"/>
-        <rect x="43" y="20" width="54" height="39" rx="4" fill="var(--plate-wash)" stroke="var(--plate-mint)" strokeWidth="1.3"/>
-        <circle cx="53" cy="30" r="4" fill="var(--plate-mint)" stroke="none" strokeWidth="1.7"/>
-        <path d="M62 30h26M51 41h36M51 49h22" stroke="var(--plate-mint)" strokeWidth="1.6" fill="none" strokeLinecap="round" strokeLinejoin="round"/>
-      </g>
-      <circle cx="128" cy="211" r="12" fill="var(--plate-ink)" stroke="var(--plate-bg)" strokeWidth="1.6"/>
-      <path d="M123 213h10" stroke="var(--plate-bg)" strokeWidth="2" fill="none" strokeLinecap="round" strokeLinejoin="round"/>
-      <text x="180" y="291" fontSize="15.5" fill="var(--plate-ink)" fontWeight="bold" textAnchor="middle">Minimize or close chat to return to help.</text>
-    </svg>,
-  ],
-  "visitor-id-remapping": [
-    "One Example of a Many-to-One Merge",
-    null,
-    <svg viewBox="0 0 120 90" aria-hidden="true" fill="none" strokeLinecap="square" strokeLinejoin="miter">
-      <polyline points="29,19 46,19 46,45 56,45" stroke="var(--ink)" strokeWidth="1.75"/>
-      <polyline points="29,36 56,36 56,45" stroke="var(--ink)" strokeWidth="1.75"/>
-      <polyline points="29,54 56,54 56,45" stroke="var(--ink)" strokeWidth="1.75"/>
-      <polyline points="29,71 46,71 46,45" stroke="var(--ink)" strokeWidth="1.75"/>
-      <line x1="56" y1="45" x2="82" y2="45" stroke="var(--mint)" strokeWidth="2.5"/>
-      <circle cx="24" cy="19" r="5" stroke="var(--ink)" strokeWidth="2" fill="var(--bg)"/>
-      <circle cx="24" cy="36" r="5" stroke="var(--ink)" strokeWidth="2" fill="var(--bg)"/>
-      <circle cx="24" cy="54" r="5" stroke="var(--ink)" strokeWidth="2" fill="var(--bg)"/>
-      <circle cx="24" cy="71" r="5" stroke="var(--ink)" strokeWidth="2" fill="var(--bg)"/>
-      <circle cx="93" cy="45" r="10.5" stroke="var(--mint)" strokeWidth="2.25" fill="var(--bg)"/>
-      <polyline points="88,45 91.5,48.5 98.5,41.5" stroke="var(--mint)" strokeWidth="2.25" strokeLinecap="round" strokeLinejoin="round"/>
-    </svg>,
-  ],
-  "android-compliance": [
-    "Seven Revisions to Acceptance",
-    null,
-    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 269" width="720" height="538" role="img" aria-labelledby="android-compliance-title" aria-describedby="android-compliance-desc" fontFamily="Arial, sans-serif">
-      <title id="android-compliance-title">Seven Revisions to Acceptance</title>
-      <desc id="android-compliance-desc">The device manufacturer reviewed the Android SDK dependencies. Seven revisions of the compliance package led to acceptance.</desc>
-      <rect x="0" y="0" width="360" height="269" rx="14" fill="var(--plate-bg)" stroke="none" strokeWidth="1"/>
-      <rect x="14" y="13" width="332" height="72" rx="9" fill="var(--plate-panel)" stroke="var(--plate-edge)" strokeWidth="1"/>
-      <g transform="translate(27 24)">
-        <rect x="0" y="0" width="33" height="49" rx="5" fill="var(--plate-bg)" stroke="var(--plate-mint)" strokeWidth="1.7"/>
-        <path d="M11 6h11M14 43h5M17 17v6m-8 4v-4h16v4" stroke="var(--plate-mint)" strokeWidth="1.5" fill="none" strokeLinecap="round" strokeLinejoin="round"/>
-        <circle cx="17" cy="15" r="3" fill="var(--plate-mint)" stroke="none" strokeWidth="1.7"/>
-        <circle cx="9" cy="30" r="3" fill="var(--plate-mint)" stroke="none" strokeWidth="1.7"/>
-        <circle cx="25" cy="30" r="3" fill="var(--plate-mint)" stroke="none" strokeWidth="1.7"/>
-      </g>
-      <text x="78" y="43" fontSize="18" fill="var(--plate-ink)" fontWeight="bold">Android SDK dependencies</text>
-      <text x="78" y="66" fontSize="16" fill="var(--plate-sub)">Device manufacturer review</text>
-      <text x="17" y="112" fontSize="13" fill="var(--plate-sub)" fontWeight="bold" letterSpacing="1.05">COMPLIANCE PACKAGE REVISIONS</text>
-      <g transform="translate(18 129)">
-        <path d="M0 0h21l10 10v32H0zM21 0v10h10" stroke="var(--plate-line)" strokeWidth="1.5" fill="none" strokeLinecap="round" strokeLinejoin="round"/>
-        <text x="15.5" y="31" fontSize="17" fill="var(--plate-ink)" fontWeight="bold" textAnchor="middle">1</text>
-      </g>
-      <g transform="translate(67 129)">
-        <path d="M0 0h21l10 10v32H0zM21 0v10h10" stroke="var(--plate-line)" strokeWidth="1.5" fill="none" strokeLinecap="round" strokeLinejoin="round"/>
-        <text x="15.5" y="31" fontSize="17" fill="var(--plate-ink)" fontWeight="bold" textAnchor="middle">2</text>
-      </g>
-      <g transform="translate(116 129)">
-        <path d="M0 0h21l10 10v32H0zM21 0v10h10" stroke="var(--plate-line)" strokeWidth="1.5" fill="none" strokeLinecap="round" strokeLinejoin="round"/>
-        <text x="15.5" y="31" fontSize="17" fill="var(--plate-ink)" fontWeight="bold" textAnchor="middle">3</text>
-      </g>
-      <g transform="translate(165 129)">
-        <path d="M0 0h21l10 10v32H0zM21 0v10h10" stroke="var(--plate-line)" strokeWidth="1.5" fill="none" strokeLinecap="round" strokeLinejoin="round"/>
-        <text x="15.5" y="31" fontSize="17" fill="var(--plate-ink)" fontWeight="bold" textAnchor="middle">4</text>
-      </g>
-      <g transform="translate(214 129)">
-        <path d="M0 0h21l10 10v32H0zM21 0v10h10" stroke="var(--plate-line)" strokeWidth="1.5" fill="none" strokeLinecap="round" strokeLinejoin="round"/>
-        <text x="15.5" y="31" fontSize="17" fill="var(--plate-ink)" fontWeight="bold" textAnchor="middle">5</text>
-      </g>
-      <g transform="translate(263 129)">
-        <path d="M0 0h21l10 10v32H0zM21 0v10h10" stroke="var(--plate-line)" strokeWidth="1.5" fill="none" strokeLinecap="round" strokeLinejoin="round"/>
-        <text x="15.5" y="31" fontSize="17" fill="var(--plate-ink)" fontWeight="bold" textAnchor="middle">6</text>
-      </g>
-      <g transform="translate(312 129)">
-        <path d="M0 0h21l10 10v32H0zM21 0v10h10" stroke="var(--plate-mint)" strokeWidth="1.5" fill="none" strokeLinecap="round" strokeLinejoin="round"/>
-        <text x="15.5" y="31" fontSize="17" fill="var(--plate-mint)" fontWeight="bold" textAnchor="middle">7</text>
-      </g>
-      <path d="M327 174v19m-5-6 5 5 5-6" stroke="var(--plate-mint)" strokeWidth="1.8" fill="none" strokeLinecap="round" strokeLinejoin="round"/>
-      <rect x="14" y="200" width="332" height="55" rx="9" fill="var(--plate-wash)" stroke="none" strokeWidth="1"/>
-      <circle cx="42" cy="228" r="12" fill="var(--plate-wash)" stroke="var(--plate-mint)" strokeWidth="1.7"/>
-      <g transform="translate(42 228)">
-        <path d="M-6 0l4 4 8-9" stroke="var(--plate-mint)" strokeWidth="2.1" fill="none" strokeLinecap="round" strokeLinejoin="round"/>
-      </g>
-      <text x="68" y="234" fontSize="19" fill="var(--plate-mint)" fontWeight="bold">Package accepted</text>
-    </svg>,
-  ],
+type Diagram = {
+  title: string;
+  caption: string | null;
+  description: string;
+  label: string;
+  labelWidth: number;
+  icon: ReactNode;
+  body: ReactNode;
+  resultIcon: ReactNode;
+  result: string;
+  note: string;
+};
+
+// Keep the frame and the result strip in one place for every project.
+const figures: Record<string, Diagram> = {
+  "agent-outcome-harness": {
+    title: "One Request, Two Shipments",
+    caption: "The carrier showed one shipment at first. In this simulation, my harness caught a second shipment just before the agent replied.",
+    description: "A simulated order for one replacement shows one shipment at the first check and two at the final check. The harness catches the duplicate before the reply.",
+    label: "Agent Outcome Harness",
+    labelWidth: 280,
+    icon: <g transform="translate(96 34) scale(1)"><path d="M0-10l10 5V5L0 10l-10-5V-5zM-10-5 0 0l10-5M0 0v10M-5-7.5 5-2.5V1" fill="none" stroke="#83f0e7" strokeWidth="1.6" strokeLinejoin="round" strokeLinecap="round"/></g>,
+    body: (
+      <>
+        <text x="210" y="83" fontSize="17" fill="var(--fig-ink, #f3f7ff)" fontWeight="bold" textAnchor="middle">One replacement requested</text>
+        <rect x="16" y="99" width="174" height="147" rx="9" fill="var(--fig-panel, #14243a)" stroke="var(--fig-edge, #38506b)" strokeWidth="1"/>
+        <rect x="230" y="99" width="174" height="147" rx="9" fill="var(--fig-panel, #14243a)" stroke="var(--fig-violet, #c0b0ff)" strokeWidth="1.6"/>
+        <text x="103" y="124" fontSize="16" fill="var(--fig-ink, #f3f7ff)" fontWeight="bold" textAnchor="middle">First check</text>
+        <text x="317" y="124" fontSize="16" fill="var(--fig-ink, #f3f7ff)" fontWeight="bold" textAnchor="middle">Final check</text>
+        <g transform="translate(103 161) scale(1)"><path d="M0-22 21-12V12L0 22-21 12V-12Z" fill="var(--fig-subtle, #203650)" stroke="var(--fig-muted, #b4c8de)" strokeWidth="1.8" strokeLinejoin="round" strokeLinecap="round"/><path d="M-21-12 0-2 21-12M0-2v24M-11-17 10-7v8M-16 2l7 3m-7 1 7 3" fill="none" stroke="var(--fig-muted, #b4c8de)" strokeWidth="1.65" strokeLinejoin="round" strokeLinecap="round"/></g>
+        <g transform="translate(292 161) scale(1)"><path d="M0-22 21-12V12L0 22-21 12V-12Z" fill="var(--fig-subtle, #203650)" stroke="var(--fig-muted, #b4c8de)" strokeWidth="1.8" strokeLinejoin="round" strokeLinecap="round"/><path d="M-21-12 0-2 21-12M0-2v24M-11-17 10-7v8M-16 2l7 3m-7 1 7 3" fill="none" stroke="var(--fig-muted, #b4c8de)" strokeWidth="1.65" strokeLinejoin="round" strokeLinecap="round"/></g>
+        <g transform="translate(342 161) scale(1)"><path d="M0-22 21-12V12L0 22-21 12V-12Z" fill="var(--fig-tint, #30274c)" stroke="var(--fig-aqua, #67e3da)" strokeWidth="1.8" strokeLinejoin="round" strokeLinecap="round"/><path d="M-21-12 0-2 21-12M0-2v24M-11-17 10-7v8M-16 2l7 3m-7 1 7 3" fill="none" stroke="var(--fig-aqua, #67e3da)" strokeWidth="1.65" strokeLinejoin="round" strokeLinecap="round"/></g>
+        <path d="M196 172h27m-5-5 5 5-5 5" fill="none" stroke="var(--fig-muted, #b4c8de)" strokeWidth="1.65" strokeLinejoin="round" strokeLinecap="round"/>
+        <path d="M30 198h146M244 198h146" fill="none" stroke="var(--fig-rule, #354863)" strokeWidth="1" strokeLinejoin="round" strokeLinecap="round"/>
+        <text x="103" y="227" fontSize="18" fill="var(--fig-ink, #f3f7ff)" fontWeight="bold" textAnchor="middle">1 shipment</text>
+        <text x="317" y="227" fontSize="18" fill="var(--fig-violet, #c0b0ff)" fontWeight="bold" textAnchor="middle">2 shipments</text>
+      </>
+    ),
+    resultIcon: <g transform="translate(46 309) scale(1.28)"><path d="M0-10l11 19h-22zM0-3v5M0 5v.4" fill="none" stroke="var(--fig-violet, #c0b0ff)" strokeWidth="1.4142135623730951" strokeLinejoin="round" strokeLinecap="round"/></g>,
+    result: "Duplicate detected",
+    note: "The count changed before the reply.",
+  },
+  "second-reader": {
+    title: "What the Script Measures",
+    caption: "My script reports usage and estimated cost for a Claude API call. I still need to test whether a checklist improves the review.",
+    description: "Second Reader reports token usage and estimated cost for a Claude API request. A planned test will compare missed defects and false alarms with and without a review checklist.",
+    label: "Second Reader",
+    labelWidth: 196,
+    icon: <g transform="translate(138 34) scale(1)"><path d="M-9-9H5V10H-9zM-5-4h6M-5 1l3 3 11-11" fill="none" stroke="#83f0e7" strokeWidth="1.6" strokeLinejoin="round" strokeLinecap="round"/></g>,
+    body: (
+      <>
+        <rect x="103" y="70" width="214" height="46" rx="9" fill="var(--fig-panel, #14243a)" stroke="var(--fig-edge, #38506b)" strokeWidth="1"/>
+        <g transform="translate(132 93) scale(1)"><path d="M-5-5l-5 5 5 5M5-5l5 5-5 5M2-9l-4 18" fill="none" stroke="var(--fig-aqua, #67e3da)" strokeWidth="1.6" strokeLinejoin="round" strokeLinecap="round"/></g>
+        <text x="154" y="99" fontSize="17" fill="var(--fig-ink, #f3f7ff)" fontWeight="bold">Claude API call</text>
+        <path d="M210 116v15H108v13m102-13h102v13M103 139l5 5 5-5M307 139l5 5 5-5" fill="none" stroke="var(--fig-muted, #b4c8de)" strokeWidth="1.6" strokeLinejoin="round" strokeLinecap="round"/>
+        <rect x="11" y="151" width="194" height="103" rx="9" fill="var(--fig-panel, #14243a)" stroke="var(--fig-edge, #38506b)" strokeWidth="1"/>
+        <rect x="215" y="151" width="194" height="103" rx="9" fill="var(--fig-panel, #14243a)" stroke="var(--fig-edge, #38506b)" strokeWidth="1"/>
+        <g transform="translate(108 183) scale(1)"><path d="M-18 7v-14h8V7zM-4 7v-23h8V7zM10 7V-3h8V7zM-20 12h40" fill="none" stroke="var(--fig-aqua, #67e3da)" strokeWidth="1.7" strokeLinejoin="round" strokeLinecap="round"/></g>
+        <g transform="translate(312 183) scale(1)"><circle cx="0" cy="0" r="16" fill="var(--fig-tint, #30274c)" stroke="var(--fig-aqua, #67e3da)" strokeWidth="1.6"/><path d="M5-6q-4-3-8-1c-5 2-4 6 2 7 9 1 9 8 1 8-3 0-5-1-6-2M0-11v22" fill="none" stroke="var(--fig-aqua, #67e3da)" strokeWidth="1.7" strokeLinejoin="round" strokeLinecap="round"/></g>
+        <text x="108" y="222" fontSize="17" fill="var(--fig-ink, #f3f7ff)" fontWeight="bold" textAnchor="middle">Token count</text>
+        <text x="312" y="222" fontSize="17" fill="var(--fig-ink, #f3f7ff)" fontWeight="bold" textAnchor="middle">Estimated cost</text>
+        <text x="108" y="242" fontSize="15" fill="var(--fig-muted, #b4c8de)" textAnchor="middle">API usage</text>
+        <text x="312" y="242" fontSize="15" fill="var(--fig-muted, #b4c8de)" textAnchor="middle">Per request</text>
+      </>
+    ),
+    resultIcon: <g transform="translate(46 309) scale(1.28)"><path d="M-10-5H9M4-10l5 5-5 5M10 5H-9M-4 10l-5-5 5-5" fill="none" stroke="var(--fig-violet, #c0b0ff)" strokeWidth="1.4142135623730951" strokeLinejoin="round" strokeLinecap="round"/></g>,
+    result: "Planned comparison",
+    note: "Does a checklist improve reviews?",
+  },
+  "predict-model-delivery": {
+    title: "Does Day 30 Count?",
+    caption: "In this example, adding an equals sign includes day 30. My test flags the difference so a customer engineer can check whether the change was intentional.",
+    description: "A YAML model specification feeds Python code that generates SQL. A golden-file test compares days greater than 30 with days greater than or equal to 30. Only the new rule includes day 30.",
+    label: "Predict Model Delivery",
+    labelWidth: 258,
+    icon: <g transform="translate(107 34) scale(1)"><path d="M-10 8h20M-9 3l6-6 5 3 7-9M4-9h5v5" fill="none" stroke="#83f0e7" strokeWidth="1.6" strokeLinejoin="round" strokeLinecap="round"/></g>,
+    body: (
+      <>
+        <rect x="16" y="71" width="110" height="67" rx="9" fill="var(--fig-panel, #14243a)" stroke="var(--fig-edge, #38506b)" strokeWidth="1"/>
+        <rect x="155" y="71" width="110" height="67" rx="9" fill="var(--fig-panel, #14243a)" stroke="var(--fig-edge, #38506b)" strokeWidth="1"/>
+        <rect x="294" y="71" width="110" height="67" rx="9" fill="var(--fig-panel, #14243a)" stroke="var(--fig-edge, #38506b)" strokeWidth="1"/>
+        <g transform="translate(71 93) scale(0.95)"><path d="M-8-10H2l6 6v14H-8zM2-10v6h6M-4 0h8M-4 5h6" fill="none" stroke="var(--fig-aqua, #67e3da)" strokeWidth="1.6415653633362468" strokeLinejoin="round" strokeLinecap="round"/></g>
+        <g transform="translate(210 93) scale(1)"><path d="M-5-5l-5 5 5 5M5-5l5 5-5 5M2-9l-4 18" fill="none" stroke="var(--fig-aqua, #67e3da)" strokeWidth="1.6" strokeLinejoin="round" strokeLinecap="round"/></g>
+        <g transform="translate(349 93) scale(1)"><path d="M-10-6c0-5 20-5 20 0s-20 5-20 0v12c0 5 20 5 20 0V-6M-10 0c0 5 20 5 20 0" fill="none" stroke="var(--fig-aqua, #67e3da)" strokeWidth="1.6" strokeLinejoin="round" strokeLinecap="round"/></g>
+        <text x="71" y="124" fontSize="16" fill="var(--fig-ink, #f3f7ff)" fontWeight="bold" textAnchor="middle">YAML spec</text>
+        <text x="210" y="124" fontSize="16" fill="var(--fig-ink, #f3f7ff)" fontWeight="bold" textAnchor="middle">Python</text>
+        <text x="349" y="124" fontSize="16" fill="var(--fig-ink, #f3f7ff)" fontWeight="bold" textAnchor="middle">SQL</text>
+        <path d="M131 105h18m-5-5 5 5-5 5" fill="none" stroke="var(--fig-muted, #b4c8de)" strokeWidth="1.65" strokeLinejoin="round" strokeLinecap="round"/>
+        <path d="M270 105h18m-5-5 5 5-5 5" fill="none" stroke="var(--fig-muted, #b4c8de)" strokeWidth="1.65" strokeLinejoin="round" strokeLinecap="round"/>
+        <rect x="16" y="151" width="388" height="104" rx="9" fill="var(--fig-panel, #14243a)" stroke="var(--fig-edge, #38506b)" strokeWidth="1"/>
+        <path d="M30 202H390" fill="none" stroke="var(--fig-rule, #354863)" strokeWidth="1" strokeLinejoin="round" strokeLinecap="round"/>
+        <text x="35" y="183" fontSize="17" fill="var(--fig-muted, #b4c8de)">Saved SQL</text>
+        <text x="35" y="234" fontSize="17" fill="var(--fig-ink, #f3f7ff)" fontWeight="bold">Generated SQL</text>
+        <text fontFamily="Courier New, monospace" x="251" y="184" fontSize="18" fill="var(--fig-muted, #b4c8de)" fontWeight="bold">days &gt; 30</text>
+        <rect x="239" y="211" width="148" height="34" rx="6" fill="var(--fig-tint, #30274c)" stroke="none" strokeWidth="1"/>
+        <text fontFamily="Courier New, monospace" x="251" y="234" fontSize="18" fill="var(--fig-violet, #c0b0ff)" fontWeight="bold">days &gt;= 30</text>
+        <path d="M210 255v15m-5-5 5 5 5-5" fill="none" stroke="var(--fig-muted, #b4c8de)" strokeWidth="1.6" strokeLinejoin="round" strokeLinecap="round"/>
+      </>
+    ),
+    resultIcon: <g transform="translate(46 309) scale(1.28)"><path d="M-5-5l-5 5 5 5M5-5l5 5-5 5M2-9l-4 18" fill="none" stroke="var(--fig-violet, #c0b0ff)" strokeWidth="1.4142135623730951" strokeLinejoin="round" strokeLinecap="round"/></g>,
+    result: "Golden-file test",
+    note: "The new rule includes day 30.",
+  },
+  "data-sync": {
+    title: "Who Loads the Data?",
+    caption: "A change to a tagging rule can change which past clicks count. With Amazon S3, the bank would need to reload the affected data. A direct warehouse connector handles those corrections automatically.",
+    description: "Two Data Sync paths lead to a customer warehouse. In cloud storage, Pendo delivers Avro files for the customer to load. A direct connector lets Pendo write the tables. The customer manages downstream modeling in either case.",
+    label: "Pendo Data Sync",
+    labelWidth: 208,
+    icon: <path d="M122 42V28h4v14zm8 0V24h4v18zm8 0V32h4v10z" fill="#83f0e7" stroke="none" strokeWidth="0" strokeLinejoin="round" strokeLinecap="round"/>,
+    body: (
+      <>
+        <path d="M210 53v14H108v13m102-13h102v13M103 75l5 5 5-5M307 75l5 5 5-5" fill="none" stroke="var(--fig-muted, #b4c8de)" strokeWidth="1.6" strokeLinejoin="round" strokeLinecap="round"/>
+        <rect x="11" y="86" width="194" height="151" rx="9" fill="var(--fig-panel, #14243a)" stroke="var(--fig-edge, #38506b)" strokeWidth="1"/>
+        <rect x="215" y="86" width="194" height="151" rx="9" fill="var(--fig-panel, #14243a)" stroke="var(--fig-violet, #c0b0ff)" strokeWidth="1.6"/>
+        <path d="M101 115h-3a6 6 0 0 1-1-12 10 10 0 0 1 19 0 6 6 0 0 1 1 12h-3M108 105v15m-5-5 5 5 5-5" fill="none" stroke="var(--fig-aqua, #67e3da)" strokeWidth="1.6" strokeLinejoin="round" strokeLinecap="round"/>
+        <path d="M300 98h24v20h-24zm0 6h24m-24 7h24m-16-7v14" fill="none" stroke="var(--fig-aqua, #67e3da)" strokeWidth="1.7" strokeLinejoin="round" strokeLinecap="round"/>
+        <text x="108" y="143" fontSize="17" fill="var(--fig-ink, #f3f7ff)" fontWeight="bold" textAnchor="middle">Cloud storage</text>
+        <text x="312" y="143" fontSize="17" fill="var(--fig-ink, #f3f7ff)" fontWeight="bold" textAnchor="middle">Direct connector</text>
+        <text x="108" y="165" fontSize="15" fill="var(--fig-muted, #b4c8de)" textAnchor="middle">e.g. Amazon S3</text>
+        <text x="312" y="165" fontSize="15" fill="var(--fig-muted, #b4c8de)" textAnchor="middle">e.g. Snowflake</text>
+        <path d="M25 178h166m38 0h166" fill="none" stroke="var(--fig-rule, #354863)" strokeWidth="1" strokeLinejoin="round" strokeLinecap="round"/>
+        <text x="108" y="200" fontSize="16" fill="var(--fig-ink, #f3f7ff)" fontWeight="bold" textAnchor="middle">Your team loads</text>
+        <text x="108" y="220" fontSize="16" fill="var(--fig-ink, #f3f7ff)" fontWeight="bold" textAnchor="middle">the Avro files.</text>
+        <text x="312" y="200" fontSize="16" fill="var(--fig-violet, #c0b0ff)" fontWeight="bold" textAnchor="middle">Pendo writes</text>
+        <text x="312" y="220" fontSize="16" fill="var(--fig-violet, #c0b0ff)" fontWeight="bold" textAnchor="middle">the tables.</text>
+        <path d="M108 237v18h204v-18m-102 18v15m-5-5 5 5 5-5" fill="none" stroke="var(--fig-muted, #b4c8de)" strokeWidth="1.6" strokeLinejoin="round" strokeLinecap="round"/>
+      </>
+    ),
+    resultIcon: <path d="M33 304l13-8 13 8v18H33zm6 18v-12h14v12m-14-6h14" fill="none" stroke="var(--fig-violet, #c0b0ff)" strokeWidth="1.8" strokeLinejoin="round" strokeLinecap="round"/>,
+    result: "Customer warehouse",
+    note: "Your team joins and models the data.",
+  },
+  "migration-tools": {
+    title: "Which Save Button Counts?",
+    caption: "In this example, the migration tool must point the tag at page 42 in the new subscription. Matching the word “Save” alone would count clicks on both pages.",
+    description: "A sample Billing page moves from ID 17 to ID 42. Two buttons say Save. The remapped tag counts the button on Billing and ignores the one in Account settings.",
+    label: "Customer Migration Tools",
+    labelWidth: 282,
+    icon: <g transform="translate(95 34) scale(1)"><path d="M-10-5H9M4-10l5 5-5 5M10 5H-9M-4 10l-5-5 5-5" fill="none" stroke="#83f0e7" strokeWidth="1.6" strokeLinejoin="round" strokeLinecap="round"/></g>,
+    body: (
+      <>
+        <text x="210" y="81" fontSize="17" fill="var(--fig-ink, #f3f7ff)" fontWeight="bold" textAnchor="middle">Billing page</text>
+        <rect x="16" y="94" width="166" height="44" rx="9" fill="var(--fig-panel, #14243a)" stroke="var(--fig-edge, #38506b)" strokeWidth="1"/>
+        <rect x="238" y="94" width="166" height="44" rx="9" fill="var(--fig-panel, #14243a)" stroke="var(--fig-violet, #c0b0ff)" strokeWidth="1.6"/>
+        <text x="99" y="122" fontSize="17" fill="var(--fig-ink, #f3f7ff)" fontWeight="bold" textAnchor="middle">Old ID 17</text>
+        <text x="321" y="122" fontSize="17" fill="var(--fig-violet, #c0b0ff)" fontWeight="bold" textAnchor="middle">New ID 42</text>
+        <path d="M192 116h36m-5-5 5 5-5 5" fill="none" stroke="var(--fig-muted, #b4c8de)" strokeWidth="1.65" strokeLinejoin="round" strokeLinecap="round"/>
+        <rect x="16" y="150" width="388" height="108" rx="9" fill="var(--fig-panel, #14243a)" stroke="var(--fig-edge, #38506b)" strokeWidth="1"/>
+        <path d="M31 204H389" fill="none" stroke="var(--fig-rule, #354863)" strokeWidth="1" strokeLinejoin="round" strokeLinecap="round"/>
+        <text x="31" y="183" fontSize="16" fill="var(--fig-ink, #f3f7ff)">Billing</text>
+        <rect x="174" y="162" width="74" height="30" rx="6" fill="#254d7e" stroke="none" strokeWidth="1"/>
+        <text x="211" y="183" fontSize="16" fill="#fafcff" fontWeight="bold" textAnchor="middle">Save</text>
+        <g transform="translate(276 177) scale(0.8)"><path d="M-10 0l7 7 13-14" fill="none" stroke="var(--fig-aqua, #67e3da)" strokeWidth="1.788854381999832" strokeLinejoin="round" strokeLinecap="round"/></g>
+        <text x="293" y="183" fontSize="16" fill="var(--fig-violet, #c0b0ff)" fontWeight="bold">Counted</text>
+        <text x="31" y="237" fontSize="16" fill="var(--fig-ink, #f3f7ff)">Account settings</text>
+        <rect x="174" y="216" width="74" height="30" rx="6" fill="#254d7e" stroke="none" strokeWidth="1"/>
+        <text x="211" y="237" fontSize="16" fill="#fafcff" fontWeight="bold" textAnchor="middle">Save</text>
+        <g transform="translate(276 231) scale(0.8)"><path d="M-7-7 7 7M7-7-7 7" fill="none" stroke="var(--fig-muted, #b4c8de)" strokeWidth="1.788854381999832" strokeLinejoin="round" strokeLinecap="round"/></g>
+        <text x="293" y="237" fontSize="16" fill="var(--fig-muted, #b4c8de)" fontWeight="bold">Excluded</text>
+      </>
+    ),
+    resultIcon: <g transform="translate(46 309) scale(1.28)"><path d="M-10-7H10V8H-10zM-6-2h4v4h-4zM-7 5h6M2-2h5M2 2h4" fill="none" stroke="var(--fig-violet, #c0b0ff)" strokeWidth="1.4142135623730951" strokeLinejoin="round" strokeLinecap="round"/></g>,
+    result: "Only Billing clicks count",
+    note: "The tag now points to page 42.",
+  },
+  "salesforce-knowledge": {
+    title: "Help on the Reports Page",
+    caption: "On this sample Reports page, the Resource Center suggests how to schedule a weekly report. Readers can follow article links and use the back arrow to retrace their steps.",
+    description: "Illustrative Reports page with the Knowledge Base open inside the Resource Center. A search field sits above three suggested articles about exporting, scheduling and filtering reports.",
+    label: "Salesforce Knowledge",
+    labelWidth: 256,
+    icon: <g transform="translate(108 34) scale(1)"><path d="M-10-8q6-2 10 1 4-3 10-1V7q-6-2-10 1-4-3-10-1zM0-7V8" fill="none" stroke="#83f0e7" strokeWidth="1.6" strokeLinejoin="round" strokeLinecap="round"/></g>,
+    body: (
+      <>
+        <rect x="16" y="66" width="388" height="198" rx="9" fill="var(--fig-panel, #14243a)" stroke="var(--fig-edge, #38506b)" strokeWidth="1"/>
+        <circle cx="32" cy="80" r="3.3" fill="#6049ab" stroke="none" strokeWidth="1"/>
+        <circle cx="44" cy="80" r="3.3" fill="#89b9ff" stroke="none" strokeWidth="1"/>
+        <circle cx="56" cy="80" r="3.3" fill="var(--fig-violet, #c0b0ff)" stroke="none" strokeWidth="1"/>
+        <rect x="79" y="71" width="281" height="18" rx="5" fill="var(--fig-inset, #0c1929)" stroke="none" strokeWidth="1"/>
+        <text x="134" y="85" fontSize="13" fill="var(--fig-muted, #b4c8de)">workspace.example/reports</text>
+        <path d="M16 95h388" fill="none" stroke="var(--fig-rule, #354863)" strokeWidth="1" strokeLinejoin="round" strokeLinecap="round"/>
+        <path d="M29 111h13M29 116h13M29 121h13" fill="none" stroke="var(--fig-muted, #b4c8de)" strokeWidth="1.6" strokeLinejoin="round" strokeLinecap="round"/>
+        <text x="49" y="122" fontSize="17" fill="var(--fig-ink, #f3f7ff)" fontWeight="bold">Reports</text>
+        <rect x="27" y="136" width="108" height="78" rx="6" fill="var(--fig-inset, #0c1929)" stroke="var(--fig-rule, #354863)" strokeWidth="1"/>
+        <text x="36" y="155" fontSize="14" fill="var(--fig-muted, #b4c8de)">Activity</text>
+        <text x="36" y="175" fontSize="17" fill="var(--fig-ink, #f3f7ff)" fontWeight="bold">1,284</text>
+        <path d="M36 201 51 190 67 196 85 180 98 189 121 177V205H36Z" fill="var(--fig-area, #14404c)" stroke="none" strokeWidth="0" strokeLinejoin="round" strokeLinecap="round"/>
+        <path d="M36 201 51 190 67 196 85 180 98 189 121 177" fill="none" stroke="var(--fig-aqua, #67e3da)" strokeWidth="1.7" strokeLinejoin="round" strokeLinecap="round"/>
+        <circle cx="85" cy="180" r="2.5" fill="var(--fig-aqua, #67e3da)" stroke="none" strokeWidth="1"/>
+        <circle cx="121" cy="177" r="2.5" fill="var(--fig-aqua, #67e3da)" stroke="none" strokeWidth="1"/>
+        <text x="29" y="242" fontSize="15" fill="var(--fig-muted, #b4c8de)">Exports</text>
+        <path d="M111 234l5 5 5-5" fill="none" stroke="var(--fig-muted, #b4c8de)" strokeWidth="1.5" strokeLinejoin="round" strokeLinecap="round"/>
+        <rect x="144" y="103" width="249" height="152" rx="7" fill="var(--fig-panel, #14243a)" stroke="var(--fig-violet, #c0b0ff)" strokeWidth="1.55"/>
+        <path d="M145 132h247" fill="none" stroke="var(--fig-rule, #354863)" strokeWidth="1" strokeLinejoin="round" strokeLinecap="round"/>
+        <path d="M370 113l10 10m0-10-10 10" fill="none" stroke="var(--fig-muted, #b4c8de)" strokeWidth="1.55" strokeLinejoin="round" strokeLinecap="round"/>
+        <path d="M165 112l-6 6 6 6m-6-6h13" fill="none" stroke="var(--fig-ink, #f3f7ff)" strokeWidth="1.6" strokeLinejoin="round" strokeLinecap="round"/>
+        <text x="268" y="124" fontSize="16" fill="var(--fig-ink, #f3f7ff)" fontWeight="bold" textAnchor="middle">Knowledge Base</text>
+        <rect x="155" y="139" width="227" height="27" rx="5" fill="var(--fig-inset, #0c1929)" stroke="var(--fig-edge, #38506b)" strokeWidth="1"/>
+        <g transform="translate(171 152) scale(0.65)"><path d="M-9-2a7 7 0 1 1 14 0 7 7 0 1 1-14 0M3 3l7 7" fill="none" stroke="var(--fig-muted, #b4c8de)" strokeWidth="1.9845557534273353" strokeLinejoin="round" strokeLinecap="round"/></g>
+        <text x="187" y="158" fontSize="15" fill="var(--fig-muted, #b4c8de)">How can we help?</text>
+        <text x="156" y="184" fontSize="14" fill="var(--fig-ink, #f3f7ff)" fontWeight="bold">Top suggestions</text>
+        <text x="156" y="204" fontSize="14" fill="var(--fig-muted, #b4c8de)">1.</text>
+        <text x="175" y="204" fontSize="15" fill="var(--fig-link, #95cbff)">Export a report as CSV</text>
+        <text x="156" y="224" fontSize="14" fill="var(--fig-muted, #b4c8de)">2.</text>
+        <text x="175" y="224" fontSize="15" fill="var(--fig-link, #95cbff)">Schedule a weekly report</text>
+        <text x="156" y="244" fontSize="14" fill="var(--fig-muted, #b4c8de)">3.</text>
+        <text x="175" y="244" fontSize="15" fill="var(--fig-link, #95cbff)">Change the date range</text>
+      </>
+    ),
+    resultIcon: <g transform="translate(46 309) scale(1.28)"><path d="M-9-2a7 7 0 1 1 14 0 7 7 0 1 1-14 0M3 3l7 7" fill="none" stroke="var(--fig-violet, #c0b0ff)" strokeWidth="1.4142135623730951" strokeLinejoin="round" strokeLinecap="round"/></g>,
+    result: "Articles match the page",
+    note: "The report stays open in the app.",
+  },
+  "salesforce-embedded-chat": {
+    title: "Chat After a Page Refresh",
+    caption: "In this example, the reader can still see the reply about Monday reports after a refresh. When CXone restored a conversation, I kept the new chat form from covering it.",
+    description: "An illustrative conversation about a weekly report has reopened after a refresh. The user sees the existing thread instead of a second chat form.",
+    label: "Support Chat Integrations",
+    labelWidth: 282,
+    icon: <g transform="translate(95 34) scale(1)"><path d="M-10-8H10V5H0l-6 5V5h-4zM-5-3H5M-5 1h6" fill="none" stroke="#83f0e7" strokeWidth="1.6" strokeLinejoin="round" strokeLinecap="round"/></g>,
+    body: (
+      <>
+        <rect x="16" y="66" width="388" height="198" rx="9" fill="var(--fig-panel, #14243a)" stroke="var(--fig-edge, #38506b)" strokeWidth="1"/>
+        <circle cx="32" cy="80" r="3.3" fill="#6049ab" stroke="none" strokeWidth="1"/>
+        <circle cx="44" cy="80" r="3.3" fill="#89b9ff" stroke="none" strokeWidth="1"/>
+        <circle cx="56" cy="80" r="3.3" fill="var(--fig-violet, #c0b0ff)" stroke="none" strokeWidth="1"/>
+        <rect x="79" y="71" width="281" height="18" rx="5" fill="var(--fig-inset, #0c1929)" stroke="none" strokeWidth="1"/>
+        <text x="134" y="85" fontSize="13" fill="var(--fig-muted, #b4c8de)">workspace.example/reports</text>
+        <path d="M16 95h388" fill="none" stroke="var(--fig-rule, #354863)" strokeWidth="1" strokeLinejoin="round" strokeLinecap="round"/>
+        <path d="M29 111h13M29 116h13M29 121h13" fill="none" stroke="var(--fig-muted, #b4c8de)" strokeWidth="1.6" strokeLinejoin="round" strokeLinecap="round"/>
+        <text x="49" y="122" fontSize="17" fill="var(--fig-ink, #f3f7ff)" fontWeight="bold">Reports</text>
+        <rect x="27" y="136" width="108" height="78" rx="6" fill="var(--fig-inset, #0c1929)" stroke="var(--fig-rule, #354863)" strokeWidth="1"/>
+        <text x="36" y="155" fontSize="14" fill="var(--fig-muted, #b4c8de)">Activity</text>
+        <text x="36" y="175" fontSize="17" fill="var(--fig-ink, #f3f7ff)" fontWeight="bold">1,284</text>
+        <path d="M36 201 51 190 67 196 85 180 98 189 121 177V205H36Z" fill="var(--fig-area, #14404c)" stroke="none" strokeWidth="0" strokeLinejoin="round" strokeLinecap="round"/>
+        <path d="M36 201 51 190 67 196 85 180 98 189 121 177" fill="none" stroke="var(--fig-aqua, #67e3da)" strokeWidth="1.7" strokeLinejoin="round" strokeLinecap="round"/>
+        <circle cx="85" cy="180" r="2.5" fill="var(--fig-aqua, #67e3da)" stroke="none" strokeWidth="1"/>
+        <circle cx="121" cy="177" r="2.5" fill="var(--fig-aqua, #67e3da)" stroke="none" strokeWidth="1"/>
+        <text x="29" y="242" fontSize="15" fill="var(--fig-muted, #b4c8de)">Exports</text>
+        <path d="M111 234l5 5 5-5" fill="none" stroke="var(--fig-muted, #b4c8de)" strokeWidth="1.5" strokeLinejoin="round" strokeLinecap="round"/>
+        <rect x="144" y="103" width="249" height="152" rx="7" fill="var(--fig-panel, #14243a)" stroke="var(--fig-violet, #c0b0ff)" strokeWidth="1.55"/>
+        <path d="M145 132h247" fill="none" stroke="var(--fig-rule, #354863)" strokeWidth="1" strokeLinejoin="round" strokeLinecap="round"/>
+        <path d="M370 113l10 10m0-10-10 10" fill="none" stroke="var(--fig-muted, #b4c8de)" strokeWidth="1.55" strokeLinejoin="round" strokeLinecap="round"/>
+        <circle cx="160" cy="118" r="5" fill="var(--fig-aqua, #67e3da)" stroke="none" strokeWidth="1"/>
+        <text x="174" y="124" fontSize="16" fill="var(--fig-ink, #f3f7ff)" fontWeight="bold">Support chat</text>
+        <path d="M345 122h11" fill="none" stroke="var(--fig-muted, #b4c8de)" strokeWidth="1.6" strokeLinejoin="round" strokeLinecap="round"/>
+        <rect x="176" y="138" width="207" height="36" rx="7" fill="#1b4d7d" stroke="none" strokeWidth="1"/>
+        <text x="186" y="153" fontSize="15" fill="#fafcff">Can I email a report</text>
+        <text x="186" y="169" fontSize="15" fill="#fafcff">every Monday?</text>
+        <rect x="154" y="179" width="210" height="36" rx="7" fill="var(--fig-subtle, #203650)" stroke="none" strokeWidth="1"/>
+        <text x="164" y="194" fontSize="15" fill="var(--fig-ink, #f3f7ff)">Yes. In Schedule, select</text>
+        <text x="164" y="210" fontSize="15" fill="var(--fig-ink, #f3f7ff)">Weekly, then Monday.</text>
+        <rect x="154" y="222" width="228" height="26" rx="5" fill="var(--fig-panel, #14243a)" stroke="var(--fig-edge, #38506b)" strokeWidth="1"/>
+        <text x="164" y="240" fontSize="14" fill="var(--fig-muted, #b4c8de)">Type a message</text>
+        <path d="M356 228l17 7-17 7 3-7zm3 7h11" fill="none" stroke="var(--fig-link, #95cbff)" strokeWidth="1.45" strokeLinejoin="round" strokeLinecap="round"/>
+      </>
+    ),
+    resultIcon: <g transform="translate(46 309) scale(1.28)"><path d="M-9-2a9 9 0 1 1 1 7M-9-8v6h6M0-5v6l4 2" fill="none" stroke="var(--fig-violet, #c0b0ff)" strokeWidth="1.4142135623730951" strokeLinejoin="round" strokeLinecap="round"/></g>,
+    result: "Conversation restored",
+    note: "The reply survives a page refresh.",
+  },
+  "visitor-id-remapping": {
+    title: "One Example of a Many-to-One Merge",
+    caption: null,
+    description: "Illustrative IDs 101, 102 and 103 map to one new visitor ID, 204. The university confirmed the migration, which included 44 many-to-one cases.",
+    label: "Visitor ID Remapping",
+    labelWidth: 244,
+    icon: <g transform="translate(114 34) scale(1)"><path d="M-10-7H10V8H-10zM-6-2h4v4h-4zM-7 5h6M2-2h5M2 2h4" fill="none" stroke="#83f0e7" strokeWidth="1.6" strokeLinejoin="round" strokeLinecap="round"/></g>,
+    body: (
+      <>
+        <text x="100" y="87" fontSize="17" fill="var(--fig-ink, #f3f7ff)" fontWeight="bold" textAnchor="middle">Old visitor IDs</text>
+        <text x="322" y="87" fontSize="17" fill="var(--fig-ink, #f3f7ff)" fontWeight="bold" textAnchor="middle">New visitor ID</text>
+        <rect x="22" y="98" width="154" height="42" rx="9" fill="var(--fig-panel, #14243a)" stroke="var(--fig-edge, #38506b)" strokeWidth="1"/>
+        <g transform="translate(48 119) scale(0.9)"><path d="M-4-5a4 4 0 1 1 8 0 4 4 0 1 1-8 0M-8 9V7a8 6 0 0 1 16 0v2z" fill="none" stroke="var(--fig-muted, #b4c8de)" strokeWidth="1.6865480854231358" strokeLinejoin="round" strokeLinecap="round"/></g>
+        <text x="79" y="125" fontSize="17" fill="var(--fig-ink, #f3f7ff)" fontWeight="bold">ID 101</text>
+        <rect x="22" y="154" width="154" height="42" rx="9" fill="var(--fig-panel, #14243a)" stroke="var(--fig-edge, #38506b)" strokeWidth="1"/>
+        <g transform="translate(48 175) scale(0.9)"><path d="M-4-5a4 4 0 1 1 8 0 4 4 0 1 1-8 0M-8 9V7a8 6 0 0 1 16 0v2z" fill="none" stroke="var(--fig-muted, #b4c8de)" strokeWidth="1.6865480854231358" strokeLinejoin="round" strokeLinecap="round"/></g>
+        <text x="79" y="181" fontSize="17" fill="var(--fig-ink, #f3f7ff)" fontWeight="bold">ID 102</text>
+        <rect x="22" y="210" width="154" height="42" rx="9" fill="var(--fig-panel, #14243a)" stroke="var(--fig-edge, #38506b)" strokeWidth="1"/>
+        <g transform="translate(48 231) scale(0.9)"><path d="M-4-5a4 4 0 1 1 8 0 4 4 0 1 1-8 0M-8 9V7a8 6 0 0 1 16 0v2z" fill="none" stroke="var(--fig-muted, #b4c8de)" strokeWidth="1.6865480854231358" strokeLinejoin="round" strokeLinecap="round"/></g>
+        <text x="79" y="237" fontSize="17" fill="var(--fig-ink, #f3f7ff)" fontWeight="bold">ID 103</text>
+        <path d="M176 119h19q12 0 12 12v88q0 12-12 12h-19M176 175h31" fill="none" stroke="var(--fig-muted, #b4c8de)" strokeWidth="1.65" strokeLinejoin="round" strokeLinecap="round"/>
+        <path d="M207 175h31m-5-5 5 5-5 5" fill="none" stroke="var(--fig-muted, #b4c8de)" strokeWidth="1.65" strokeLinejoin="round" strokeLinecap="round"/>
+        <circle cx="207" cy="175" r="4" fill="#6049ab" stroke="none" strokeWidth="1"/>
+        <rect x="244" y="99" width="154" height="152" rx="9" fill="var(--fig-panel, #14243a)" stroke="var(--fig-violet, #c0b0ff)" strokeWidth="1.6"/>
+        <circle cx="321" cy="144" r="26" fill="var(--fig-tint, #30274c)" stroke="none" strokeWidth="1"/>
+        <g transform="translate(321 144) scale(1.5)"><path d="M-4-5a4 4 0 1 1 8 0 4 4 0 1 1-8 0M-8 9V7a8 6 0 0 1 16 0v2z" fill="none" stroke="var(--fig-aqua, #67e3da)" strokeWidth="1.3063945294843617" strokeLinejoin="round" strokeLinecap="round"/></g>
+        <text x="321" y="198" fontSize="19" fill="var(--fig-ink, #f3f7ff)" fontWeight="bold" textAnchor="middle">ID 204</text>
+        <text x="321" y="226" fontSize="16" fill="var(--fig-violet, #c0b0ff)" fontWeight="bold" textAnchor="middle">One visitor</text>
+      </>
+    ),
+    resultIcon: <g transform="translate(46 309) scale(1.28)"><path d="M-10-7h4q4 0 4 4v6q0 4-4 4h-4M-10 0H10M5-5l5 5-5 5" fill="none" stroke="var(--fig-violet, #c0b0ff)" strokeWidth="1.4142135623730951" strokeLinejoin="round" strokeLinecap="round"/></g>,
+    result: "44 many-to-one cases",
+    note: "The university confirmed the results.",
+  },
+  "android-compliance": {
+    title: "Seven Revisions to Acceptance",
+    caption: null,
+    description: "The device manufacturer reviewed the Android SDK dependencies. The compliance package went through seven revisions before acceptance.",
+    label: "Android SDK Review",
+    labelWidth: 238,
+    icon: <g transform="translate(117 34) scale(1)"><path d="M-10 0a10 10 0 1 0 20 0 10 10 0 1 0-20 0M-5 0l3 3 7-7" fill="none" stroke="#83f0e7" strokeWidth="1.6" strokeLinejoin="round" strokeLinecap="round"/></g>,
+    body: (
+      <>
+        <rect x="16" y="69" width="172" height="93" rx="9" fill="var(--fig-panel, #14243a)" stroke="var(--fig-edge, #38506b)" strokeWidth="1"/>
+        <rect x="232" y="69" width="172" height="93" rx="9" fill="var(--fig-panel, #14243a)" stroke="var(--fig-edge, #38506b)" strokeWidth="1"/>
+        <path d="M195 116h29m-5-5 5 5-5 5" fill="none" stroke="var(--fig-muted, #b4c8de)" strokeWidth="1.65" strokeLinejoin="round" strokeLinecap="round"/>
+        <g transform="translate(102 100) scale(1.36)"><path d="M0-10l10 5V5L0 10l-10-5V-5zM-10-5 0 0l10-5M0 0v10M-5-7.5 5-2.5V1" fill="none" stroke="var(--fig-aqua, #67e3da)" strokeWidth="1.3719886811400706" strokeLinejoin="round" strokeLinecap="round"/></g>
+        <text x="102" y="143" fontSize="17" fill="var(--fig-ink, #f3f7ff)" fontWeight="bold" textAnchor="middle">Dependencies</text>
+        <g transform="translate(318 100) scale(1.35)"><path d="M-8-10H2l6 6v14H-8zM2-10v6h6M-4 0h8M-4 5h6" fill="none" stroke="var(--fig-aqua, #67e3da)" strokeWidth="1.3770607453181927" strokeLinejoin="round" strokeLinecap="round"/></g>
+        <text x="318" y="143" fontSize="17" fill="var(--fig-ink, #f3f7ff)" fontWeight="bold" textAnchor="middle">Review package</text>
+        <text x="24" y="193" fontSize="17" fill="var(--fig-ink, #f3f7ff)" fontWeight="bold">Package revisions</text>
+        <path d="M46 230h328" fill="none" stroke="var(--fig-muted, #b4c8de)" strokeWidth="1.55" strokeLinejoin="round" strokeLinecap="round"/>
+        <circle cx="45" cy="230" r="18" fill="var(--fig-panel, #14243a)" stroke="var(--fig-edge, #38506b)" strokeWidth="1.6"/>
+        <text x="45" y="236" fontSize="17" fill="var(--fig-ink, #f3f7ff)" fontWeight="bold" textAnchor="middle">1</text>
+        <circle cx="100" cy="230" r="18" fill="var(--fig-panel, #14243a)" stroke="var(--fig-edge, #38506b)" strokeWidth="1.6"/>
+        <text x="100" y="236" fontSize="17" fill="var(--fig-ink, #f3f7ff)" fontWeight="bold" textAnchor="middle">2</text>
+        <circle cx="155" cy="230" r="18" fill="var(--fig-panel, #14243a)" stroke="var(--fig-edge, #38506b)" strokeWidth="1.6"/>
+        <text x="155" y="236" fontSize="17" fill="var(--fig-ink, #f3f7ff)" fontWeight="bold" textAnchor="middle">3</text>
+        <circle cx="210" cy="230" r="18" fill="var(--fig-panel, #14243a)" stroke="var(--fig-edge, #38506b)" strokeWidth="1.6"/>
+        <text x="210" y="236" fontSize="17" fill="var(--fig-ink, #f3f7ff)" fontWeight="bold" textAnchor="middle">4</text>
+        <circle cx="265" cy="230" r="18" fill="var(--fig-panel, #14243a)" stroke="var(--fig-edge, #38506b)" strokeWidth="1.6"/>
+        <text x="265" y="236" fontSize="17" fill="var(--fig-ink, #f3f7ff)" fontWeight="bold" textAnchor="middle">5</text>
+        <circle cx="320" cy="230" r="18" fill="var(--fig-panel, #14243a)" stroke="var(--fig-edge, #38506b)" strokeWidth="1.6"/>
+        <text x="320" y="236" fontSize="17" fill="var(--fig-ink, #f3f7ff)" fontWeight="bold" textAnchor="middle">6</text>
+        <circle cx="375" cy="230" r="18" fill="#6049ab" stroke="#6049ab" strokeWidth="1.6"/>
+        <text x="375" y="236" fontSize="17" fill="#fafcff" fontWeight="bold" textAnchor="middle">7</text>
+      </>
+    ),
+    resultIcon: <g transform="translate(46 309) scale(1.28)"><path d="M-10 0a10 10 0 1 0 20 0 10 10 0 1 0-20 0M-5 0l3 3 7-7" fill="none" stroke="var(--fig-violet, #c0b0ff)" strokeWidth="1.4142135623730951" strokeLinejoin="round" strokeLinecap="round"/></g>,
+    result: "Package accepted",
+    note: "The manufacturer approved revision 7.",
+  },
 };
 
 export function ProjectFigure({ slug, detail }: { slug: string; detail?: string }) {
   const figure = figures[slug];
   if (!figure) return null;
-  const [title, caption, drawing] = figure;
+  const labelX = (420 - figure.labelWidth) / 2;
+  const ribbonId = slug + "-ribbon";
+  const titleId = slug + "-title";
+  const descId = slug + "-desc";
+
   return (
-    <figure className={slug === "visitor-id-remapping" ? "flow-plate merge" : "flow-plate"}>
-      {drawing}
-      <figcaption><strong>{title}</strong>{caption ?? detail}</figcaption>
+    <figure className="flow-plate">
+      <svg
+        xmlns="http://www.w3.org/2000/svg"
+        viewBox="0 0 420 356"
+        width="840"
+        height="712"
+        role="img"
+        aria-labelledby={titleId}
+        aria-describedby={descId}
+        fontFamily="Arial, sans-serif"
+      >
+        <title id={titleId}>{figure.title}</title>
+        <desc id={descId}>{figure.description}</desc>
+        <defs>
+          <linearGradient id={ribbonId} x1="0%" y1="0%" x2="100%" y2="0%">
+            <stop offset="0" stopColor="#085564"/>
+            <stop offset=".48" stopColor="#183660"/>
+            <stop offset=".83" stopColor="#352051"/>
+            <stop offset="1" stopColor="#252447"/>
+          </linearGradient>
+        </defs>
+        <rect x="1" y="1" width="418" height="354" rx="13" fill="var(--fig-canvas, #0d1829)" stroke="var(--fig-edge, #38506b)" strokeWidth="1"/>
+        <rect x={labelX} y="16" width={figure.labelWidth} height="37" rx="8" fill={"url(#" + ribbonId + ")"} stroke="none" strokeWidth="1"/>
+        {figure.icon}
+        <text x={labelX + 46} y="40" fontSize="18" fill="#ffffff" fontWeight="bold">{figure.label}</text>
+        {figure.body}
+        <rect x="16" y="276" width="388" height="65" rx="8" fill="var(--fig-result, #211f3c)" stroke="none" strokeWidth="1"/>
+        {figure.resultIcon}
+        <text x="74" y="302" fontSize="18" fill="var(--fig-ink, #f3f7ff)" fontWeight="bold">{figure.result}</text>
+        <text x="74" y="324" fontSize="16" fill="var(--fig-ink, #f3f7ff)">{figure.note}</text>
+      </svg>
+      <figcaption><strong>{figure.title}</strong>{figure.caption ?? detail}</figcaption>
     </figure>
   );
 }

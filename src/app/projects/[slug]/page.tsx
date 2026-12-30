@@ -1,5 +1,4 @@
 import { ProjectFigure } from "@/components/project-figure";
-import { ProjectArt } from "@/components/project-art";
 import { formatProductText, formatTechnicalText, PendoName } from "@/components/technical-text";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -32,7 +31,7 @@ export default async function ProjectPage(props: Props) {
       <Link href="/projects" className="inline-block text-base">All Projects</Link>
       <h1>{formatTechnicalText(project.title)}</h1>
       <div className="note">{project.team} at <PendoName /></div>
-      <p className="case-intro"><ProjectArt slug={project.slug} />{formatProductText(project.description)}</p>
+      <p>{formatProductText(project.description)}</p>
       <ProjectFigure slug={project.slug} detail={captionIsDetail ? project.detail : undefined} />
       {discussion && (
         <section className="project-section space-y-5" aria-labelledby="discussion-title">
