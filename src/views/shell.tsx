@@ -1,5 +1,5 @@
 import { SectionNav } from "@/components/section-nav";
-import { type PageProps, localeOf, language, localPath, detectLanguage } from "@/i18n/locale";
+import { type PageProps, localeOf, languageTag, localPath, detectLanguage } from "@/i18n/locale";
 import { translator } from "@/i18n/translate";
 import { Geist, Geist_Mono } from "next/font/google";
 import { ThemeProvider } from "@/app/providers";
@@ -20,7 +20,7 @@ export default async function RootLayout({ children, params }: PageProps & { chi
   const locale = localeOf(await params);
   const t = translator(locale);
   return (
-    <html lang={language(locale)} className="kb-opal" suppressHydrationWarning>
+    <html lang={languageTag(locale)} className="kb-opal" suppressHydrationWarning>
       <head>
         {locale === "default" && <script dangerouslySetInnerHTML={{ __html: detectLanguage }} />}
         {/* Reserve space for the saved rail before the first paint. */}

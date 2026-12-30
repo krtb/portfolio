@@ -28,7 +28,7 @@ const topics: Record<string, string> = {
 const entries: Entry[] = [
   {
     title: "Calling Card", kind: "Contact", href: "/card",
-    terms: "multipass multi pass offline vcard vcf QR code scan business card save contact networking events share email contacto tarjeta de visita visitenkarte kontakt",
+    terms: "multipass multi pass offline vcard vcf QR code scan business card save contact networking events share email contacto tarjeta de visita tarjeta de presentación visitenkarte kontakt",
     lines: ["Open MULTIPASS to save Kurt Bauer’s contact details or share his QR code."],
   },
   {
@@ -53,7 +53,7 @@ const entries: Entry[] = [
   })),
   {
     title: "Resume", kind: "Profile", href: "/resume",
-    terms: "contact CV PDF download hiring recruiter email LinkedIn GitHub New York NYC enterprise",
+    terms: "contact CV currículum curriculum vitae hoja de vida PDF download hiring recruiter email LinkedIn GitHub New York NYC enterprise",
     lines: [resume.headline + " · " + resume.location, resume.summary, resume.name + " · " + resume.email],
   },
   {

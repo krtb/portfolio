@@ -1,3 +1,4 @@
+import { DemoLink } from "@/components/demo-link";
 import { type Locale, localPath } from "@/i18n/locale";
 import { translator } from "@/i18n/translate";
 import { narrative } from "@/i18n/narrative";
@@ -50,6 +51,7 @@ export function ProjectList({ compact = false, locale }: { compact?: boolean; lo
                   </Link>
                 </h3>
                 <p>{formatProductText(t(description))}</p>
+                <DemoLink slug={slug} title={t(title)} locale={locale} />
               </div>
               <ProjectFigure locale={locale} slug={slug} detail={useDetailAsCaption ? detail : undefined} />
             </article>
