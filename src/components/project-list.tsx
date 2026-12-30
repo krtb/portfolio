@@ -39,7 +39,7 @@ export function ProjectList({ compact = false, locale }: { compact?: boolean; lo
               <p>{say("Why would a {0} disappear on refresh? I found that CXone had restored the conversation, but the help panel had opened a blank chat form over it. I added a check for an active session so the conversation stayed in view.", <Link href={localPath(locale, "/projects/salesforce-embedded-chat")}>{t("support chat")}</Link>)}</p>
               <p>{say("As a Senior Professional Services Engineer, I led a migration for a financial services firm. I reverse-engineered an undocumented workflow and cut it from {0}.", <strong>{t("more than 140 steps to 14")}</strong>)}</p>
               <p>{say("I led {0} engagements and wrote a handoff guide for the next consultant. One customer’s data engineer wanted to load only new clicks. But a click from Tuesday can arrive on Thursday, still stamped Tuesday. I recommended replacing Tuesday’s batch with the corrected export so the warehouse would count each click once.", <Link href={localPath(locale, "/projects/data-sync")}>Data Sync</Link>)}</p>
-              <p>{say("Today I build tools for the Predict team. When a change to the SQL takes a churn model from “before day 30” to “through day 30,” my tests flag the difference.")}</p>
+              <p>{say("Today I build tools for the Predict team. My tests flag when a SQL change shifts a churn model’s cutoff from “after day 30” to “on or after day 30.”")}</p>
             </div>
           )}
           {projects.map(({ slug, title, description, useDetailAsCaption, detail }) => (
