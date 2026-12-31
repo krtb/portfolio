@@ -308,13 +308,13 @@
       savedThread = false;
     }
     function write() {
-      if (!persist) return;
+      if (!storage) return;
       try {
         storage.setItem(key,JSON.stringify(current));
         savedThread = true;
+        persist = true;
       } catch (_) {
         persist = false;
-        try { clearSaved(); } catch (_) {}
       }
     }
     function read() {
@@ -328,7 +328,10 @@
           current = data;
           savedThread = true;
         }
-      } catch (_) { persist = false; }
+      } catch (_) {
+        storage = null;
+        persist = false;
+      }
     }
     const ready = readyOnce(async ()=>{
       if (failFirst) { failFirst=false; throw Error('Provider unavailable'); }
@@ -398,6 +401,7 @@
     const initial=()=>({view:'home',q:'',stack:[],scroll:0});
     let state=initial(), context={path:'/',page:'Home',...options.context};
     let open=!!options.open, ticket=0, stopped=false, thread=null, article=null, zoom=false;
+    let chatRequested=false;
     let timer, unwatch=()=>{}, draft='', question=options.exampleQuestion||'', chatName=visitor.name||'';
     const find=selector=>root.querySelector(selector);
     root.classList.add('rc-kit');
@@ -426,7 +430,8 @@
     const articleButtons=items=>items.map(a=>
       `<button class="rc-item" type="button" data-rc="article" data-id="${esc(a.id)}">
         ${icon('page')}<span>${esc(a.title)}</span>${icon('next')}</button>`).join('');
-    const chatEntry=()=>chat?action('chat',icon('chat')+`<span>${thread?'Resume chat':'Chat with support'}<small>${thread?'Conversation in progress':'Share the page you’re on'}</small></span>`+icon('next'),'rc-entry'):'';
+    const chatLabel=()=>thread?'Resume chat<small>Conversation in progress</small>':'Chat with support<small>Share the page you’re on</small>';
+    const chatEntry=()=>chat?action('chat',icon('chat')+'<span>'+chatLabel()+'</span>'+icon('next'),'rc-entry'):'';
     function loadList(delay=0) {
       const version=stopView();
       const node=find('.rc-results');
@@ -497,6 +502,7 @@
     }
     const connect=async (start=false)=>{
       if(stopped || !chat) return;
+      chatRequested=true;
       const version=stopView();
       open=true;
       frame(top('Support')+'<div class="rc-body" role="status">Connecting…</div>',true);
@@ -540,6 +546,8 @@
     }
     function paintMessages(){
       const feed=find('.rc-feed');
+      find('.rc-status').textContent=chat.persistent===false
+        ?'Recent messages are unsaved. Refreshing may lose them.':'';
       for(const msg of thread.messages.slice(feed.childElementCount)){
         const p=document.createElement('p');
         if (msg.mine) p.className='rc-own';
@@ -619,7 +627,7 @@
       try{
         const updated=await chat.send(thread.id,field.value);
         if(version!==ticket) return;
-        thread=updated;draft='';field.value='';error.textContent='';paintMessages();
+        thread=updated;draft='';field.value='';paintMessages();
       }catch(_){ if(version===ticket) error.textContent='Message unsent. Please retry.'; }
       finally{ field.disabled=false;if(version===ticket) field.focus(); }
     }
@@ -628,12 +636,17 @@
     for(const [key,fn] of Object.entries(handlers)) root.addEventListener(key,fn);
     if(open) view(false);else root.hidden=true;
     const initialTicket=ticket;
-    if(chat) Promise.resolve().then(()=>chat.ready()).then(()=>chat.restore()).then(session=>{
-      if(session && !stopped && initialTicket===ticket && state.view==='home') {
-        thread=session;
-        if(open) {state.view='chat';view(false);}
-        else onChange({open,view:'home',active:true});
+    if(chat) Promise.resolve().then(()=>chat.ready()).then(async()=>{
+      if(stopped || chatRequested) return;
+      const session=await chat.restore();
+      if(!session || stopped || chatRequested) return;
+      thread=session;
+      if(open && initialTicket===ticket && state.view==='home') {
+        state.view='chat';view(false);return;
       }
+      const label=find('.rc-entry[data-rc="chat"] > span');
+      if(label) label.innerHTML=chatLabel();
+      onChange({open,view:state.view,active:true});
     }).catch(()=>{}); // A transient failure shouldn't block access to articles.
     return {
       open(){if(!stopped)view();},
