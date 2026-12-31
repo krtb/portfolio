@@ -1,5 +1,5 @@
 // Unprefixed English URLs keep existing bookmarks. A prefixed URL always wins.
-export const languages = { en: "English", es: "Español (Perú)", de: "Deutsch" } as const;
+export const languages = { en: "English", es: "Español", de: "Deutsch" } as const;
 export type Language = keyof typeof languages;
 export type Locale = Language | "default";
 export type PageProps = { params: Promise<{ lang?: string }> };
