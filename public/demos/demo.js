@@ -43,9 +43,14 @@
     matches:['id','date','featureId','eventId'],
     responses:['id','date','guideId','visitorId','score']
   };
-  const empty = () => ({
-    checkpoint:0, history:[], tables:Object.fromEntries(Object.keys(columns).map(k=>[k,[]]))
-  });
+  function empty(app) {
+    const state = {checkpoint:0, history:[], tables:Object.fromEntries(Object.keys(columns).map(k=>[k,[]]))};
+    if (app!==undefined) {
+      requireThat(typeof app==='string' && app.trim(),'Invalid application');
+      state.app=app;
+    }
+    return state;
+  }
   function requireThat(condition,message) { if (!condition) throw new Error(message); }
   const name = part => [part.table,part.date,part.featureId].filter(Boolean).join(' / ');
   function checkPart(p) {
@@ -107,7 +112,7 @@
     return indexes;
   }
   async function stage(previous, manifest, readFile, progress = () => {}) {
-    requireThat(!previous.app || previous.app===manifest.app,'Wrong application');
+    requireThat(!previous.app || previous.app===manifest?.app,'Wrong application');
     const parts = plan(manifest,previous.checkpoint);
     if (!parts.length) return previous;
     const tables = {...previous.tables};
@@ -296,13 +301,21 @@
   }
   function localChat({storage, key='service-kit-chat', failFirst=false, reply}={}) {
     let current = null;
-    let persist = !!storage;
+    let persist = !!storage, savedThread = false;
+    function clearSaved() {
+      if (!savedThread) return;
+      storage.removeItem(key);
+      savedThread = false;
+    }
     function write() {
-      if (!persist) return;
+      if (!storage) return;
       try {
-        if (current) storage.setItem(key,JSON.stringify(current));
-        else storage.removeItem(key);
-      } catch (_) { persist = false; }
+        storage.setItem(key,JSON.stringify(current));
+        savedThread = true;
+        persist = true;
+      } catch (_) {
+        persist = false;
+      }
     }
     function read() {
       if (!persist) return;
@@ -311,8 +324,14 @@
         if (saved == null) return;
         const data = JSON.parse(saved);
         if (data && typeof data.id==='string' && Array.isArray(data.messages) &&
-          data.context && typeof data.context.page==='string' && data.messages.every(m=>m && typeof m.text==='string') && typeof data.name==='string') current = data;
-      } catch (_) { persist = false; }
+          data.context && typeof data.context.page==='string' && data.messages.every(m=>m && typeof m.text==='string') && typeof data.name==='string') {
+          current = data;
+          savedThread = true;
+        }
+      } catch (_) {
+        storage = null;
+        persist = false;
+      }
     }
     const ready = readyOnce(async ()=>{
       if (failFirst) { failFirst=false; throw Error('Provider unavailable'); }
@@ -339,7 +358,11 @@
         if (!current || current.id!==id || !text.trim()) throw Error('Inactive chat or blank message');
         return append(text.trim());
       },
-      async end(id) { if (current && id===current.id) {current=null;write();} },
+      async end(id) {
+        if (!current || current.id!==id) return;
+        clearSaved();
+        current=null;
+      },
       get persistent() { return persist; }
     };
   }
@@ -378,6 +401,7 @@
     const initial=()=>({view:'home',q:'',stack:[],scroll:0});
     let state=initial(), context={path:'/',page:'Home',...options.context};
     let open=!!options.open, ticket=0, stopped=false, thread=null, article=null, zoom=false;
+    let chatRequested=false;
     let timer, unwatch=()=>{}, draft='', question=options.exampleQuestion||'', chatName=visitor.name||'';
     const find=selector=>root.querySelector(selector);
     root.classList.add('rc-kit');
@@ -406,7 +430,8 @@
     const articleButtons=items=>items.map(a=>
       `<button class="rc-item" type="button" data-rc="article" data-id="${esc(a.id)}">
         ${icon('page')}<span>${esc(a.title)}</span>${icon('next')}</button>`).join('');
-    const chatEntry=()=>chat?action('chat',icon('chat')+`<span>${thread?'Resume chat':'Chat with support'}<small>${thread?'Conversation in progress':'Share the page you’re on'}</small></span>`+icon('next'),'rc-entry'):'';
+    const chatLabel=()=>thread?'Resume chat<small>Conversation in progress</small>':'Chat with support<small>Share the page you’re on</small>';
+    const chatEntry=()=>chat?action('chat',icon('chat')+'<span>'+chatLabel()+'</span>'+icon('next'),'rc-entry'):'';
     function loadList(delay=0) {
       const version=stopView();
       const node=find('.rc-results');
@@ -477,6 +502,7 @@
     }
     const connect=async (start=false)=>{
       if(stopped || !chat) return;
+      chatRequested=true;
       const version=stopView();
       open=true;
       frame(top('Support')+'<div class="rc-body" role="status">Connecting…</div>',true);
@@ -520,6 +546,8 @@
     }
     function paintMessages(){
       const feed=find('.rc-feed');
+      find('.rc-status').textContent=chat.persistent===false
+        ?'Recent messages are unsaved. Refreshing may lose them.':'';
       for(const msg of thread.messages.slice(feed.childElementCount)){
         const p=document.createElement('p');
         if (msg.mine) p.className='rc-own';
@@ -599,7 +627,7 @@
       try{
         const updated=await chat.send(thread.id,field.value);
         if(version!==ticket) return;
-        thread=updated;draft='';field.value='';error.textContent='';paintMessages();
+        thread=updated;draft='';field.value='';paintMessages();
       }catch(_){ if(version===ticket) error.textContent='Message unsent. Please retry.'; }
       finally{ field.disabled=false;if(version===ticket) field.focus(); }
     }
@@ -608,12 +636,17 @@
     for(const [key,fn] of Object.entries(handlers)) root.addEventListener(key,fn);
     if(open) view(false);else root.hidden=true;
     const initialTicket=ticket;
-    if(chat) Promise.resolve().then(()=>chat.ready()).then(()=>chat.restore()).then(session=>{
-      if(session && !stopped && initialTicket===ticket && state.view==='home') {
-        thread=session;
-        if(open) {state.view='chat';view(false);}
-        else onChange({open,view:'home',active:true});
+    if(chat) Promise.resolve().then(()=>chat.ready()).then(async()=>{
+      if(stopped || chatRequested) return;
+      const session=await chat.restore();
+      if(!session || stopped || chatRequested) return;
+      thread=session;
+      if(open && initialTicket===ticket && state.view==='home') {
+        state.view='chat';view(false);return;
       }
+      const label=find('.rc-entry[data-rc="chat"] > span');
+      if(label) label.innerHTML=chatLabel();
+      onChange({open,view:state.view,active:true});
     }).catch(()=>{}); // A transient failure shouldn't block access to articles.
     return {
       open(){if(!stopped)view();},
@@ -724,7 +757,7 @@ window.helpContent = {
   const main = $('main');
   const catalog = source.catalog;
   const small = matchMedia('(max-width: 840px)');
-  let data=engine.empty(), pinned=0, table='events', offset=0, account='', day='', busy=false;
+  let data=engine.empty(source.app), pinned=0, table='events', offset=0, account='', day='', busy=false;
   let message='', runs=[];
   const size=7;
   const contextFor = n => [
@@ -867,17 +900,18 @@ window.helpContent = {
   };
   function resetData(){
     if(busy)return;
-    data=engine.empty();pinned=offset=0;account=day=message='';runs=[];draw();
+    data=engine.empty(source.app);pinned=offset=0;account=day=message='';runs=[];draw();
   }
   $('reset').onclick=resetData;
   await load(); pinned=1;message='';draw();
   const {articles,routes,visitor,reply}=helpContent;
-  let session;
+  let session, activeChat=false;
   try { session=window.sessionStorage; } catch (_) {}
   function visibility({open,active}){
+    activeChat=active;
     $('workspace').classList.toggle('with-help',open);
     $('help').setAttribute('aria-expanded',String(open));
-    $('help').querySelector('span').textContent=demo && open?'Close':active?'Chat':'Help';
+    $('help').querySelector('span').textContent=open?'Close':activeChat?'Chat':'Help';
     if(!open) $('help').focus({preventScroll:true});
   }
   const center=mountCenter($('center'),{
@@ -895,7 +929,7 @@ window.helpContent = {
   if(demo==='chat') await center.openChat();
   $('help').onclick=()=>{
     if(!$('center').hidden)return center.close();
-    if(demo==='chat')return center.openChat();
+    if(activeChat || demo==='chat')return center.openChat();
     if(demo==='knowledge')return center.openKnowledge();
     center.open();
   };
