@@ -55,7 +55,7 @@ export default async function About({ params }: PageProps) {
           <p>{say("A Firefox theme by {0} gave me the starting colors for Opal, the theme that greets you on your first visit. I softened the page to blue-gray and let the light in the navigation bar warm from blue to plum.", <a href="https://addons.mozilla.org/en-US/firefox/user/14645366/">tobythetober</a>)}</p>
           <p>{say("I’ve relied on {0} as an open-source guide to web development throughout my career. I borrowed the rounded corners of its news cards and drew a thin mint line around each project to keep the story and diagram together on a phone.", <a href="https://developer.mozilla.org/en-US/">MDN Web Docs</a>)}</p>
           <p>{say("In {0}, you can take the shadows off a diagram one layer at a time and see how I made the light appear to bend.", <Link href={localPath(locale, "/blog/four-pixels-of-depth")}>{t("Four Pixels of Depth")}</Link>)}</p>
-          <p>{say("I built this site with React, Next.js and TypeScript. Keyboard users can see which project link has focus. On a phone, the résumé shows short contact labels. On paper, it prints the full URLs so readers can still find me.")}</p>
+          <p>{say("I built this site with React, Next.js and TypeScript. Keyboard users can see which project link has focus. On a phone, the resume shows short contact labels. On paper, it prints the full URLs so readers can still find me.")}</p>
           <p>{say("For a look at how I test churn predictions, start with {0}.", <Link className="pendo-name" href={localPath(locale, "/projects#work-at-pendo")}>{t("Work at Pendo")}</Link>)}</p>
         </div>
       </section>
