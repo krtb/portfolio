@@ -35,10 +35,10 @@ export function ProjectList({ compact = false, locale }: { compact?: boolean; lo
         <div className={compact ? "space-y-6" : "space-y-9"}>
           {compact && (
             <div className="pendo-story max-w-[72ch] space-y-5">
-              <p>{say("I’ve spent five years at {0}, a software company with {1}. I started in Professional Services, building JavaScript integrations for customers’ apps.", <PendoName />, <a href="https://www.pendo.io/about/">{t("850+ employees")}</a>)}</p>
+              <p>{say("I joined {0} in Professional Services. I built JavaScript integrations so people could read a help article or talk to support without leaving the app.", <PendoName />)}</p>
               <p>{say("Why would a {0} disappear on refresh? I found that CXone had restored the conversation, but the help panel had opened a blank chat form over it. I added a check for an active session so the conversation stayed in view.", <Link href={localPath(locale, "/projects/salesforce-embedded-chat")}>{t("support chat")}</Link>)}</p>
-              <p>{say("As a Senior Professional Services Engineer, I led a migration for a financial services firm. I reverse-engineered an undocumented workflow and cut it from {0}.", <strong>{t("more than 140 steps to 14")}</strong>)}</p>
-              <p>{say("I led {0} engagements and wrote a handoff guide for the next consultant. One customer’s data engineer wanted to load only new clicks. But a click from Tuesday can arrive on Thursday, still stamped Tuesday. I recommended replacing Tuesday’s batch with the corrected export so the warehouse would count each click once.", <Link href={localPath(locale, "/projects/data-sync")}>Data Sync</Link>)}</p>
+              <p>{say("Five pages in a customer’s app were missing article suggestions from {0}. I compared the rows our integration read with the customer’s spreadsheet. Four entries were past the row limit. I raised it and verified the fix in production. The fifth page was missing from the spreadsheet.", <Link href={localPath(locale, "/projects/salesforce-knowledge")}>Salesforce Knowledge</Link>)}</p>
+              <p>{say("On one {0} project a data engineer wanted to load only new clicks. A click from Tuesday can arrive on Thursday, still stamped Tuesday. I recommended replacing Tuesday’s batch with the corrected export so the warehouse would count each click once.", <Link href={localPath(locale, "/projects/data-sync")}>Data Sync</Link>)}</p>
               <p>{say("Today I build tools for the Predict team. My tests flag when a SQL change shifts a churn model’s cutoff from “after day 30” to “on or after day 30.”")}</p>
             </div>
           )}

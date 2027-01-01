@@ -5,7 +5,7 @@ export const resume = {
   "email": "elkrtb@pm.me",
   "linkedin": "linkedin.com/in/kurt-bauer",
   "github": "github.com/krtb",
-  "summary": "I build tools for customer engineers at Pendo and help enterprise teams evaluate churn and expansion models. I’ve traced unexpected scores to stale data and incorrect labels. In my own projects, I test whether AI agents have enough evidence to report success. AI assistants draft much of the SQL and Python I use. I review and run the code.",
+  "summary": "I’ve built JavaScript integrations for support chat and knowledge bases, contributed to migration tools and led data export projects. At Pendo I now help customers evaluate churn and expansion models and build tools to test the SQL behind them. AI assistants draft much of the SQL and Python I review and run.",
   "jobs": [
     {
       "company": "Pendo",
@@ -14,7 +14,7 @@ export const resume = {
           "title": "Senior Customer Engineer",
           "dates": "July 2026 to Present",
           "bullets": [
-            "Built a repository for the Predict customer engineering team around Python query generators written by two colleagues. Added YAML model specifications, a SQL catalog generator and golden-file tests. Wrote the team’s four-stage model delivery process.",
+            "Built a repository for the Predict customer engineering team around Python query generators written by two colleagues. Added YAML model specifications, a SQL catalog generator and golden-file tests. Documented the team’s four-stage model delivery process.",
             "Compare churn predictions with actual renewals, audit labels and test for data leakage. Work with engineers to correct data and labeling errors.",
             "Advised a bank’s AI and infrastructure engineers in Spanish during presales. Compared Pendo MCP for looking up a caller’s recent app activity with daily Data Sync exports for analysis in AWS.",
             "Evaluated an expansion model by checking how many accounts that increased their spending ranked in the top two score tiers.",
@@ -25,13 +25,13 @@ export const resume = {
           "title": "Senior Professional Services Engineer",
           "dates": "August 2023 to June 2026",
           "bullets": [
-            "Developed the customer delivery roadmap for Pendo Data Sync. Mapped reporting needs to the export schema and advised engineers when to reload a full day of events and when to replace only the matches for a single page or feature.",
-            "Integrated Salesforce Knowledge into the Pendo Resource Center. Traced four missing article suggestions to a spreadsheet row limit and verified the fix in production.",
-            "Handled restored NiCE CXone sessions and adapted the integration for Salesforce Enhanced Chat. Fixed a bug that left users unable to return to help after minimizing chat.",
-            "Led a financial services customer’s migration from a competing platform. Reverse-engineered more than 140 undocumented workflow steps and reduced the process to 14.",
-            "Remapped visitor IDs for a large online university, including 44 many-to-one merges. The university confirmed the result.",
-            "Took Pendo’s Android SDK through a device manufacturer’s open-source compliance review. The manufacturer accepted the package after seven revisions.",
-            "Managed concurrent customer projects and wrote the statement-of-work templates used to scope new ones."
+            "Led technical discovery for chat and knowledge base integrations. Defined how systems would identify a user, who would maintain each service and what vendors needed to demonstrate before acceptance testing.",
+            "Integrated NiCE CXone, Salesforce Enhanced Chat and an AI support widget. Fixed a session recovery bug that hid an active conversation after a page refresh.",
+            "Integrated knowledge base search and an article reader into the Pendo Resource Center. Traced missing suggestions to a row limit in the Salesforce Knowledge integration and verified the fix in production.",
+            "Estimated migration effort by comparing a customer’s inventory with a structured export. Used a script to count guide steps and identified content that needed to be rebuilt by hand.",
+            "Migrated visitor identities, including cases where several old IDs mapped to one new ID. The customer confirmed the merges.",
+            "Led Pendo Data Sync engagements. Mapped reports to export tables and advised data engineers when to reload a day’s events and when to replace just the matches for a single page or feature.",
+            "Took Pendo’s Android SDK through a device manufacturer’s open-source compliance review. The manufacturer accepted the package after seven revisions."
           ]
         },
         {

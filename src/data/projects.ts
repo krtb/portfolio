@@ -51,7 +51,7 @@ export const projects: Project[] = [
     team: "Customer Engineering and Professional Services",
     slug: "data-sync",
     title: "Pendo Data Sync",
-    description: "I developed the customer delivery roadmap for Pendo Data Sync. I also advised a bank’s engineers in Spanish on how to show contact center agents where callers got stuck in the app.",
+    description: "I led Pendo Data Sync engagements, working back from the reports customers wanted to the tables and IDs their engineers needed. I also advised a bank’s engineers in Spanish on how to show contact center agents where callers got stuck in the app.",
     discussion: {
       title: "What Happened Before the Call?",
       paragraphs: [
