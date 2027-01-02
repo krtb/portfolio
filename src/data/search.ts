@@ -15,7 +15,7 @@ type Entry = {
 // These are lookup terms, never title or job claims. Results show the work itself.
 const topics: Record<string, string> = {
   "agent-outcome-harness": "AI evaluation evaluación de IA KI Tests agent evals LLM reliability LLM evaluation AI agents agent safety applied AI testing retry timeout duplicate detection verification tool calling scenario replay agentic AI",
-  "second-reader": "AI code review LLM Claude API tokens cost estimation",
+  "report-integrity-toolkit": "SQL SQLite Python Cohort Diff user IDs data reconciliation score delivery conciliación Datenabgleich",
   "predict-model-delivery": "predictive analytics ML machine learning evaluation data science predictive modeling retention churn risk labels customer success SQL testing model validation forward deployed engineer FDE applied AI",
   "data-sync": "presales solutions engineering customer facing consulting implementation ETL ELT data engineering integration data pipeline batch warehouse Avro Snowflake bilingual español spanisch forward deployed engineer FDE",
   "migration-tools": "full stack web development frontend backend JavaScript Vue.js Node.js REST APIs Express endpoints internal tools developer tooling",

@@ -8,12 +8,12 @@ export const personalProjects = [
     url: "https://github.com/krtb/agent-outcome-harness",
   },
   {
-    title: "Second Reader",
-    status: "Early development",
-    featured: false,
-    description: "My first script calls the Claude API and reports token usage and estimated cost. Next I’ll test whether a checklist helps an AI reviewer catch more defects and how often it raises false alarms.",
-    slug: "second-reader",
-    url: "https://github.com/krtb/second-reader",
+    title: "Report Integrity Toolkit",
+    status: "Python · SQLite",
+    featured: true,
+    description: "A dashboard shows 1,200 active users. A warehouse export has 1,347 rows. In this synthetic example, 92 rows repeat a user and day, and 55 fall outside the reporting window. Once the totals match, the toolkit compares user IDs. It also tests six SQL changes and traces scores from calculation to display.",
+    slug: "report-integrity-toolkit",
+    url: "https://github.com/krtb/report-integrity-toolkit",
   },
 ];
 
