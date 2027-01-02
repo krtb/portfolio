@@ -125,9 +125,9 @@ export const resume = {
       "description": "Designed a Python and SQLite simulation to check shipment confirmations. Across nine replayed scenarios, a final check caught the one false confirmation caused by a delayed duplicate."
     },
     {
-      "title": "Personal Portfolio",
-      "url": "https://kurtbauer.org",
-      "description": "Built the site with React, Next.js, TypeScript and Tailwind CSS. Added keyboard focus styles and a print layout that shows full contact links."
+      "title": "Report Integrity Toolkit",
+      "url": "https://github.com/krtb/report-integrity-toolkit",
+      "description": "This AI-assisted Python and SQLite project reconciles 1,347 synthetic export rows to 1,200 active users. It flags mismatched IDs even when totals agree and traces scores across nine fictional accounts."
     }
   ]
 } as const;

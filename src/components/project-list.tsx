@@ -19,7 +19,7 @@ export function ProjectList({ compact = false, locale }: { compact?: boolean; lo
           {personal.map(({ slug, title, status, description, url }) => (
             <article key={slug} id={slug} className="project-entry" data-project={slug}>
               <div>
-                <div className="flex flex-wrap items-baseline gap-x-4">
+                <div id={slug === "report-integrity-toolkit" ? "second-reader" : undefined} className="flex flex-wrap items-baseline gap-x-4">
                   <h3>{url ? <a href={url}>{title}</a> : title}</h3>
                   <span className="note">{t(status)}</span>
                 </div>

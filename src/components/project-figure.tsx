@@ -45,32 +45,32 @@ function diagrams(t: (s: string) => string): Record<string, Diagram> {
     result: t("Duplicate detected"),
     note: t("The count changed before the reply."),
   },
-  "second-reader": {
-    title: t("What the Script Measures"),
-    caption: t("My script reports usage and estimated cost for a Claude API call. I still need to test whether a checklist improves the review."),
-    description: t("Second Reader reports token usage and estimated cost for a Claude API request. A planned test will compare missed defects and false alarms with and without a review checklist."),
-    label: t("Second Reader"),
-    labelWidth: 196,
-    icon: <g transform="translate(138 34) scale(1)"><path d="M-9-9H5V10H-9zM-5-4h6M-5 1l3 3 11-11" fill="none" stroke="#83f0e7" strokeWidth="1.6" strokeLinejoin="round" strokeLinecap="round"/></g>,
+  "report-integrity-toolkit": {
+    title: t("Same count, different users"),
+    caption: t("Swap one ID on the dashboard. The total stays at 1,200, but the comparison shows exactly who changed."),
+    description: t("Both lists contain 1,200 users. They share 1,199 IDs. Only the warehouse includes ID 1 and only the dashboard includes ID 9000."),
+    label: "Cohort Diff",
+    labelWidth: 156,
+    icon: <path d="M148 27h14v14h-14zM154 23h13v13" fill="none" stroke="#83f0e7" strokeWidth="1.6"/>,
     body: (
       <>
-        <rect x="103" y="70" width="214" height="46" rx="9" fill="var(--fig-panel, #14243a)" stroke="var(--fig-edge, #38506b)" strokeWidth="1"/>
-        <g transform="translate(132 93) scale(1)"><path d="M-5-5l-5 5 5 5M5-5l5 5-5 5M2-9l-4 18" fill="none" stroke="var(--fig-aqua, #67e3da)" strokeWidth="1.6" strokeLinejoin="round" strokeLinecap="round"/></g>
-        <text x="154" y="99" fontSize="17" fill="var(--fig-ink, #f3f7ff)" fontWeight="bold">{t("Claude API call")}</text>
-        <path d="M210 116v15H108v13m102-13h102v13M103 139l5 5 5-5M307 139l5 5 5-5" fill="none" stroke="var(--fig-muted, #b4c8de)" strokeWidth="1.6" strokeLinejoin="round" strokeLinecap="round"/>
-        <rect x="11" y="151" width="194" height="103" rx="9" fill="var(--fig-panel, #14243a)" stroke="var(--fig-edge, #38506b)" strokeWidth="1"/>
-        <rect x="215" y="151" width="194" height="103" rx="9" fill="var(--fig-panel, #14243a)" stroke="var(--fig-edge, #38506b)" strokeWidth="1"/>
-        <g transform="translate(108 183) scale(1)"><path d="M-18 7v-14h8V7zM-4 7v-23h8V7zM10 7V-3h8V7zM-20 12h40" fill="none" stroke="var(--fig-aqua, #67e3da)" strokeWidth="1.7" strokeLinejoin="round" strokeLinecap="round"/></g>
-        <g transform="translate(312 183) scale(1)"><circle cx="0" cy="0" r="16" fill="var(--fig-tint, #30274c)" stroke="var(--fig-aqua, #67e3da)" strokeWidth="1.6"/><path d="M5-6q-4-3-8-1c-5 2-4 6 2 7 9 1 9 8 1 8-3 0-5-1-6-2M0-11v22" fill="none" stroke="var(--fig-aqua, #67e3da)" strokeWidth="1.7" strokeLinejoin="round" strokeLinecap="round"/></g>
-        <text x="108" y="222" fontSize="17" fill="var(--fig-ink, #f3f7ff)" fontWeight="bold" textAnchor="middle">{t("Token count")}</text>
-        <text x="312" y="222" fontSize="17" fill="var(--fig-ink, #f3f7ff)" fontWeight="bold" textAnchor="middle">{t("Estimated cost")}</text>
-        <text x="108" y="242" fontSize="15" fill="var(--fig-muted, #b4c8de)" textAnchor="middle">{t("API usage")}</text>
-        <text x="312" y="242" fontSize="15" fill="var(--fig-muted, #b4c8de)" textAnchor="middle">{t("Per request")}</text>
+        {[t("Warehouse"), t("Dashboard")].map((source, index) => (
+          <g key={source} transform={`translate(${16 + index * 200} 70)`} textAnchor="middle">
+            <rect width="188" height="139" rx="9" fill="var(--fig-panel, #14243a)" stroke="var(--fig-edge, #38506b)"/>
+            <text x="94" y="27" fontSize="16" fill="var(--fig-muted, #b4c8de)">{source}</text>
+            <text x="94" y="55" fontSize="20" fontWeight="bold" fill="var(--fig-ink, #f3f7ff)">{t("1,200 users")}</text>
+            <path d="M16 70H172" stroke="var(--fig-rule, #354863)" />
+            <text x="94" y="94" fontSize="15" fill="var(--fig-muted, #b4c8de)">{t("Only here")}</text>
+            <text x="94" y="121" fontSize="20" fontWeight="bold" fill="var(--fig-violet, #c0b0ff)">{index ? "ID 9000" : "ID 1"}</text>
+          </g>
+        ))}
+        <path d="M110 210v12h200v-12" fill="none" stroke="var(--fig-muted, #b4c8de)" strokeWidth="1.5"/>
+        <text x="210" y="253" fontSize="18" textAnchor="middle" fontWeight="bold" fill="var(--fig-ink, #f3f7ff)">{t("1,199 shared IDs")}</text>
       </>
     ),
-    resultIcon: <g transform="translate(46 309) scale(1.28)"><path d="M-10-5H9M4-10l5 5-5 5M10 5H-9M-4 10l-5-5 5-5" fill="none" stroke="var(--fig-violet, #c0b0ff)" strokeWidth="1.4142135623730951" strokeLinejoin="round" strokeLinecap="round"/></g>,
-    result: t("Planned comparison"),
-    note: t("Does a checklist improve reviews?"),
+    resultIcon: <path d="M34 302h22l-5-5m5 19H34l5 5" fill="none" stroke="var(--fig-violet, #c0b0ff)" strokeWidth="2"/>,
+    result: t("Two IDs differ"),
+    note: t("Compare IDs before signing off."),
   },
   "predict-model-delivery": {
     title: t("Does Day 30 Count?"),
